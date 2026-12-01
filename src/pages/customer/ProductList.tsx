@@ -211,46 +211,41 @@ export default function ProductList() {
   });
 
   return (
-    <div className="bg-slate-50 min-h-screen text-slate-800 font-sans pb-20">
-      <SEO 
+    <div className="bg-[#fafafa] min-h-screen text-[#171717] font-sans pb-20">
+      <SEO
         title={`${pageTitle} - Tech Beast Hubli`}
-        description={`Explore our wide range of ${pageTitle.toLowerCase()} at Tech Beast Hubli. Get premium quality at the best prices.`}
+        description={`Explore ${pageTitle.toLowerCase()} at Tech Beast Hubli. Tested hardware, honest pricing, and local support.`}
       />
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
-          
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col lg:flex-row gap-6">
           {/* LEFT SIDEBAR - FILTERS */}
-          <div className={`w-full lg:w-64 flex-shrink-0 ${isFilterOpen ? 'block' : 'hidden lg:block'} bg-white p-6 shadow-sm border border-slate-200 rounded-sm`}>
-            <div className="text-lg text-slate-500 mb-6">Filters</div>
-            
-            <div className="space-y-6">
-              {/* COMPONENT TYPE Filter (For Desktops & Components) */}
+          <aside className={`w-full lg:w-64 shrink-0 ${isFilterOpen ? 'block' : 'hidden lg:block'} bg-white p-5 border border-[#171717]/8 rounded-xl h-fit`}>
+            <div className="text-[15px] font-medium text-[#171717] mb-5">Filters</div>
+
+            <div className="space-y-5">
+              {/* COMPONENT TYPE Filter */}
               {(categoryFilter === 'Desktops' || categoryFilter === 'Components') && availableComponentTypes.length > 0 && (
                 <div>
-                  <div className="flex items-center justify-between cursor-pointer text-sm font-bold text-slate-700 mb-3 uppercase">
-                    <span>Component Type</span>
-                    <ChevronDown className="h-4 w-4 rotate-180 text-slate-400" />
-                  </div>
+                  <div className="text-[13px] font-medium text-[#171717] mb-2.5">Component type</div>
                   <ul className="space-y-2">
                     {availableComponentTypes.map((type: any) => {
-                      const count = relevantProducts.filter(p => inferComponentType(p) === type).length;
-                      
+                      const count = relevantProducts.filter((p) => inferComponentType(p) === type).length;
                       if (count === 0) return null;
                       return (
                         <li key={type} className="flex items-center justify-between group">
-                          <label className="flex items-center cursor-pointer text-sm text-slate-600 group-hover:text-blue-600">
+                          <label className="flex items-center cursor-pointer text-[13px] text-[#525252] group-hover:text-[#171717]">
                             <input
                               type="checkbox"
                               checked={selectedComponentTypes.includes(type)}
                               onChange={(e) => {
                                 if (e.target.checked) setSelectedComponentTypes([...selectedComponentTypes, type]);
-                                else setSelectedComponentTypes(selectedComponentTypes.filter(t => t !== type));
+                                else setSelectedComponentTypes(selectedComponentTypes.filter((t) => t !== type));
                               }}
-                              className="mr-3 h-4 w-4 rounded-sm border-slate-300 text-blue-600 focus:ring-blue-500"
+                              className="mr-2.5 h-4 w-4 rounded border-[#171717]/20 accent-[#dc2626]"
                             />
                             {type}
                           </label>
-                          <span className="text-xs text-slate-400">({count})</span>
+                          <span className="text-[12px] font-mono text-[#737373] tabular-nums">{count}</span>
                         </li>
                       );
                     })}
@@ -259,35 +254,31 @@ export default function ProductList() {
               )}
 
               {/* BRAND Filter */}
-              <div className={categoryFilter === 'Desktops' && availableComponentTypes.length > 0 ? "border-t border-slate-100 pt-4" : ""}>
-                <div className="flex items-center justify-between cursor-pointer text-sm font-bold text-slate-700 mb-3 uppercase">
-                  <span>Brand</span>
-                  <ChevronDown className="h-4 w-4 rotate-180 text-slate-400" />
-                </div>
+              <div className={categoryFilter === 'Desktops' && availableComponentTypes.length > 0 ? 'border-t border-[#171717]/8 pt-4' : ''}>
+                <div className="text-[13px] font-medium text-[#171717] mb-2.5">Brand</div>
                 <ul className="space-y-2">
                   {availableBrands.map((brand: any) => {
-                    const count = relevantProducts.filter(p => {
+                    const count = relevantProducts.filter((p) => {
                       let b = p.brand;
                       if (!b && p.title) b = p.title.split(' ')[0];
                       return normalizeBrand(b) === brand;
                     }).length;
-                    
                     if (count === 0) return null;
                     return (
                       <li key={brand} className="flex items-center justify-between group">
-                        <label className="flex items-center cursor-pointer text-sm text-slate-600 group-hover:text-blue-600">
+                        <label className="flex items-center cursor-pointer text-[13px] text-[#525252] group-hover:text-[#171717]">
                           <input
                             type="checkbox"
                             checked={selectedBrands.includes(brand)}
                             onChange={(e) => {
                               if (e.target.checked) setSelectedBrands([...selectedBrands, brand]);
-                              else setSelectedBrands(selectedBrands.filter(b => b !== brand));
+                              else setSelectedBrands(selectedBrands.filter((b) => b !== brand));
                             }}
-                            className="mr-3 h-4 w-4 rounded-sm border-slate-300 text-blue-600 focus:ring-blue-500"
+                            className="mr-2.5 h-4 w-4 rounded border-[#171717]/20 accent-[#dc2626]"
                           />
                           {brand}
                         </label>
-                        <span className="text-xs text-slate-400">({count})</span>
+                        <span className="text-[12px] font-mono text-[#737373] tabular-nums">{count}</span>
                       </li>
                     );
                   })}
@@ -295,53 +286,42 @@ export default function ProductList() {
               </div>
 
               {/* AVAILABILITY Filter */}
-              <div className="border-t border-slate-100 pt-4">
-                <div className="flex items-center justify-between cursor-pointer text-sm font-bold text-slate-700 mb-3 uppercase">
-                  <span>Availability</span>
-                  <ChevronDown className="h-4 w-4 rotate-180 text-slate-400" />
-                </div>
-                <ul className="space-y-2">
-                  <li className="flex items-center justify-between group">
-                    <label className="flex items-center cursor-pointer text-sm text-slate-600 group-hover:text-blue-600">
-                      <input
-                        type="checkbox"
-                        checked={inStockOnly}
-                        onChange={(e) => setInStockOnly(e.target.checked)}
-                        className="mr-3 h-4 w-4 rounded-sm border-slate-300 text-blue-600 focus:ring-blue-500"
-                      />
-                      In Stock Only
-                    </label>
-                  </li>
-                </ul>
+              <div className="border-t border-[#171717]/8 pt-4">
+                <div className="text-[13px] font-medium text-[#171717] mb-2.5">Availability</div>
+                <label className="flex items-center cursor-pointer text-[13px] text-[#525252] hover:text-[#171717]">
+                  <input
+                    type="checkbox"
+                    checked={inStockOnly}
+                    onChange={(e) => setInStockOnly(e.target.checked)}
+                    className="mr-2.5 h-4 w-4 rounded border-[#171717]/20 accent-[#dc2626]"
+                  />
+                  In stock only
+                </label>
               </div>
 
               {/* GENERATION Filter */}
               {availableGens.length > 0 && (
-                <div className="border-t border-slate-100 pt-4">
-                  <div className="flex items-center justify-between cursor-pointer text-sm font-bold text-slate-700 mb-3 uppercase">
-                    <span>Generation Type</span>
-                    <ChevronDown className="h-4 w-4 rotate-180 text-slate-400" />
-                  </div>
+                <div className="border-t border-[#171717]/8 pt-4">
+                  <div className="text-[13px] font-medium text-[#171717] mb-2.5">Generation</div>
                   <ul className="space-y-2">
                     {availableGens.map((gen: any) => {
-                      const count = relevantProducts.filter(p => p.processorGen === gen).length;
-                      
+                      const count = relevantProducts.filter((p) => p.processorGen === gen).length;
                       if (count === 0) return null;
                       return (
                         <li key={gen} className="flex items-center justify-between group">
-                          <label className="flex items-center cursor-pointer text-sm text-slate-600 group-hover:text-blue-600">
+                          <label className="flex items-center cursor-pointer text-[13px] text-[#525252] group-hover:text-[#171717]">
                             <input
                               type="checkbox"
                               checked={selectedGens.includes(gen)}
                               onChange={(e) => {
                                 if (e.target.checked) setSelectedGens([...selectedGens, gen]);
-                                else setSelectedGens(selectedGens.filter(g => g !== gen));
+                                else setSelectedGens(selectedGens.filter((g) => g !== gen));
                               }}
-                              className="mr-3 h-4 w-4 rounded-sm border-slate-300 text-blue-600 focus:ring-blue-500"
+                              className="mr-2.5 h-4 w-4 rounded border-[#171717]/20 accent-[#dc2626]"
                             />
                             {gen}
                           </label>
-                          <span className="text-xs text-slate-400">({count})</span>
+                          <span className="text-[12px] font-mono text-[#737373] tabular-nums">{count}</span>
                         </li>
                       );
                     })}
@@ -351,31 +331,27 @@ export default function ProductList() {
 
               {/* RAM TYPE Filter */}
               {availableRamTypes.length > 0 && (
-                <div className="border-t border-slate-100 pt-4">
-                  <div className="flex items-center justify-between cursor-pointer text-sm font-bold text-slate-700 mb-3 uppercase">
-                    <span>RAM Type</span>
-                    <ChevronDown className="h-4 w-4 rotate-180 text-slate-400" />
-                  </div>
+                <div className="border-t border-[#171717]/8 pt-4">
+                  <div className="text-[13px] font-medium text-[#171717] mb-2.5">Memory type</div>
                   <ul className="space-y-2">
                     {availableRamTypes.map((rt: any) => {
-                      const count = relevantProducts.filter(p => p.ramType === rt).length;
-
+                      const count = relevantProducts.filter((p) => p.ramType === rt).length;
                       if (count === 0) return null;
                       return (
                         <li key={rt} className="flex items-center justify-between group">
-                          <label className="flex items-center cursor-pointer text-sm text-slate-600 group-hover:text-blue-600">
+                          <label className="flex items-center cursor-pointer text-[13px] text-[#525252] group-hover:text-[#171717]">
                             <input
                               type="checkbox"
                               checked={selectedRamTypes.includes(rt)}
                               onChange={(e) => {
                                 if (e.target.checked) setSelectedRamTypes([...selectedRamTypes, rt]);
-                                else setSelectedRamTypes(selectedRamTypes.filter(r => r !== rt));
+                                else setSelectedRamTypes(selectedRamTypes.filter((r) => r !== rt));
                               }}
-                              className="mr-3 h-4 w-4 rounded-sm border-slate-300 text-blue-600 focus:ring-blue-500"
+                              className="mr-2.5 h-4 w-4 rounded border-[#171717]/20 accent-[#dc2626]"
                             />
                             {rt}
                           </label>
-                          <span className="text-xs text-slate-400">({count})</span>
+                          <span className="text-[12px] font-mono text-[#737373] tabular-nums">{count}</span>
                         </li>
                       );
                     })}
@@ -384,152 +360,108 @@ export default function ProductList() {
               )}
 
               {/* PRICE Filter */}
-              <div className="border-t border-slate-100 pt-4">
-                <div className="flex items-center justify-between cursor-pointer text-sm font-bold text-slate-700 mb-3 uppercase">
-                  <span>Price Range</span>
-                </div>
+              <div className="border-t border-[#171717]/8 pt-4">
+                <div className="text-[13px] font-medium text-[#171717] mb-2.5">Price range</div>
                 <div className="flex items-center gap-2">
-                  <input type="number" placeholder="Min ₹" value={minPrice} onChange={e => setMinPrice(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded px-2 py-1 text-sm focus:outline-none focus:border-blue-500" />
-                  <span className="text-slate-400">-</span>
-                  <input type="number" placeholder="Max ₹" value={maxPrice} onChange={e => setMaxPrice(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded px-2 py-1 text-sm focus:outline-none focus:border-blue-500" />
+                  <input
+                    type="number"
+                    placeholder="Min ₹"
+                    value={minPrice}
+                    onChange={(e) => setMinPrice(e.target.value)}
+                    className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-2.5 h-9 text-[13px] font-mono tabular-nums focus:outline-none focus:border-[#171717]/30"
+                  />
+                  <span className="text-[#737373]">–</span>
+                  <input
+                    type="number"
+                    placeholder="Max ₹"
+                    value={maxPrice}
+                    onChange={(e) => setMaxPrice(e.target.value)}
+                    className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-2.5 h-9 text-[13px] font-mono tabular-nums focus:outline-none focus:border-[#171717]/30"
+                  />
                 </div>
               </div>
-
-              {/* Mock Placeholders */}
-              {['Shop By OS', 'Budget'].map(filterName => (
-                <div key={filterName} className="border-t border-slate-100 pt-4">
-                  <div className="flex items-center justify-between cursor-pointer text-sm font-bold text-slate-700 uppercase opacity-50">
-                    <span>{filterName} (Coming Soon)</span>
-                    <ChevronDown className="h-4 w-4 text-slate-400" />
-                  </div>
-                </div>
-              ))}
             </div>
-          </div>
+          </aside>
 
           {/* RIGHT SIDE - PRODUCT GRID */}
-          <div className="flex-1">
-            
+          <div className="flex-1 min-w-0">
             {/* Header Block */}
-            <div className="bg-white p-6 shadow-sm border border-slate-200 rounded-sm mb-6">
-              <h1 className="text-2xl font-bold text-slate-800 mb-2">
+            <div className="bg-white p-6 border border-[#171717]/8 rounded-xl mb-5">
+              <h1 className="text-[28px] font-medium tracking-tight text-[#171717] mb-1.5">
                 {pageTitle}
               </h1>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Buy laptops online at the best price in India. Explore gaming, business, and everyday laptops from top brands including HP, Dell, Lenovo, ASUS, Acer, Apple, MSI, and Samsung. Compare laptop prices in India and choose from premium, mid-range, and budget-friendly models with a genuine warranty and reliable delivery.
+              <p className="text-[14px] text-[#525252] leading-relaxed max-w-3xl">
+                Tested laptops, desktops, components, and accessories from Asus, Dell, HP, Lenovo, Acer, and MSI with store-backed warranty and support in Hubli.
               </p>
             </div>
 
             {/* Toolbar */}
-            <div className="bg-white p-4 shadow-sm border border-slate-200 rounded-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <button 
-                  className="lg:hidden flex items-center gap-2 text-sm text-slate-600 border border-slate-300 px-3 py-1 rounded-sm"
+            <div className="bg-white p-3.5 border border-[#171717]/8 rounded-xl mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <button
+                  className="lg:hidden flex items-center gap-2 text-[13px] font-medium text-[#171717] bg-[#f4f4f5] border border-[#171717]/10 px-3 h-9 rounded-lg"
                   onClick={() => setIsFilterOpen(!isFilterOpen)}
                 >
-                  <Filter className="h-4 w-4" /> Filters
+                  <Filter className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Filters</span>
                 </button>
-                <span className="text-sm text-slate-500 whitespace-nowrap">{displayedProducts.length} products</span>
+                <span className="text-[13px] font-mono text-[#737373] whitespace-nowrap tabular-nums">
+                  {displayedProducts.length} items
+                </span>
               </div>
-              
+
               <div className="flex-1 max-w-md relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#737373]" strokeWidth={1.5} />
                 <input
                   type="text"
-                  placeholder="Search by product name or SKU..."
+                  placeholder="Search by name or SKU"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full pl-9 pr-3 h-9 bg-[#fafafa] border border-[#171717]/10 rounded-lg text-[13px] focus:outline-none focus:border-[#171717]/30 transition-colors"
                 />
               </div>
 
               {/* View Toggles */}
-              <div className="hidden lg:flex items-center gap-2">
-                <button
-                  type="button"
-                  title="2 Columns Grid"
-                  onClick={() => setViewMode('grid-2')}
-                  className={`grid grid-cols-2 gap-0.5 p-1.5 rounded-lg border transition-all cursor-pointer ${
-                    viewMode === 'grid-2'
-                      ? 'border-blue-500 bg-blue-50 text-blue-600 shadow-sm'
-                      : 'border-transparent text-slate-400 hover:text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                   <div className="w-1.5 h-1.5 bg-current rounded-sm"></div><div className="w-1.5 h-1.5 bg-current rounded-sm"></div>
-                   <div className="w-1.5 h-1.5 bg-current rounded-sm"></div><div className="w-1.5 h-1.5 bg-current rounded-sm"></div>
-                </button>
-
-                <button
-                  type="button"
-                  title="3 Columns Grid"
-                  onClick={() => setViewMode('grid-3')}
-                  className={`grid grid-cols-3 gap-0.5 p-1.5 rounded-lg border transition-all cursor-pointer ${
-                    viewMode === 'grid-3'
-                      ? 'border-blue-500 bg-blue-50 text-blue-600 shadow-sm'
-                      : 'border-transparent text-slate-400 hover:text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                   <div className="w-1 h-1.5 bg-current rounded-sm"></div><div className="w-1 h-1.5 bg-current rounded-sm"></div><div className="w-1 h-1.5 bg-current rounded-sm"></div>
-                   <div className="w-1 h-1.5 bg-current rounded-sm"></div><div className="w-1 h-1.5 bg-current rounded-sm"></div><div className="w-1 h-1.5 bg-current rounded-sm"></div>
-                </button>
-
-                <button
-                  type="button"
-                  title="4 Columns Grid"
-                  onClick={() => setViewMode('grid-4')}
-                  className={`grid grid-cols-4 gap-0.5 p-1.5 rounded-lg border transition-all cursor-pointer ${
-                    viewMode === 'grid-4'
-                      ? 'border-blue-500 bg-blue-50 text-blue-600 shadow-sm'
-                      : 'border-transparent text-slate-400 hover:text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                   <div className="w-1 h-1 bg-current"></div><div className="w-1 h-1 bg-current"></div><div className="w-1 h-1 bg-current"></div><div className="w-1 h-1 bg-current"></div>
-                   <div className="w-1 h-1 bg-current"></div><div className="w-1 h-1 bg-current"></div><div className="w-1 h-1 bg-current"></div><div className="w-1 h-1 bg-current"></div>
-                   <div className="w-1 h-1 bg-current"></div><div className="w-1 h-1 bg-current"></div><div className="w-1 h-1 bg-current"></div><div className="w-1 h-1 bg-current"></div>
-                </button>
-
-                <button
-                  type="button"
-                  title="List View"
-                  onClick={() => setViewMode('list')}
-                  className={`flex flex-col gap-0.5 p-1.5 rounded-lg border transition-all cursor-pointer ml-1 ${
-                    viewMode === 'list'
-                      ? 'border-blue-500 bg-blue-50 text-blue-600 shadow-sm'
-                      : 'border-transparent text-slate-400 hover:text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                   <div className="w-4 h-0.5 bg-current"></div>
-                   <div className="w-4 h-0.5 bg-current"></div>
-                   <div className="w-4 h-0.5 bg-current"></div>
-                </button>
+              <div className="hidden lg:flex items-center gap-1">
+                {(['grid-2', 'grid-3', 'grid-4', 'list'] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    title={mode === 'list' ? 'List view' : `${mode.split('-')[1]} columns`}
+                    onClick={() => setViewMode(mode)}
+                    className={`px-2.5 h-8 rounded-md text-[12px] font-mono transition-colors cursor-pointer ${
+                      viewMode === mode
+                        ? 'bg-[#171717] text-white'
+                        : 'text-[#737373] hover:text-[#171717] hover:bg-[#f4f4f5]'
+                    }`}
+                  >
+                    {mode === 'list' ? 'List' : `${mode.split('-')[1]}c`}
+                  </button>
+                ))}
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-slate-500">Sort by:</span>
+              <div className="flex items-center gap-3">
                 <div className="relative">
-                  <select 
+                  <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="text-sm font-medium text-slate-800 border-0 bg-transparent pr-6 focus:ring-0 cursor-pointer appearance-none outline-none"
+                    className="text-[13px] font-medium text-[#171717] border border-[#171717]/10 bg-[#fafafa] rounded-lg h-9 pl-3 pr-7 cursor-pointer appearance-none outline-none"
                   >
                     <option value="featured">Featured</option>
                     <option value="newest">Newest</option>
-                    <option value="price-low">Price: Low to High</option>
-                    <option value="price-high">Price: High to Low</option>
+                    <option value="price-low">Price: Low to high</option>
+                    <option value="price-high">Price: High to low</option>
                   </select>
-                  <ChevronDown className="h-4 w-4 absolute right-0 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none" strokeWidth={1.5} />
                 </div>
-              </div>
 
-              <div className="flex items-center gap-2 border-l border-slate-200 pl-4">
-                <span className="text-sm text-slate-500">Per page:</span>
-                <select 
+                <select
                   value={itemsPerPage}
                   onChange={(e) => {
                     setItemsPerPage(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="text-sm font-medium text-slate-800 border border-slate-200 bg-slate-50 rounded px-2 py-1 focus:ring-0 cursor-pointer outline-none font-bold"
+                  className="text-[13px] font-mono text-[#171717] border border-[#171717]/10 bg-[#fafafa] rounded-lg h-9 px-2.5 cursor-pointer outline-none"
                 >
                   <option value={10}>10</option>
                   <option value={20}>20</option>
@@ -543,195 +475,209 @@ export default function ProductList() {
             {loading ? (
               <CardGridSkeleton count={8} />
             ) : (
-              <div className={
-                viewMode === 'list'
-                  ? 'flex flex-col gap-4'
-                  : viewMode === 'grid-2'
-                  ? 'grid grid-cols-1 sm:grid-cols-2 gap-4'
-                  : viewMode === 'grid-3'
-                  ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'
-                  : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'
-              }>
-              {displayedProducts.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map((product) => {
-                const isDiscounted = product.oldPrice && product.oldPrice > product.price;
-                const discountPercent = isDiscounted 
-                  ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) 
-                  : Math.floor(Math.random() * 20) + 5; // Fake discount if none provided to match screenshot
-                
-                const emiAmount = Math.round(product.price / 12);
+              <div
+                className={
+                  viewMode === 'list'
+                    ? 'flex flex-col gap-3'
+                    : viewMode === 'grid-2'
+                    ? 'grid grid-cols-1 sm:grid-cols-2 gap-5'
+                    : viewMode === 'grid-3'
+                    ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'
+                    : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5'
+                }
+              >
+                {displayedProducts
+                  .slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
+                  .map((product) => {
+                    const isDiscounted = Boolean(product.oldPrice && Number(product.oldPrice) > Number(product.price));
+                    const discountPercent = isDiscounted
+                      ? Math.round(((Number(product.oldPrice) - Number(product.price)) / Number(product.oldPrice)) * 100)
+                      : 0;
 
-                const isProductInStock = (product.status === 'In Stock' || (!product.status && Number(product.stock) > 0)) && product.status !== 'Out of Stock' && Number(product.stock) > 0;
+                    const isProductInStock =
+                      (product.status === 'In Stock' || (!product.status && Number(product.stock) > 0)) &&
+                      product.status !== 'Out of Stock' &&
+                      Number(product.stock) > 0;
 
-                if (viewMode === 'list') {
-                  return (
-                    <Link key={product.id} to={`/products/${product.id}`} className="group bg-white border border-slate-200 rounded-xl hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col sm:flex-row items-center p-4 gap-4 sm:gap-6 relative">
-                      {/* Discount Badge */}
-                      <div className="absolute top-3 left-3 z-10">
-                        <span className="bg-black text-white text-[10px] font-black px-2 py-0.5 rounded shadow-sm">
-                          -{discountPercent}%
-                        </span>
-                      </div>
+                    if (viewMode === 'list') {
+                      return (
+                        <Link
+                          key={product.id}
+                          to={`/products/${product.id}`}
+                          className="group bg-white border border-[#171717]/8 hover:border-[#171717]/20 rounded-xl transition-colors flex flex-col sm:flex-row items-center p-4 gap-5 relative"
+                        >
+                          {isDiscounted && discountPercent > 0 && (
+                            <div className="absolute top-3 left-3 z-10">
+                              <span className="bg-[#dc2626] text-white text-[11px] font-mono font-medium px-2 py-0.5 rounded tabular-nums">
+                                -{discountPercent}%
+                              </span>
+                            </div>
+                          )}
 
-                      {/* Image Box */}
-                      <div className="w-full sm:w-56 h-48 sm:h-44 flex items-center justify-center p-3 bg-slate-50/70 rounded-xl overflow-hidden shrink-0 relative">
-                        {product.imageUrls && product.imageUrls.length > 0 ? (
-                          <img 
-                            src={product.imageUrls[0]} 
-                            alt={product.title} 
-                            loading="lazy"
-                            className="max-h-full max-w-full w-auto h-auto object-contain object-center group-hover:scale-105 transition-transform duration-300 mx-auto my-auto"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center text-slate-300 group-hover:scale-105 transition-transform duration-300">
-                            <Monitor className="h-14 w-14 text-slate-300 stroke-[1.5]" />
-                            <span className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-wider">Tech Beast</span>
+                          <div className="w-full sm:w-52 h-44 flex items-center justify-center p-3 bg-[#fafafa] rounded-lg overflow-hidden shrink-0">
+                            {product.imageUrls && product.imageUrls.length > 0 ? (
+                              <img
+                                src={product.imageUrls[0]}
+                                alt={product.title}
+                                loading="lazy"
+                                className="max-h-full max-w-full w-auto h-auto object-contain"
+                              />
+                            ) : (
+                              <Monitor className="h-10 w-10 text-[#171717]/20" strokeWidth={1.5} />
+                            )}
+                          </div>
+
+                          <div className="flex flex-col flex-1 w-full justify-between py-1">
+                            <div>
+                              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                                {product.category && (
+                                  <span className="text-[12px] text-[#737373]">{product.category}</span>
+                                )}
+                                {product.condition && (
+                                  <span className="text-[11px] px-2 py-0.5 bg-[#f4f4f5] text-[#525252] rounded">
+                                    {product.condition}
+                                  </span>
+                                )}
+                                {product.sku && (
+                                  <span className="text-[11px] font-mono text-[#737373]">
+                                    SKU: {product.sku}
+                                  </span>
+                                )}
+                              </div>
+                              <h3 className="text-[15px] font-medium text-[#171717] group-hover:text-[#dc2626] transition-colors leading-snug">
+                                {product.title}
+                              </h3>
+                              {product.description && (
+                                <p className="text-[13px] text-[#525252] line-clamp-2 mt-1.5 leading-relaxed">
+                                  {product.description}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#171717]/6 flex-wrap gap-2">
+                              <div className="flex items-baseline gap-2 font-mono tabular-nums">
+                                <span className="text-[18px] font-semibold text-[#171717]">
+                                  ₹{Number(product.price).toLocaleString('en-IN')}
+                                </span>
+                                {isDiscounted && (
+                                  <span className="text-[12px] text-[#737373] line-through">
+                                    ₹{Number(product.oldPrice).toLocaleString('en-IN')}
+                                  </span>
+                                )}
+                              </div>
+
+                              {isProductInStock ? (
+                                <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#16a34a]">
+                                  <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
+                                  <span>In stock ({product.stock})</span>
+                                </div>
+                              ) : (
+                                <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#dc2626]">
+                                  <X className="w-3.5 h-3.5" strokeWidth={1.5} />
+                                  <span>Out of stock</span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </Link>
+                      );
+                    }
+
+                    const imgHeightClass =
+                      viewMode === 'grid-2' ? 'h-56 sm:h-64' : viewMode === 'grid-3' ? 'h-52 sm:h-56' : 'h-48 sm:h-52';
+
+                    return (
+                      <Link
+                        key={product.id}
+                        to={`/products/${product.id}`}
+                        className="group bg-white border border-[#171717]/8 hover:border-[#171717]/20 rounded-xl transition-colors flex flex-col relative p-4 h-full"
+                      >
+                        {isDiscounted && discountPercent > 0 && (
+                          <div className="absolute top-3 left-3 z-10">
+                            <span className="bg-[#dc2626] text-white text-[11px] font-mono font-medium px-2 py-0.5 rounded tabular-nums">
+                              -{discountPercent}%
+                            </span>
                           </div>
                         )}
-                      </div>
 
-                      {/* Content */}
-                      <div className="flex flex-col flex-1 w-full justify-between h-full py-1">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                            {product.category && (
-                              <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 bg-blue-50 text-blue-700 rounded-md">
-                                {product.category}
-                              </span>
-                            )}
-                            {product.condition && (
-                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md">
-                                {product.condition}
-                              </span>
-                            )}
-                            {product.sku && (
-                              <span className="text-[11px] font-medium text-slate-400">
-                                SKU: {product.sku}
-                              </span>
-                            )}
+                        <div className={`w-full ${imgHeightClass} flex items-center justify-center p-3 mb-3 bg-[#fafafa] rounded-lg overflow-hidden`}>
+                          {product.imageUrls && product.imageUrls.length > 0 ? (
+                            <img
+                              src={product.imageUrls[0]}
+                              alt={product.title}
+                              loading="lazy"
+                              className="max-h-full max-w-full w-auto h-auto object-contain"
+                            />
+                          ) : (
+                            <Monitor className="h-10 w-10 text-[#171717]/20" strokeWidth={1.5} />
+                          )}
+                        </div>
+
+                        <div className="flex flex-col flex-1">
+                          <div className="text-[12px] text-[#737373] mb-1">
+                            {product.brand || product.category}
                           </div>
-                          <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors uppercase leading-snug">
+                          <h3 className="h-10 text-[14px] font-medium text-[#171717] mb-2 line-clamp-2 leading-snug group-hover:text-[#dc2626] transition-colors">
                             {product.title}
                           </h3>
-                          {product.description && (
-                            <p className="text-xs text-slate-500 line-clamp-2 mt-1.5 leading-relaxed">
-                              {product.description}
-                            </p>
-                          )}
-                        </div>
 
-                        <div className="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 flex-wrap gap-2">
-                          <div className="flex items-baseline gap-2">
-                            <span className="text-lg sm:text-xl font-black text-blue-600 font-mono">₹ {Number(product.price).toLocaleString('en-IN')}</span>
-                            {product.oldPrice ? (
-                               <span className="text-xs text-slate-400 line-through">₹ {Number(product.oldPrice).toLocaleString('en-IN')}</span>
+                          <div className="mt-auto pt-3 space-y-1.5 border-t border-[#171717]/6">
+                            <div className="flex items-baseline gap-2 font-mono tabular-nums">
+                              <span className="text-[16px] font-semibold text-[#171717]">
+                                ₹{Number(product.price).toLocaleString('en-IN')}
+                              </span>
+                              {isDiscounted && (
+                                <span className="text-[12px] text-[#737373] line-through">
+                                  ₹{Number(product.oldPrice).toLocaleString('en-IN')}
+                                </span>
+                              )}
+                            </div>
+
+                            {isProductInStock ? (
+                              <div className="flex items-center gap-1 text-[12px] font-medium text-[#16a34a]">
+                                <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
+                                <span>In stock</span>
+                              </div>
                             ) : (
-                               <span className="text-xs text-slate-400 line-through">₹ {Number(product.price + (product.price * 0.1)).toLocaleString('en-IN')}</span>
+                              <div className="flex items-center gap-1 text-[12px] font-medium text-[#dc2626]">
+                                <X className="w-3.5 h-3.5" strokeWidth={1.5} />
+                                <span>Out of stock</span>
+                              </div>
                             )}
                           </div>
-
-                          {isProductInStock ? (
-                            <div className="flex items-center gap-1 text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
-                              <Check className="h-3.5 w-3.5" /> In stock ({product.stock} units)
-                            </div>
-                          ) : (
-                            <div className="flex items-center gap-1 text-xs font-semibold text-red-500 bg-red-50 px-2.5 py-1 rounded-full">
-                              <X className="h-3.5 w-3.5" /> Out of stock
-                            </div>
-                          )}
                         </div>
-                      </div>
-                    </Link>
-                  );
-                }
-
-                const imgHeightClass = viewMode === 'grid-2' ? 'h-56 sm:h-64' : viewMode === 'grid-3' ? 'h-52 sm:h-56' : 'h-48 sm:h-52';
-
-                return (
-                  <Link key={product.id} to={`/products/${product.id}`} className="group bg-white border border-slate-200 rounded-xl hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col relative p-4 h-full">
-                    
-                    {/* Discount Badge */}
-                    <div className="absolute top-3 left-3 z-10">
-                      <span className="bg-black text-white text-[10px] font-black px-2 py-0.5 rounded shadow-sm">
-                        -{discountPercent}%
-                      </span>
-                    </div>
-
-                    {/* Standardized Centered Bounding Box for Horizontal & Vertical Images */}
-                    <div className={`w-full ${imgHeightClass} flex items-center justify-center p-3 mb-3 bg-slate-50/70 rounded-xl overflow-hidden relative`}>
-                      {product.imageUrls && product.imageUrls.length > 0 ? (
-                        <img 
-                          src={product.imageUrls[0]} 
-                          alt={product.title} 
-                          loading="lazy"
-                          className="max-h-full max-w-full w-auto h-auto object-contain object-center group-hover:scale-105 transition-transform duration-300 mx-auto my-auto"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-slate-300 group-hover:scale-105 transition-transform duration-300">
-                          <Monitor className="h-14 w-14 text-slate-300 stroke-[1.5]" />
-                          <span className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-wider">Tech Beast</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex flex-col flex-1">
-                      <h3 className="h-10 text-xs font-bold text-slate-800 mb-2 line-clamp-2 uppercase leading-snug group-hover:text-blue-600 transition-colors">
-                        {product.title}
-                      </h3>
-                      
-                      <div className="mt-auto pt-2 space-y-1.5 border-t border-slate-100">
-                        <div className="flex items-center gap-2">
-                          <span className="text-base sm:text-lg font-black text-blue-600 font-mono">₹ {Number(product.price).toLocaleString('en-IN')}</span>
-                          {product.oldPrice ? (
-                             <span className="text-xs text-slate-400 line-through">₹ {Number(product.oldPrice).toLocaleString('en-IN')}</span>
-                          ) : (
-                             <span className="text-xs text-slate-400 line-through">₹ {Number(product.price + (product.price * 0.1)).toLocaleString('en-IN')}</span>
-                          )}
-                        </div>
-
-                        {isProductInStock ? (
-                          <div className="flex items-center gap-1 text-xs font-semibold text-emerald-600">
-                            <Check className="h-3.5 w-3.5" /> In stock
-                          </div>
-                        ) : (
-                          <div className="flex items-center gap-1 text-xs font-semibold text-red-500">
-                            <X className="h-3.5 w-3.5" /> Out of stock
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
+                      </Link>
+                    );
+                  })}
+              </div>
             )}
 
-            {/* Bottom Pagination Controls */}
+            {/* Pagination */}
             {Math.ceil(displayedProducts.length / itemsPerPage) > 1 && (
-              <div className="flex items-center justify-end border border-slate-200 bg-white rounded-sm p-4 mt-6 text-sm text-slate-600">
-                <div className="flex items-center gap-1.5 font-bold flex-wrap">
+              <div className="flex items-center justify-end border border-[#171717]/8 bg-white rounded-xl p-3.5 mt-6 text-[13px]">
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <button
                     disabled={currentPage === 1}
                     onClick={() => {
-                      setCurrentPage(p => Math.max(1, p - 1));
-                      window.scrollTo({ top: 200, behavior: 'smooth' });
+                      setCurrentPage((p) => Math.max(1, p - 1));
+                      window.scrollTo({ top: 160, behavior: 'smooth' });
                     }}
-                    className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-30 disabled:cursor-not-allowed border border-slate-200 rounded text-slate-700 transition cursor-pointer text-xs"
+                    className="px-3 h-8 bg-[#f4f4f5] hover:bg-[#e4e4e7]/70 disabled:opacity-40 disabled:cursor-not-allowed border border-[#171717]/8 rounded-lg text-[#171717] transition-colors cursor-pointer text-[12px] font-medium"
                   >
                     Previous
                   </button>
 
-                  {Array.from({ length: Math.ceil(displayedProducts.length / itemsPerPage) }, (_, i) => i + 1).map(pageNum => (
+                  {Array.from({ length: Math.ceil(displayedProducts.length / itemsPerPage) }, (_, i) => i + 1).map((pageNum) => (
                     <button
                       key={pageNum}
                       onClick={() => {
                         setCurrentPage(pageNum);
-                        window.scrollTo({ top: 200, behavior: 'smooth' });
+                        window.scrollTo({ top: 160, behavior: 'smooth' });
                       }}
-                      className={`w-8 h-8 rounded border transition cursor-pointer text-xs font-bold ${
+                      className={`w-8 h-8 rounded-lg border transition-colors cursor-pointer text-[12px] font-mono tabular-nums ${
                         currentPage === pageNum
-                          ? 'bg-blue-600 border-blue-600 text-white font-extrabold shadow-sm'
-                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                          ? 'bg-[#171717] border-[#171717] text-white font-medium'
+                          : 'bg-white border-[#171717]/10 text-[#525252] hover:bg-[#f4f4f5]'
                       }`}
                     >
                       {pageNum}
@@ -741,21 +687,21 @@ export default function ProductList() {
                   <button
                     disabled={currentPage === Math.ceil(displayedProducts.length / itemsPerPage)}
                     onClick={() => {
-                      setCurrentPage(p => Math.min(Math.ceil(displayedProducts.length / itemsPerPage), p + 1));
-                      window.scrollTo({ top: 200, behavior: 'smooth' });
+                      setCurrentPage((p) => Math.min(Math.ceil(displayedProducts.length / itemsPerPage), p + 1));
+                      window.scrollTo({ top: 160, behavior: 'smooth' });
                     }}
-                    className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-30 disabled:cursor-not-allowed border border-slate-200 rounded text-slate-700 transition cursor-pointer text-xs"
+                    className="px-3 h-8 bg-[#f4f4f5] hover:bg-[#e4e4e7]/70 disabled:opacity-40 disabled:cursor-not-allowed border border-[#171717]/8 rounded-lg text-[#171717] transition-colors cursor-pointer text-[12px] font-medium"
                   >
                     Next
                   </button>
                 </div>
               </div>
             )}
-            
-            {displayedProducts.length === 0 && (
-              <div className="text-center py-20 bg-white rounded-sm border border-slate-200">
-                <h3 className="text-lg font-bold text-slate-900 mb-2">No products found</h3>
-                <p className="text-sm text-slate-500">Try adjusting your filters.</p>
+
+            {displayedProducts.length === 0 && !loading && (
+              <div className="text-center py-16 bg-white rounded-xl border border-[#171717]/8">
+                <h3 className="text-[16px] font-medium text-[#171717] mb-1">No products found</h3>
+                <p className="text-[14px] text-[#525252]">Try adjusting your filters or search query.</p>
               </div>
             )}
           </div>

@@ -154,27 +154,27 @@ export default function RepairDetail() {
         <div className="flex items-center gap-4">
           <button
             onClick={() => setShowInvoice(true)}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-blue-900/20 uppercase tracking-wider"
+            className="flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white px-4 h-9 rounded-lg text-[13px] font-medium transition-colors"
           >
-            <Printer className="h-4 w-4" /> Print Invoice
+            <Printer className="w-4 h-4" strokeWidth={1.5} /> Print invoice
           </button>
 
-          <div className="flex items-center gap-3 bg-[#0d0d0e] p-2 rounded-2xl border border-white/10 shadow-lg">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-3">Status:</span>
+          <div className="flex items-center gap-2.5 bg-[#19191b] px-3 h-9 rounded-lg border border-[#ededed]/10">
+            <span className="text-[12px] text-[#85858b]">Status:</span>
             <select
               value={statusInput}
               onChange={(e) => handleStatusChange(e.target.value)}
               disabled={isSaving}
-              className="bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-sm text-white font-bold focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all cursor-pointer"
+              className="bg-transparent text-[13px] text-[#ededed] font-medium focus:outline-none cursor-pointer"
             >
-              <option value="Pending" className="bg-[#0d0d0e]">Pending</option>
-              <option value="Diagnosing" className="bg-[#0d0d0e]">Diagnosing</option>
-              <option value="Waiting for Parts" className="bg-[#0d0d0e]">Waiting for Parts</option>
-              <option value="Waiting for Approval" className="bg-[#0d0d0e]">Waiting for Approval</option>
-              <option value="In Progress" className="bg-[#0d0d0e]">In Progress</option>
-              <option value="Quality Check" className="bg-[#0d0d0e]">Quality Check</option>
-              <option value="Ready for Delivery" className="bg-[#0d0d0e]">Ready for Delivery</option>
-              <option value="Completed" className="bg-[#0d0d0e]">Completed</option>
+              <option value="Pending" className="bg-[#19191b]">Pending</option>
+              <option value="Diagnosing" className="bg-[#19191b]">Diagnosing</option>
+              <option value="Waiting for Parts" className="bg-[#19191b]">Waiting for Parts</option>
+              <option value="Waiting for Approval" className="bg-[#19191b]">Waiting for Approval</option>
+              <option value="In Progress" className="bg-[#19191b]">In Progress</option>
+              <option value="Quality Check" className="bg-[#19191b]">Quality Check</option>
+              <option value="Ready for Delivery" className="bg-[#19191b]">Ready for Delivery</option>
+              <option value="Completed" className="bg-[#19191b]">Completed</option>
             </select>
           </div>
         </div>
@@ -186,7 +186,7 @@ export default function RepairDetail() {
         <div className="lg:col-span-2 space-y-6">
 
           {/* Issue Section */}
-          <div className="bg-[#0d0d0e] p-8 rounded-3xl border border-white/10 shadow-xl">
+          <div className="bg-[#19191b] p-8 rounded-2xl border border-[#ededed]/10 ">
             <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-4">
               <AlertCircle className="h-4 w-4 text-red-500" />
               Reported Issue
@@ -196,7 +196,7 @@ export default function RepairDetail() {
             </div>
 
             {ticket.estimatedCost > 0 && (
-              <div className="mt-6 flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5">
+              <div className="mt-6 flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-[#ededed]/8">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">Estimated Cost</span>
                 <span className="text-lg font-bold text-white">₹{Number(ticket.estimatedCost).toLocaleString('en-IN')}</span>
               </div>
@@ -205,8 +205,8 @@ export default function RepairDetail() {
 
           {/* Device & Customer Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="bg-[#0d0d0e] p-6 rounded-3xl border border-white/10 shadow-xl">
-              <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-4 pb-4 border-b border-white/5">
+            <div className="bg-[#19191b] p-6 rounded-2xl border border-[#ededed]/10 ">
+              <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-4 pb-4 border-b border-[#ededed]/8">
                 <Laptop className="h-4 w-4 text-blue-500" />
                 Device Details
               </h2>
@@ -244,8 +244,8 @@ export default function RepairDetail() {
               </div>
             </div>
 
-            <div className="bg-[#0d0d0e] p-6 rounded-3xl border border-white/10 shadow-xl">
-              <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-4 pb-4 border-b border-white/5">
+            <div className="bg-[#19191b] p-6 rounded-2xl border border-[#ededed]/10 ">
+              <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-4 pb-4 border-b border-[#ededed]/8">
                 <User className="h-4 w-4 text-blue-500" />
                 Customer Details
               </h2>
@@ -269,8 +269,8 @@ export default function RepairDetail() {
           </div>
 
           {/* Parts & Labor Invoicing */}
-          <div className="bg-[#0d0d0e] p-8 rounded-3xl border border-white/10 shadow-xl mt-6">
-            <div className="flex justify-between items-center mb-6 border-b border-white/5 pb-4">
+          <div className="bg-[#19191b] p-8 rounded-2xl border border-[#ededed]/10  mt-6">
+            <div className="flex justify-between items-center mb-6 border-b border-[#ededed]/8 pb-4">
               <h2 className="text-sm font-bold text-white flex items-center gap-2">
                 <FileText className="h-4 w-4 text-emerald-500" />
                 Parts & Labor / Invoice Items
@@ -280,7 +280,7 @@ export default function RepairDetail() {
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left border-collapse mb-6">
                 <thead>
-                  <tr className="border-b border-white/10 text-[10px] uppercase tracking-widest text-slate-500 bg-white/5">
+                  <tr className="border-b border-[#ededed]/10 text-[10px] uppercase tracking-widest text-slate-500 bg-white/5">
                     <th className="p-3 font-bold rounded-tl-xl">Description</th>
                     <th className="p-3 font-bold text-center">Qty</th>
                     <th className="p-3 font-bold text-right">Price</th>
@@ -295,7 +295,7 @@ export default function RepairDetail() {
                     </tr>
                   ) : (
                     ticket.parts.map((part: any, idx: number) => (
-                      <tr key={idx} className="border-b border-white/5 hover:bg-white/5 transition-colors">
+                      <tr key={idx} className="border-b border-[#ededed]/8 hover:bg-white/5 transition-colors">
                         <td className="p-3 text-white font-medium">{part.name}</td>
                         <td className="p-3 text-slate-300 text-center">{part.qty}</td>
                         <td className="p-3 text-slate-300 text-right">₹{Number(part.price).toLocaleString()}</td>
@@ -312,7 +312,7 @@ export default function RepairDetail() {
               </table>
             </div>
 
-            <form onSubmit={handleAddPart} className="flex flex-col sm:flex-row gap-3 items-start bg-white/5 p-4 rounded-2xl border border-white/5">
+            <form onSubmit={handleAddPart} className="flex flex-col sm:flex-row gap-3 items-start bg-white/5 p-4 rounded-2xl border border-[#ededed]/8">
               <div className="flex-1 w-full">
                 <input
                   type="text"
@@ -320,7 +320,7 @@ export default function RepairDetail() {
                   placeholder="Part or Service Description"
                   value={newItemName}
                   onChange={e => setNewItemName(e.target.value)}
-                  className="w-full bg-[#0a0a0b] border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#dc2626]"
                 />
               </div>
               <div className="w-full sm:w-24">
@@ -331,7 +331,7 @@ export default function RepairDetail() {
                   placeholder="Qty"
                   value={newItemQty}
                   onChange={e => setNewItemQty(e.target.value)}
-                  className="w-full bg-[#0a0a0b] border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#dc2626]"
                 />
               </div>
               <div className="w-full sm:w-32">
@@ -342,7 +342,7 @@ export default function RepairDetail() {
                   placeholder="Price"
                   value={newItemPrice}
                   onChange={e => setNewItemPrice(e.target.value)}
-                  className="w-full bg-[#0a0a0b] border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#dc2626]"
                 />
               </div>
               <button
@@ -368,8 +368,8 @@ export default function RepairDetail() {
         </div>
 
         {/* Right Column: Internal Notes Timeline */}
-        <div className="bg-[#0d0d0e] rounded-3xl border border-white/10 shadow-xl flex flex-col h-[600px]">
-          <div className="p-6 border-b border-white/5">
+        <div className="bg-[#19191b] rounded-2xl border border-[#ededed]/10  flex flex-col h-[600px]">
+          <div className="p-6 border-b border-[#ededed]/8">
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
               <Clock className="h-4 w-4 text-blue-500" />
               Internal Notes Log
@@ -399,7 +399,7 @@ export default function RepairDetail() {
                       <span className="text-xs font-bold text-white">{note.author}</span>
                       <span className="text-[10px] font-bold text-slate-500">{new Date(note.timestamp).toLocaleString()}</span>
                     </div>
-                    <div className="bg-white/5 border border-white/10 p-3 rounded-2xl text-sm text-slate-300 leading-relaxed">
+                    <div className="bg-white/5 border border-[#ededed]/10 p-3 rounded-2xl text-sm text-slate-300 leading-relaxed">
                       {note.text}
                     </div>
                   </div>
@@ -409,7 +409,7 @@ export default function RepairDetail() {
           </div>
 
           {/* Add Note Input */}
-          <div className="p-4 border-t border-white/5 bg-white/5 m-2 rounded-2xl">
+          <div className="p-4 border-t border-[#ededed]/8 bg-white/5 m-2 rounded-2xl">
             <form onSubmit={handleAddNote} className="flex flex-col gap-3">
               <textarea
                 value={noteInput}
@@ -422,7 +422,7 @@ export default function RepairDetail() {
                 <button
                   type="submit"
                   disabled={isSaving || !noteInput.trim()}
-                  className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg shadow-blue-900/20 flex items-center gap-2"
+                  className="bg-[#dc2626] hover:bg-[#b91c1c] disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2 rounded-full text-xs font-bold transition-all  flex items-center gap-2"
                 >
                   <Send className="h-3 w-3" />
                   Add Note

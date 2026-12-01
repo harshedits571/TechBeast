@@ -154,7 +154,7 @@ export default function Settings() {
     const unselectedProducts = allProducts.filter(p => !selectedIds.includes(p.id));
 
     return (
-      <div className="bg-white/5 p-6 rounded-2xl border border-white/10">
+      <div className="bg-white/5 p-6 rounded-2xl border border-[#ededed]/10">
         <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest mb-4">
           {title}
           <span className="text-xs text-slate-500 normal-case font-normal">{desc}</span>
@@ -167,7 +167,7 @@ export default function Settings() {
             selectedIds.map(id => {
               const prod = allProducts.find(p => p.id === id);
               return (
-                <div key={id} className="flex items-center justify-between bg-black/40 border border-white/5 p-3 rounded-lg group hover:border-white/10 transition-colors">
+                <div key={id} className="flex items-center justify-between bg-black/40 border border-[#ededed]/8 p-3 rounded-lg group hover:border-[#ededed]/10 transition-colors">
                   <span className="text-sm text-slate-200 line-clamp-1">{prod ? prod.title : 'Unknown Product'}</span>
                   <button type="button" onClick={() => handleRemove(id)} className="text-slate-500 hover:text-red-400 p-1 transition-colors">
                     <Trash2 className="w-4 h-4" />
@@ -180,7 +180,7 @@ export default function Settings() {
 
         <select
           onChange={(e) => { handleAdd(e.target.value); e.target.value = ''; }}
-          className="w-full bg-[#0d0d0e] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500 transition-colors"
+          className="w-full bg-[#19191b] border border-[#ededed]/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#ededed]/30 transition-colors"
           defaultValue=""
         >
           <option value="" disabled>-- Select a product to add --</option>
@@ -282,23 +282,23 @@ export default function Settings() {
   if (loading) return <FormSkeleton />;
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <div className="space-y-6 max-w-5xl text-[#ededed]">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Store Settings</h1>
-        <p className="text-sm text-slate-500 mt-1">Manage global configuration, homepage design, and product curation.</p>
+        <h1 className="text-[28px] font-medium tracking-tight text-[#ededed]">Settings</h1>
+        <p className="text-[13px] text-[#85858b] mt-0.5">Store configuration, homepage layout, and product curation</p>
       </div>
 
-      <div className="flex border-b border-white/10 flex-wrap">
-        <button type="button" onClick={() => setActiveTab('general')} className={`px-6 py-3 text-sm font-bold uppercase tracking-wider ${activeTab === 'general' ? 'text-blue-500 border-b-2 border-blue-500' : 'text-slate-400 hover:text-slate-300'}`}>General</button>
-        <button type="button" onClick={() => setActiveTab('homepage')} className={`px-6 py-3 text-sm font-bold uppercase tracking-wider ${activeTab === 'homepage' ? 'text-blue-500 border-b-2 border-blue-500' : 'text-slate-400 hover:text-slate-300'}`}>Homepage & Offers</button>
-        <button type="button" onClick={() => setActiveTab('curation')} className={`px-6 py-3 text-sm font-bold uppercase tracking-wider ${activeTab === 'curation' ? 'text-blue-500 border-b-2 border-blue-500' : 'text-slate-400 hover:text-slate-300'}`}>Product Curation</button>
-        <button type="button" onClick={() => setActiveTab('security')} className={`px-6 py-3 text-sm font-bold uppercase tracking-wider ${activeTab === 'security' ? 'text-red-400 border-b-2 border-red-500' : 'text-slate-400 hover:text-slate-300'}`}>🔒 Security & PIN</button>
+      <div className="flex border-b border-[#ededed]/8 flex-wrap gap-1">
+        <button type="button" onClick={() => setActiveTab('general')} className={`px-4 h-10 text-[13px] font-medium transition-colors border-b-2 ${activeTab === 'general' ? 'text-[#ededed] border-[#dc2626]' : 'text-[#85858b] border-transparent hover:text-[#ededed]'}`}>General</button>
+        <button type="button" onClick={() => setActiveTab('homepage')} className={`px-4 h-10 text-[13px] font-medium transition-colors border-b-2 ${activeTab === 'homepage' ? 'text-[#ededed] border-[#dc2626]' : 'text-[#85858b] border-transparent hover:text-[#ededed]'}`}>Homepage & offers</button>
+        <button type="button" onClick={() => setActiveTab('curation')} className={`px-4 h-10 text-[13px] font-medium transition-colors border-b-2 ${activeTab === 'curation' ? 'text-[#ededed] border-[#dc2626]' : 'text-[#85858b] border-transparent hover:text-[#ededed]'}`}>Product curation</button>
+        <button type="button" onClick={() => setActiveTab('security')} className={`px-4 h-10 text-[13px] font-medium transition-colors border-b-2 ${activeTab === 'security' ? 'text-[#ededed] border-[#dc2626]' : 'text-[#85858b] border-transparent hover:text-[#ededed]'}`}>Security & PIN</button>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-[#0d0d0e] rounded-3xl border border-white/10 shadow-2xl p-8 space-y-8 relative">
+      <form onSubmit={handleSubmit} className="bg-[#19191b] rounded-xl border border-[#ededed]/8 p-6 sm:p-8 space-y-8 relative">
 
         {successMsg && (
-          <div className="bg-emerald-500/10 border border-emerald-500/50 text-emerald-500 px-4 py-3 rounded-xl text-sm font-semibold">
+          <div className="bg-[#4cc38a]/10 border border-[#4cc38a]/30 text-[#4cc38a] px-4 py-3 rounded-lg text-[13px] font-medium">
             {successMsg}
           </div>
         )}
@@ -306,24 +306,23 @@ export default function Settings() {
         {/* GENERAL TAB */}
         {activeTab === 'general' && (
           <div className="space-y-8">
-            {/* 🔒 ADMIN 4-DIGIT SECURITY & DELETION PIN */}
-            <div className="bg-gradient-to-r from-red-950/30 to-amber-950/20 border border-red-500/30 p-6 rounded-2xl space-y-4">
+            <div className="bg-[#141415] border border-[#ededed]/8 p-5 rounded-xl space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-                    <Lock className="w-5 h-5" />
+                  <div className="w-9 h-9 rounded-lg bg-[#232325] border border-[#ededed]/10 flex items-center justify-center text-[#dc2626] shrink-0">
+                    <Lock className="w-4 h-4" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
-                      Admin Security & Deletion PIN
+                    <h3 className="text-[14px] font-medium text-[#ededed]">
+                      Admin deletion PIN
                     </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Required for deleting Products, Lucky Draw Winners, Customer Entries, Prebuilts, and Inventory.
+                    <p className="text-[12px] text-[#85858b] mt-0.5">
+                      Required before deleting products, lucky draw winners, customers, prebuilts, or inventory.
                     </p>
                   </div>
                 </div>
-                <span className="bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full self-start sm:self-center">
-                  Accidental Delete Protection
+                <span className="bg-[#232325] text-[#a1a1a6] border border-[#ededed]/10 text-[11px] font-medium px-2.5 py-1 rounded-md self-start sm:self-center">
+                  Delete protection
                 </span>
               </div>
 
@@ -351,14 +350,14 @@ export default function Settings() {
                       setFormData(prev => ({ ...prev, adminSecurityPin: cleaned }));
                     }}
                     placeholder="1234"
-                    className="w-full bg-slate-950 border border-red-500/40 rounded-xl px-4 py-3 text-amber-300 font-mono text-lg font-black tracking-widest focus:outline-none focus:border-amber-400 transition-colors"
+                    className="w-full bg-slate-950 border border-red-500/40 rounded-xl px-4 py-3 text-amber-300 font-mono text-lg font-semibold tracking-widest focus:outline-none focus:border-amber-400 transition-colors"
                   />
                   <p className="text-[11px] text-slate-500 mt-1.5">
                     Default PIN is <strong className="font-mono text-slate-400">1234</strong>. Enter 4 numeric digits.
                   </p>
                 </div>
 
-                <div className="bg-slate-950/60 border border-white/5 p-4 rounded-xl text-xs text-slate-300 space-y-2 flex flex-col justify-center">
+                <div className="bg-slate-950/60 border border-[#ededed]/8 p-4 rounded-xl text-xs text-slate-300 space-y-2 flex flex-col justify-center">
                   <div className="flex items-center gap-2 text-emerald-400 font-bold">
                     <ShieldCheck className="w-4 h-4" />
                     <span>Active Protection Status</span>
@@ -373,36 +372,36 @@ export default function Settings() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                 Store Name
-                <input required name="storeName" value={formData.storeName} onChange={handleChange} type="text" className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. TechBeast" />
+                <input required name="storeName" value={formData.storeName} onChange={handleChange} type="text" className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. TechBeast" />
               </label>
               <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                 Contact Email
-                <input required name="contactEmail" value={formData.contactEmail} onChange={handleChange} type="email" className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors normal-case tracking-normal font-normal" placeholder="e.g.techbeasthubli@gmail.com" />
+                <input required name="contactEmail" value={formData.contactEmail} onChange={handleChange} type="email" className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case tracking-normal font-normal" placeholder="e.g.techbeasthubli@gmail.com" />
               </label>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                 Support Phone Number
-                <input required name="supportPhone" value={formData.supportPhone} onChange={handleChange} type="text" className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. +91-9535225266" />
+                <input required name="supportPhone" value={formData.supportPhone} onChange={handleChange} type="text" className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. +91-9535225266" />
               </label>
               <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                 Estimated Dispatch Time
-                <input required name="estimatedDispatch" value={formData.estimatedDispatch} onChange={handleChange} type="text" className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. 24 - 48hrs" />
+                <input required name="estimatedDispatch" value={formData.estimatedDispatch} onChange={handleChange} type="text" className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. 24 - 48hrs" />
               </label>
             </div>
             <div className="grid grid-cols-1 gap-8">
               <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                 Bank Offer Text (Global)
-                <input name="bankOfferText" value={formData.bankOfferText} onChange={handleChange} type="text" className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. 7.5% Instant Discount Up To Rs.2000/- with HDFC Bank" />
+                <input name="bankOfferText" value={formData.bankOfferText} onChange={handleChange} type="text" className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. 7.5% Instant Discount Up To Rs.2000/- with HDFC Bank" />
               </label>
               <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                 Default Warranty Text
-                <input required name="warrantyText" value={formData.warrantyText} onChange={handleChange} type="text" className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. 6 Months TechBeast Certified Warranty" />
+                <input required name="warrantyText" value={formData.warrantyText} onChange={handleChange} type="text" className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case tracking-normal font-normal" placeholder="e.g. 6 Months TechBeast Certified Warranty" />
               </label>
             </div>
 
             {/* Direct Gmail Serverless Email Integration */}
-            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl space-y-4">
+            <div className="bg-white/5 border border-[#ededed]/10 p-6 rounded-2xl space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white uppercase tracking-widest flex items-center gap-2">
                   🛡️ Direct Gmail Sending (Secure Vercel Environment)
@@ -417,7 +416,7 @@ export default function Settings() {
               <div>
                 <label className="flex flex-col gap-2 text-xs text-slate-400 font-bold uppercase tracking-widest">
                   Official Store Sender Email
-                  <input name="contactEmail" value={formData.contactEmail || ''} onChange={handleChange} type="email" className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors normal-case font-normal" placeholder="e.g. techbeasthubli@gmail.com" />
+                  <input name="contactEmail" value={formData.contactEmail || ''} onChange={handleChange} type="email" className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case font-normal" placeholder="e.g. techbeasthubli@gmail.com" />
                 </label>
               </div>
 
@@ -438,32 +437,32 @@ export default function Settings() {
         {activeTab === 'homepage' && (
           <div className="space-y-8">
             {/* Promo Banner */}
-            <div className="bg-white/5 p-6 rounded-2xl border border-white/10">
+            <div className="bg-white/5 p-6 rounded-2xl border border-[#ededed]/10">
               <h3 className="text-lg font-bold text-white mb-4">Top Promotional Banner</h3>
               <div className="flex items-center gap-4 mb-4">
-                <input type="checkbox" id="promoBannerEnabled" name="promoBannerEnabled" checked={formData.promoBannerEnabled} onChange={handleChange} className="w-5 h-5 rounded bg-white/5 border border-white/20 text-blue-600 focus:ring-blue-500" />
+                <input type="checkbox" id="promoBannerEnabled" name="promoBannerEnabled" checked={formData.promoBannerEnabled} onChange={handleChange} className="w-5 h-5 rounded bg-white/5 border border-white/20 text-blue-600 focus:ring-[#dc2626]" />
                 <label htmlFor="promoBannerEnabled" className="text-sm font-bold text-slate-300 cursor-pointer">Enable Promo Banner</label>
               </div>
               {formData.promoBannerEnabled && (
                 <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                   Promo Text
-                  <input type="text" name="promoBannerText" value={formData.promoBannerText} onChange={handleChange} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 normal-case font-normal" placeholder="e.g. Weekend Sale! Get 20% off all accessories." />
+                  <input type="text" name="promoBannerText" value={formData.promoBannerText} onChange={handleChange} className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 normal-case font-normal" placeholder="e.g. Weekend Sale! Get 20% off all accessories." />
                 </label>
               )}
             </div>
 
             {/* Hero Banners */}
-            <div className="bg-white/5 p-6 rounded-2xl border border-white/10">
+            <div className="bg-white/5 p-6 rounded-2xl border border-[#ededed]/10">
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-lg font-bold text-white">Hero Banners (Slider)</h3>
-                <button type="button" onClick={addHeroBanner} className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">
+                <button type="button" onClick={addHeroBanner} className="flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">
                   <Plus className="h-4 w-4" /> Add Banner
                 </button>
               </div>
 
               {/* CANVAS ASPECT RATIO CONTROL */}
               {formData.heroBanners.length > 0 && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950/40 p-4 rounded-xl border border-white/5 mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950/40 p-4 rounded-xl border border-[#ededed]/8 mb-4">
                   <div>
                     <h4 className="text-sm font-bold text-white uppercase tracking-wider">Canvas Height Adjuster</h4>
                     <p className="text-xs text-slate-400 mt-0.5">Drag the slider to adjust the height (aspect ratio) of the main hero section.</p>
@@ -496,7 +495,7 @@ export default function Settings() {
                   <div
                     ref={canvasRef}
                     style={{ aspectRatio: `${formData.heroAspectRatio || 1.5} / 1` }}
-                    className="relative w-full bg-slate-950 rounded-2xl border border-white/10 overflow-hidden select-none"
+                    className="relative w-full bg-slate-950 rounded-2xl border border-[#ededed]/10 overflow-hidden select-none"
                   >
                     {formData.heroBanners.map((banner, index) => {
                       const x = banner.x !== undefined ? banner.x : 0;
@@ -562,7 +561,7 @@ export default function Settings() {
                             }}
                             className="absolute inset-0 bg-black/40 opacity-0 group-hover/banner:opacity-100 transition-opacity flex flex-col justify-between p-2 cursor-move"
                           >
-                            <div className="bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded self-start">
+                            <div className="bg-blue-600 text-white text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded self-start">
                               Banner {index + 1}
                             </div>
 
@@ -571,7 +570,7 @@ export default function Settings() {
                             </div>
                           </div>
 
-                          <div className="absolute top-2 left-2 bg-slate-950/80 backdrop-blur-sm border border-white/15 px-1.5 py-0.5 rounded text-[9px] font-black text-white z-20 pointer-events-none group-hover/banner:hidden">
+                          <div className="absolute top-2 left-2 bg-slate-950/80 backdrop-blur-sm border border-white/15 px-1.5 py-0.5 rounded text-[9px] font-semibold text-white z-20 pointer-events-none group-hover/banner:hidden">
                             #{index + 1}
                           </div>
 
@@ -608,7 +607,7 @@ export default function Settings() {
               ) : (
                 <div className="space-y-6">
                   {formData.heroBanners.map((banner, index) => (
-                    <div key={index} className="flex gap-6 items-start p-4 bg-[#0d0d0e] rounded-xl border border-white/5">
+                    <div key={index} className="flex gap-6 items-start p-4 bg-[#19191b] rounded-xl border border-[#ededed]/8">
                       <div className="w-48 flex-shrink-0">
                         <ImageUpload
                           images={banner.imageUrl ? [banner.imageUrl] : []}
@@ -620,7 +619,7 @@ export default function Settings() {
                         <div className="grid grid-cols-2 gap-4">
                           <label className="flex flex-col gap-2 text-xs text-slate-400 font-bold uppercase tracking-widest">
                             Link URL (Optional)
-                            <input type="text" value={banner.link} onChange={(e) => updateHeroBanner(index, 'link', e.target.value)} className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm normal-case font-normal" placeholder="/products?category=Laptops" />
+                            <input type="text" value={banner.link} onChange={(e) => updateHeroBanner(index, 'link', e.target.value)} className="bg-white/5 border border-[#ededed]/10 rounded-lg px-3 py-2 text-white text-sm normal-case font-normal" placeholder="/products?category=Laptops" />
                           </label>
 
                           <label className="flex flex-col gap-2 text-xs text-slate-400 font-bold uppercase tracking-widest">
@@ -629,17 +628,17 @@ export default function Settings() {
                               <select
                                 value={banner.fitMode || 'cover'}
                                 onChange={(e) => updateHeroBanner(index, 'fitMode', e.target.value)}
-                                className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-blue-500 font-normal font-sans"
+                                className="flex-1 bg-white/5 border border-[#ededed]/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#ededed]/30 font-normal font-sans"
                               >
-                                <option value="cover" className="bg-[#0d0d0e]">Cover (Fill & Crop)</option>
-                                <option value="contain" className="bg-[#0d0d0e]">Contain (Fit Fully)</option>
-                                <option value="fill" className="bg-[#0d0d0e]">Stretch (Distort to Fit)</option>
+                                <option value="cover" className="bg-[#19191b]">Cover (Fill & Crop)</option>
+                                <option value="contain" className="bg-[#19191b]">Contain (Fit Fully)</option>
+                                <option value="fill" className="bg-[#19191b]">Stretch (Distort to Fit)</option>
                               </select>
                               {banner.imageUrl && (
                                 <button
                                   type="button"
                                   onClick={() => autoFitBannerImage(index)}
-                                  className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider whitespace-nowrap"
+                                  className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider whitespace-nowrap"
                                   title="Automatically adjusts height to match image aspect ratio perfectly"
                                 >
                                   Auto-Fit Size
@@ -649,14 +648,14 @@ export default function Settings() {
                           </label>
                         </div>
 
-                        <div className="grid grid-cols-4 gap-2 pt-2 border-t border-white/5">
+                        <div className="grid grid-cols-4 gap-2 pt-2 border-t border-[#ededed]/8">
                           <label className="flex flex-col gap-1 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                             X Pos (%)
                             <input
                               type="number"
                               value={banner.x !== undefined ? banner.x : 0}
                               onChange={(e) => updateHeroBanner(index, 'x', Number(e.target.value))}
-                              className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-white text-xs text-center font-normal"
+                              className="bg-white/5 border border-[#ededed]/10 rounded-lg px-2 py-1 text-white text-xs text-center font-normal"
                             />
                           </label>
                           <label className="flex flex-col gap-1 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
@@ -665,7 +664,7 @@ export default function Settings() {
                               type="number"
                               value={banner.y !== undefined ? banner.y : 0}
                               onChange={(e) => updateHeroBanner(index, 'y', Number(e.target.value))}
-                              className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-white text-xs text-center font-normal"
+                              className="bg-white/5 border border-[#ededed]/10 rounded-lg px-2 py-1 text-white text-xs text-center font-normal"
                             />
                           </label>
                           <label className="flex flex-col gap-1 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
@@ -674,7 +673,7 @@ export default function Settings() {
                               type="number"
                               value={banner.w !== undefined ? banner.w : 50}
                               onChange={(e) => updateHeroBanner(index, 'w', Number(e.target.value))}
-                              className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-white text-xs text-center font-normal"
+                              className="bg-white/5 border border-[#ededed]/10 rounded-lg px-2 py-1 text-white text-xs text-center font-normal"
                             />
                           </label>
                           <label className="flex flex-col gap-1 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
@@ -683,7 +682,7 @@ export default function Settings() {
                               type="number"
                               value={banner.h !== undefined ? banner.h : 50}
                               onChange={(e) => updateHeroBanner(index, 'h', Number(e.target.value))}
-                              className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-white text-xs text-center font-normal"
+                              className="bg-white/5 border border-[#ededed]/10 rounded-lg px-2 py-1 text-white text-xs text-center font-normal"
                             />
                           </label>
                         </div>
@@ -698,33 +697,33 @@ export default function Settings() {
             </div>
 
             {/* Promo Cards */}
-            <div className="bg-white/5 p-6 rounded-2xl border border-white/10">
+            <div className="bg-white/5 p-6 rounded-2xl border border-[#ededed]/10">
               <h3 className="text-lg font-bold text-white mb-4">Promotional Cards</h3>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {['card1', 'card2'].map((cardKey, index) => {
                   const card = formData.promoCards?.[cardKey as keyof typeof formData.promoCards] || { subtitle: '', title: '', link: '', bgColor: 'blue' };
                   return (
-                    <div key={cardKey} className="p-4 bg-[#0d0d0e] rounded-xl border border-white/5 space-y-4">
+                    <div key={cardKey} className="p-4 bg-[#19191b] rounded-xl border border-[#ededed]/8 space-y-4">
                       <h4 className="text-white font-bold mb-2">Card {index + 1}</h4>
                       <label className="flex flex-col gap-2 text-xs text-slate-400 font-bold uppercase tracking-widest">
                         Subtitle (Small Text)
-                        <input type="text" value={card.subtitle} onChange={(e) => setFormData({ ...formData, promoCards: { ...formData.promoCards, [cardKey]: { ...card, subtitle: e.target.value } } })} className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm normal-case" placeholder="e.g. Weekend Deals" />
+                        <input type="text" value={card.subtitle} onChange={(e) => setFormData({ ...formData, promoCards: { ...formData.promoCards, [cardKey]: { ...card, subtitle: e.target.value } } })} className="bg-white/5 border border-[#ededed]/10 rounded-lg px-3 py-2 text-white text-sm normal-case" placeholder="e.g. Weekend Deals" />
                       </label>
                       <label className="flex flex-col gap-2 text-xs text-slate-400 font-bold uppercase tracking-widest">
                         Title (Large Text)
-                        <input type="text" value={card.title} onChange={(e) => setFormData({ ...formData, promoCards: { ...formData.promoCards, [cardKey]: { ...card, title: e.target.value } } })} className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm normal-case" placeholder="e.g. Next-gen gaming console" />
+                        <input type="text" value={card.title} onChange={(e) => setFormData({ ...formData, promoCards: { ...formData.promoCards, [cardKey]: { ...card, title: e.target.value } } })} className="bg-white/5 border border-[#ededed]/10 rounded-lg px-3 py-2 text-white text-sm normal-case" placeholder="e.g. Next-gen gaming console" />
                       </label>
                       <label className="flex flex-col gap-2 text-xs text-slate-400 font-bold uppercase tracking-widest">
                         Link URL
-                        <input type="text" value={card.link} onChange={(e) => setFormData({ ...formData, promoCards: { ...formData.promoCards, [cardKey]: { ...card, link: e.target.value } } })} className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm normal-case" placeholder="/products" />
+                        <input type="text" value={card.link} onChange={(e) => setFormData({ ...formData, promoCards: { ...formData.promoCards, [cardKey]: { ...card, link: e.target.value } } })} className="bg-white/5 border border-[#ededed]/10 rounded-lg px-3 py-2 text-white text-sm normal-case" placeholder="/products" />
                       </label>
                       <label className="flex flex-col gap-2 text-xs text-slate-400 font-bold uppercase tracking-widest">
                         Background Color
-                        <select value={card.bgColor} onChange={(e) => setFormData({ ...formData, promoCards: { ...formData.promoCards, [cardKey]: { ...card, bgColor: e.target.value } } })} className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm normal-case">
-                          <option value="blue" className="bg-[#0d0d0e]">Blue</option>
-                          <option value="red" className="bg-[#0d0d0e]">Red</option>
-                          <option value="green" className="bg-[#0d0d0e]">Green</option>
-                          <option value="dark" className="bg-[#0d0d0e]">Dark Slate</option>
+                        <select value={card.bgColor} onChange={(e) => setFormData({ ...formData, promoCards: { ...formData.promoCards, [cardKey]: { ...card, bgColor: e.target.value } } })} className="bg-white/5 border border-[#ededed]/10 rounded-lg px-3 py-2 text-white text-sm normal-case">
+                          <option value="blue" className="bg-[#19191b]">Blue</option>
+                          <option value="red" className="bg-[#19191b]">Red</option>
+                          <option value="green" className="bg-[#19191b]">Green</option>
+                          <option value="dark" className="bg-[#19191b]">Dark Slate</option>
                         </select>
                       </label>
                     </div>
@@ -734,10 +733,10 @@ export default function Settings() {
             </div>
 
             {/* Flash Sale */}
-            <div className="bg-white/5 p-6 rounded-2xl border border-white/10">
+            <div className="bg-white/5 p-6 rounded-2xl border border-[#ededed]/10">
               <h3 className="text-lg font-bold text-white mb-4">Flash Sale Deals</h3>
               <div className="flex items-center gap-4 mb-4">
-                <input type="checkbox" id="flashSaleEnabled" name="flashSaleEnabled" checked={formData.flashSaleEnabled} onChange={handleChange} className="w-5 h-5 rounded bg-white/5 border border-white/20 text-blue-600 focus:ring-blue-500" />
+                <input type="checkbox" id="flashSaleEnabled" name="flashSaleEnabled" checked={formData.flashSaleEnabled} onChange={handleChange} className="w-5 h-5 rounded bg-white/5 border border-white/20 text-blue-600 focus:ring-[#dc2626]" />
                 <label htmlFor="flashSaleEnabled" className="text-sm font-bold text-slate-300 cursor-pointer">Enable Flash Sale Section</label>
               </div>
 
@@ -746,16 +745,16 @@ export default function Settings() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                       Flash Sale Badge Text
-                      <input type="text" name="flashSaleTitle" value={formData.flashSaleTitle || ''} onChange={handleChange} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 normal-case font-normal" placeholder="e.g. Flash Sale" />
+                      <input type="text" name="flashSaleTitle" value={formData.flashSaleTitle || ''} onChange={handleChange} className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 normal-case font-normal" placeholder="e.g. Flash Sale" />
                     </label>
                     <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                       Flash Sale Subtitle
-                      <input type="text" name="flashSaleSubtitle" value={formData.flashSaleSubtitle || ''} onChange={handleChange} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 normal-case font-normal" placeholder="e.g. Today's Special Deals" />
+                      <input type="text" name="flashSaleSubtitle" value={formData.flashSaleSubtitle || ''} onChange={handleChange} className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 normal-case font-normal" placeholder="e.g. Today's Special Deals" />
                     </label>
                   </div>
                   <label className="flex flex-col gap-2 text-sm text-slate-400 font-bold uppercase tracking-widest">
                     End Date/Time
-                    <input type="datetime-local" name="flashSaleEndTime" value={formData.flashSaleEndTime ? new Date(formData.flashSaleEndTime).toISOString().slice(0, 16) : ''} onChange={(e) => setFormData({ ...formData, flashSaleEndTime: new Date(e.target.value).toISOString() })} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 normal-case font-normal" />
+                    <input type="datetime-local" name="flashSaleEndTime" value={formData.flashSaleEndTime ? new Date(formData.flashSaleEndTime).toISOString().slice(0, 16) : ''} onChange={(e) => setFormData({ ...formData, flashSaleEndTime: new Date(e.target.value).toISOString() })} className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ededed]/30 normal-case font-normal" />
                   </label>
 
                   <div className="pt-4">
@@ -778,13 +777,13 @@ export default function Settings() {
         {/* SECURITY TAB */}
         {activeTab === 'security' && (
           <div className="space-y-6">
-            <div className="bg-gradient-to-br from-red-950/40 via-slate-900 to-amber-950/20 border border-red-500/30 p-8 rounded-3xl space-y-6">
-              <div className="flex items-center gap-4 border-b border-white/10 pb-5">
+            <div className="bg-gradient-to-br from-red-950/40 via-slate-900 to-amber-950/20 border border-red-500/30 p-8 rounded-2xl space-y-6">
+              <div className="flex items-center gap-4 border-b border-[#ededed]/10 pb-5">
                 <div className="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
                   <ShieldAlert className="w-8 h-8" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black text-white uppercase tracking-tight">
+                  <h3 className="text-xl font-semibold text-white uppercase tracking-tight">
                     Admin 4-Digit Security PIN Management
                   </h3>
                   <p className="text-xs text-slate-400 mt-1">
@@ -818,14 +817,14 @@ export default function Settings() {
                       setFormData(prev => ({ ...prev, adminSecurityPin: cleaned }));
                     }}
                     placeholder="1234"
-                    className="w-full bg-slate-950 border-2 border-red-500/50 focus:border-amber-400 rounded-2xl px-5 py-4 text-amber-300 font-mono text-2xl font-black tracking-[0.3em] text-center focus:outline-none transition-all shadow-inner"
+                    className="w-full bg-slate-950 border-2 border-red-500/50 focus:border-amber-400 rounded-2xl px-5 py-4 text-amber-300 font-mono text-2xl font-semibold tracking-[0.3em] text-center focus:outline-none transition-all shadow-inner"
                   />
                   <p className="text-xs text-slate-400">
                     💡 The factory default PIN is <strong className="font-mono text-amber-300">1234</strong>. Change it here anytime and click <strong>"Save Settings"</strong> below.
                   </p>
                 </div>
 
-                <div className="bg-slate-950/80 border border-white/10 p-5 rounded-2xl space-y-3">
+                <div className="bg-slate-950/80 border border-[#ededed]/10 p-5 rounded-2xl space-y-3">
                   <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" /> Protected Operations
                   </h4>
@@ -842,8 +841,8 @@ export default function Settings() {
           </div>
         )}
 
-        <div className="flex justify-end pt-6 border-t border-white/10 pb-2">
-          <button type="submit" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full text-sm font-bold transition-all shadow-lg shadow-blue-900/20 uppercase tracking-wider flex items-center gap-2">
+        <div className="flex justify-end pt-6 border-t border-[#ededed]/10 pb-2">
+          <button type="submit" disabled={isSubmitting} className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-8 py-3 rounded-full text-sm font-bold transition-all  uppercase tracking-wider flex items-center gap-2">
             <Save className="h-4 w-4" />
             {isSubmitting ? "Saving..." : "Save Settings"}
           </button>

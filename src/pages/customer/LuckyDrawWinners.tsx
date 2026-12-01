@@ -76,61 +76,59 @@ export default function LuckyDrawWinners() {
   const uniqueContests = Array.from(new Set(winners.map(w => w.campaignName || `Round #${w.roundNumber || 1}`))).filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#fafafa] text-[#171717] py-10 px-4 sm:px-6 lg:px-8">
       <SEO
-        title="Lucky Draw Winners & Hall of Fame - Tech Beast Hubli"
-        description="Official Tech Beast Lucky Draw winners announcement list. See verified customer winners for laptops, gaming accessories, and gift hampers!"
+        title="Lucky Draw Winners - Tech Beast Hubli"
+        description="Official Tech Beast Lucky Draw winners list. Verified store customer winners for laptops, gaming accessories, and gift hampers."
       />
 
-      <div className="max-w-5xl mx-auto space-y-8">
-        
+      <div className="max-w-5xl mx-auto space-y-6">
         {/* Header */}
-        <div className="text-center space-y-3 bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xs">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black uppercase tracking-wider">
-            <Trophy className="w-4 h-4 text-amber-600" />
-            <span>Official Hall of Fame</span>
+        <div className="bg-white border border-[#171717]/8 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#d97706]">
+              <Trophy className="w-4 h-4" strokeWidth={1.5} />
+              <span>Verified store winners</span>
+            </div>
+            <h1 className="text-[28px] sm:text-[34px] font-medium text-[#171717] tracking-tight">
+              Lucky Draw Winners
+            </h1>
+            <p className="text-[14px] text-[#525252] max-w-lg">
+              Tech Beast Hubli in-store giveaway winners and prize announcements.
+            </p>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 uppercase tracking-tight">
-            Lucky Draw Winners
-          </h1>
-
-          <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto font-medium">
-            Congratulations to all our lucky Tech Beast store customers who won exciting gaming gear and accessories!
-          </p>
-
-          <div className="pt-2">
-            <Link
-              to="/lucky-draw"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md shadow-red-600/20 transition"
-            >
-              <Sparkles className="w-4 h-4" /> Enter Store Lucky Draw <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+          <Link
+            to="/lucky-draw"
+            className="inline-flex items-center gap-2 px-5 h-10 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-medium text-[13px] rounded-lg transition-colors shrink-0 self-start sm:self-center"
+          >
+            <span>Enter lucky draw</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
         </div>
 
         {/* Search & Filter Bar */}
-        <div className="bg-white border border-slate-200/80 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+        <div className="bg-white border border-[#171717]/8 p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#737373] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search winner name, ticket no, contest..."
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-red-500 focus:bg-white focus:outline-none font-medium"
+              placeholder="Search winner, ticket no, or contest"
+              className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg pl-9 pr-4 h-9 text-[13px] text-[#171717] placeholder-[#737373] focus:border-[#171717]/30 focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <span className="text-xs text-slate-500 font-bold uppercase tracking-wider whitespace-nowrap">Filter Contest:</span>
+            <span className="text-[12px] text-[#737373] whitespace-nowrap">Contest:</span>
             <select
               value={selectedContest}
               onChange={(e) => setSelectedContest(e.target.value)}
-              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer max-w-[240px] truncate"
+              className="bg-[#fafafa] border border-[#171717]/10 rounded-lg px-3 h-9 text-[13px] font-medium text-[#171717] focus:outline-none cursor-pointer max-w-[240px] truncate w-full sm:w-auto"
             >
-              <option value="all">All Contests & Events</option>
-              {uniqueContests.map(c => (
+              <option value="all">All contests</option>
+              {uniqueContests.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
@@ -139,14 +137,14 @@ export default function LuckyDrawWinners() {
 
         {/* Winners List Grid */}
         {loading ? (
-          <div className="py-20 text-center">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-red-600 mx-auto mb-3" />
-            <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">Loading verified winners...</p>
+          <div className="py-16 text-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-2 border-[#dc2626] border-t-transparent mx-auto mb-3" />
+            <p className="text-[13px] text-[#737373]">Loading verified winners...</p>
           </div>
         ) : filteredWinners.length === 0 ? (
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-12 text-center space-y-4 shadow-xs">
-            <div className="w-16 h-16 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mx-auto border border-amber-200">
-              <Gift className="w-8 h-8" />
+          <div className="bg-white border border-[#171717]/8 rounded-2xl p-12 text-center space-y-3">
+            <div className="w-12 h-12 bg-[#f4f4f5] text-[#d97706] rounded-xl flex items-center justify-center mx-auto">
+              <Gift className="w-6 h-6" strokeWidth={1.5} />
             </div>
             <h3 className="text-lg font-bold text-slate-900 uppercase">No Winners Recorded Yet</h3>
             <p className="text-xs text-slate-500 max-w-md mx-auto">

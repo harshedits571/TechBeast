@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import {
   MessageCircle,
@@ -15,7 +15,8 @@ import {
   ExternalLink,
   Share2,
   Check,
-  FileText
+  FileText,
+  ChevronDown
 } from 'lucide-react';
 import { db } from '../../lib/firebase';
 import { collection, getDocs, addDoc, query, limit, setDoc, doc } from 'firebase/firestore';
@@ -30,6 +31,7 @@ interface ComponentOption {
   name: string;
   price: number;
   category?: string;
+  componentType?: string;
   brand?: string;
   socket?: string; // 'LGA1700' | 'LGA1851' | 'AM5' | 'AM4'
   socketName?: string;
@@ -118,6 +120,89 @@ const DEFAULT_FALLBACK_COMPONENTS: ComponentOption[] = [
   { id: 'case-4000d', name: 'Corsair 4000D Airflow Tempered Glass Mid-Tower', price: 7490, category: 'Cabinet', brand: 'Corsair', inStock: true },
 ];
 
+interface ComponentSelectProps {
+  options: ComponentOption[];
+  selected?: ComponentOption;
+  onSelect: (option: ComponentOption) => void;
+}
+
+function ComponentSelect({ options, selected, onSelect }: ComponentSelectProps) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="relative w-full min-w-0">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        className="w-full min-h-11 bg-white border border-[#171717]/15 hover:border-[#171717]/30 rounded-lg px-3 py-2.5 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
+      >
+        <span className="text-[13px] sm:text-sm font-medium text-[#171717] leading-snug break-words min-w-0">
+          {selected?.name || options[0]?.name || '-- Select --'}
+        </span>
+        <span className="flex items-center gap-2 shrink-0">
+          {selected && selected.price > 0 && (
+            <span className="text-[12px] sm:text-[13px] font-mono font-medium text-[#525252] tabular-nums">
+              ₹{selected.price.toLocaleString('en-IN')}
+            </span>
+          )}
+          <ChevronDown
+            className={`w-4 h-4 text-[#737373] transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+            strokeWidth={1.75}
+          />
+        </span>
+      </button>
+
+      {open && (
+        <div className="absolute left-0 right-0 mt-1.5 z-30 bg-white border border-[#171717]/15 rounded-xl shadow-lg max-h-64 overflow-y-auto divide-y divide-[#171717]/6">
+          {options.map((opt) => {
+            const isSelected = opt.id === selected?.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  onSelect(opt);
+                  setOpen(false);
+                }}
+                className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                  isSelected ? 'bg-[#f4f4f5]' : 'hover:bg-[#fafafa]'
+                }`}
+              >
+                <span className="flex items-start gap-2 min-w-0">
+                  <Check
+                    className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${isSelected ? 'text-[#dc2626] opacity-100' : 'opacity-0'}`}
+                    strokeWidth={2}
+                  />
+                  <span className={`text-[13px] leading-snug break-words ${isSelected ? 'font-semibold text-[#171717]' : 'font-medium text-[#525252]'}`}>
+                    {opt.name}
+                  </span>
+                </span>
+                {opt.price > 0 && (
+                  <span className="text-[12px] font-mono font-medium text-[#171717] tabular-nums shrink-0">
+                    ₹{opt.price.toLocaleString('en-IN')}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function CustomPCBuilder() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -204,6 +289,7 @@ export default function CustomPCBuilder() {
               name: name,
               price: Number(data.price || 0),
               category: data.category || 'Other',
+              componentType: data.componentType || '',
               brand: data.brand || inferBrand(name),
               inStock: inStock,
               cpuPlatform: data.cpuPlatform || inferPlatform(name, data.brand),
@@ -304,13 +390,44 @@ export default function CustomPCBuilder() {
     return DEFAULT_FALLBACK_COMPONENTS;
   }, [dbProducts, dbInventory]);
 
-  // Category retrieval helper - ALWAYS prepends explicit '-- Select --' (price: 0) option
+  // Category retrieval helper - excludes laptops/full systems and falls back to default PC parts if store has none for that slot
   const getCategoryItems = (categoryKeywords: string[], defaultName: string): ComponentOption[] => {
-    const matched = allStoreItems.filter(item => {
-      const cat = (item.category || '').toLowerCase();
+    const excludedCategories = [
+      'laptop', 'used laptops', 'new laptops', 'prebuilt', 'pre-built',
+      'desktops', 'desktop', 'accessories', 'accessory', 'spare parts', 'assembled pc'
+    ];
+
+    const matchesKeywords = (item: ComponentOption) => {
+      const cat = (item.category || '').toLowerCase().trim();
+      const compType = (item.componentType || '').toLowerCase().trim();
       const name = (item.name || '').toLowerCase();
-      return categoryKeywords.some(kw => cat.includes(kw.toLowerCase()) || name.includes(kw.toLowerCase()));
-    });
+
+      // Never include full laptops, prebuilt PCs, desktops, or accessories unless explicitly tagged as a component
+      if (!compType && excludedCategories.some(ex => cat.includes(ex))) {
+        return false;
+      }
+      if (compType === 'assembled pc') {
+        return false;
+      }
+
+      if (compType) {
+        return categoryKeywords.some(kw => compType.includes(kw.toLowerCase()));
+      }
+
+      const isGenericPartCat = cat === 'components' || cat === 'component' || cat === 'desktop parts' || cat === 'other' || cat === '';
+      if (!isGenericPartCat) {
+        return categoryKeywords.some(kw => cat.includes(kw.toLowerCase()));
+      }
+
+      return categoryKeywords.some(kw => name.includes(kw.toLowerCase()));
+    };
+
+    let matched = allStoreItems.filter(matchesKeywords);
+
+    // If live store inventory has no parts for this specific slot, supplement from default PC catalog
+    if (matched.length === 0) {
+      matched = DEFAULT_FALLBACK_COMPONENTS.filter(matchesKeywords);
+    }
 
     const noneOption: ComponentOption = {
       id: `none-${categoryKeywords[0].toLowerCase().replace(/\s+/g, '-')}`,
@@ -525,213 +642,191 @@ export default function CustomPCBuilder() {
   };
 
   return (
-    <div className="bg-slate-50 text-slate-800 min-h-screen py-8 pb-24 lg:pb-8 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#fafafa] text-[#171717] min-h-screen py-6 sm:py-8 pb-24 lg:pb-12 px-4 sm:px-6 lg:px-8">
       <SEO
         title={`${platform.toUpperCase()} Custom PC Builder - Tech Beast Hubli`}
         description="Configure your custom PC with store inventory items, live itemized prices, and store quotations."
       />
 
-      <div className="max-w-7xl mx-auto space-y-6">
+      <div className="max-w-[1440px] mx-auto space-y-6">
 
         {/* Navigation & Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 pb-4 bg-white p-4 rounded-2xl shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-[#171717]/8 bg-white px-4 sm:px-5 py-3.5 rounded-xl">
           <button
             onClick={() => navigate('/custom-pc')}
-            className="text-slate-600 hover:text-slate-900 flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-colors"
+            className="text-[#525252] hover:text-[#171717] flex items-center gap-2 text-[13px] font-medium transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Platform Choice
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+            <span>Back to platforms</span>
           </button>
 
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-slate-500 uppercase tracking-widest font-bold hidden sm:inline">Selected Platform:</span>
+          <div className="flex items-center gap-2">
+            <span className="text-[12px] text-[#737373] hidden sm:inline mr-1">Platform:</span>
             <button
               onClick={() => navigate('/custom-pc/builder?platform=intel')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${platform === 'intel' ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+              className={`px-3.5 h-8 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
+                platform === 'intel'
+                  ? 'bg-[#171717] text-white'
+                  : 'bg-[#f4f4f5] text-[#525252] hover:text-[#171717]'
+              }`}
             >
-              Intel Build
+              Intel
             </button>
             <button
               onClick={() => navigate('/custom-pc/builder?platform=amd')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${platform === 'amd' ? 'bg-red-600 text-white shadow-md shadow-red-500/20' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+              className={`px-3.5 h-8 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
+                platform === 'amd'
+                  ? 'bg-[#dc2626] text-white'
+                  : 'bg-[#f4f4f5] text-[#525252] hover:text-[#171717]'
+              }`}
             >
-              AMD Build
+              AMD
             </button>
           </div>
         </div>
 
         {/* Notice info if Admin database has no products yet */}
         {allStoreItems.length === 0 && !loading && (
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center gap-3">
+          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center gap-3">
             <AlertCircle className="w-5 h-5 shrink-0 text-amber-600" />
             <div>
-              <strong>Admin Panel Integration Ready:</strong> Add products under <em>Processor, Motherboard, RAM, GPU, Cabinet, Power Supply, SSD</em> in your <strong>Admin Panel</strong> to populate your store's live PC builder!
+              <strong>Admin Panel Integration Ready:</strong> Add products under <em>Components</em> in your <strong>Admin Panel</strong> to populate your store's live PC builder.
             </div>
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
           {/* --- COMPONENT SELECTION GRID (FIRST ON MOBILE) --- */}
-          <div className="lg:col-span-8 space-y-5 order-1 lg:order-2">
+          <div className="lg:col-span-8 min-w-0 space-y-5 order-1 lg:order-2">
 
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-6 shadow-sm">
+            <div className="bg-white border border-[#171717]/8 rounded-2xl p-4 sm:p-6 space-y-5">
 
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                  <Cpu className="w-5 h-5 text-blue-600" />
-                  {platform === 'intel' ? 'Intel Custom PC Configurator' : 'AMD Custom PC Configurator'}
-                </h2>
-                <span className="text-xs text-slate-500 font-medium hidden sm:inline">Sourced from Admin Store Inventory</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#171717]/8 pb-4">
+                <h1 className="text-[18px] sm:text-[20px] font-semibold text-[#171717] flex items-center gap-2 tracking-tight">
+                  <Cpu className="w-5 h-5 text-[#dc2626]" strokeWidth={1.75} />
+                  <span>{platform === 'intel' ? 'Intel Custom PC Configurator' : 'AMD Custom PC Configurator'}</span>
+                </h1>
+                <span className="text-[12px] text-[#737373] font-medium">Live store inventory & compatibility</span>
               </div>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
 
                 {/* 1. Free OS */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span>Free OS License Key</span>
-                    <span className="text-emerald-600 font-bold">FREE INCLUDED</span>
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-[#525252]">OS License Key</span>
+                    <span className="text-[#16a34a] font-medium">Free Included</span>
                   </div>
-                  <select disabled className="w-full bg-white border border-slate-200 rounded-xl p-3 text-sm text-slate-700 cursor-not-allowed">
+                  <select disabled className="w-full max-w-full min-w-0 h-11 bg-white border border-[#171717]/10 rounded-lg px-3 text-sm text-[#525252] cursor-not-allowed">
                     <option>Windows 11 Pro Genuine License Key (Activated)</option>
                   </select>
                 </div>
 
-                {/* 2. Free Gift Bundle (Tiered based on ₹20,000 purchase or Custom Combos) */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span className="flex items-center gap-1.5">
-                      <span>{finalPrice >= 20000 ? '🎉 Free 8-Item Mega Accessories Pack' : '🎁 Free 4-Item Essential Accessories Pack'}</span>
-                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${finalPrice >= 20000 ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'}`}>
-                        {finalPrice >= 20000 ? '₹20K+ UNLOCKED' : 'UNDER ₹20K'}
+                {/* 2. Free Gift Bundle */}
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="flex items-center gap-2 font-medium text-[#525252]">
+                      <span>{finalPrice >= 20000 ? '8-Item Mega Accessories Pack' : '4-Item Essential Accessories Pack'}</span>
+                      <span className={`px-2 py-0.5 rounded text-[11px] font-medium ${finalPrice >= 20000 ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-[#f4f4f5] text-[#525252] border border-[#171717]/10'}`}>
+                        {finalPrice >= 20000 ? '₹20K+ Unlocked' : 'Under ₹20K'}
                       </span>
                     </span>
-                    <span className="text-emerald-600 font-bold">FREE INCLUDED</span>
+                    <span className="text-[#16a34a] font-medium">Free Included</span>
                   </div>
                   <select
                     value={selectedGiftComboId}
                     onChange={(e) => setSelectedGiftComboId(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl p-3 text-sm text-slate-800 font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="w-full max-w-full min-w-0 h-11 bg-white border border-[#171717]/15 rounded-lg px-3 text-sm text-[#171717] font-medium focus:border-[#171717] focus:outline-none"
                   >
                     <option value="auto">
-                      ⚡ Auto Tier ({finalPrice >= 20000 ? '8-Item Mega Pack for ₹20K+' : '4-Item Essential Pack'})
+                      Auto Tier ({finalPrice >= 20000 ? '8-Item Mega Pack for ₹20K+' : '4-Item Essential Pack'})
                     </option>
-                    <option value="8-item">🎉 8-Item Mega Tech Beast Pack</option>
-                    <option value="4-item">🎁 4-Item Essential Tech Beast Pack</option>
+                    <option value="8-item">8-Item Mega Tech Beast Pack</option>
+                    <option value="4-item">4-Item Essential Tech Beast Pack</option>
                     {settings?.accessoryCombos?.map((combo) => (
                       <option key={combo.id} value={combo.id}>
-                        ✨ {combo.name} ({combo.items?.length || 0} items)
+                        {combo.name} ({combo.items?.length || 0} items)
                       </option>
                     ))}
                   </select>
-                  <p className="text-[11px] text-slate-500 font-medium">
+                  <p className="text-[12px] text-[#737373]">
                     {finalPrice >= 20000
-                      ? '✨ Builds of ₹20,000 and above qualify for the full 8-item accessories gift pack!'
-                      : '✨ Builds under ₹20,000 receive 4 essential free accessories. Add more components to unlock the 8-item pack!'}
+                      ? 'Builds of ₹20,000 and above qualify for the full 8-item accessories pack.'
+                      : 'Builds under ₹20,000 include 4 free essential accessories. Reach ₹20,000 to unlock the 8-item pack.'}
                   </p>
                 </div>
 
-                {/* 3. PROCESSOR (CPU) - STRICT AMD / INTEL ISOLATION */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span className="flex items-center gap-2">
-                      Processor (CPU) *
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${platform === 'intel' ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'
-                        }`}>
-                        {platform.toUpperCase()} ONLY
+                {/* 3. PROCESSOR (CPU) */}
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="flex items-center gap-2 font-medium text-[#171717]">
+                      <span>Processor (CPU) *</span>
+                      <span className={`px-2 py-0.5 rounded text-[11px] font-medium ${platform === 'intel' ? 'bg-[#171717] text-white' : 'bg-[#dc2626] text-white'}`}>
+                        {platform === 'intel' ? 'Intel' : 'AMD'}
                       </span>
                     </span>
-                    {selectedCPU?.socket && <span className="text-blue-600 font-mono text-[11px]">Socket: {selectedCPU.socket}</span>}
+                    {selectedCPU?.socket && <span className="text-[#525252] font-mono text-[12px]">Socket: {selectedCPU.socket}</span>}
                   </div>
-                  <select
-                    value={selectedCPU?.id || ''}
-                    onChange={(e) => {
-                      const item = cpus.find(c => c.id === e.target.value);
-                      if (item) setSelectedCPU(item);
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-medium focus:outline-none focus:border-blue-600 transition-colors"
-                  >
-                    {cpus.map(cpu => (
-                      <option key={cpu.id} value={cpu.id} className="text-slate-900">
-                        {cpu.name} {cpu.price > 0 ? `— ₹${cpu.price.toLocaleString('en-IN')}` : ''}
-                      </option>
-                    ))}
-                  </select>
+                  <ComponentSelect
+                    options={cpus}
+                    selected={selectedCPU}
+                    onSelect={(item) => setSelectedCPU(item)}
+                  />
                 </div>
 
-                {/* 4. MOTHERBOARD (Auto Compatible) */}
-                <div className="bg-slate-50 border border-blue-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span className="flex items-center gap-2">
-                      Motherboard *
-                      {selectedCPU?.socket && <span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-[10px]">Auto-Matched ({selectedCPU.socket})</span>}
+                {/* 4. MOTHERBOARD */}
+                <div className="bg-[#fafafa] border border-[#171717]/12 rounded-xl p-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="flex items-center gap-2 font-medium text-[#171717]">
+                      <span>Motherboard *</span>
+                      {selectedCPU?.socket && (
+                        <span className="bg-[#f4f4f5] text-[#171717] border border-[#171717]/10 px-2 py-0.5 rounded text-[11px]">
+                          Matched ({selectedCPU.socket})
+                        </span>
+                      )}
                     </span>
-                    {selectedMB?.ramType && <span className="text-emerald-600 font-mono text-[11px]">{selectedMB.ramType}</span>}
+                    {selectedMB?.ramType && <span className="text-[#16a34a] font-mono text-[12px] font-medium">{selectedMB.ramType}</span>}
                   </div>
-                  <select
-                    value={selectedMB?.id || ''}
-                    onChange={(e) => {
-                      const item = motherboards.find(m => m.id === e.target.value);
-                      if (item) setSelectedMB(item);
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-medium focus:outline-none focus:border-blue-600 transition-colors"
-                  >
-                    {availableMotherboards.map(mb => (
-                      <option key={mb.id} value={mb.id} className="text-slate-900">
-                        {mb.name} {mb.price > 0 ? `— ₹${mb.price.toLocaleString('en-IN')}` : ''}
-                      </option>
-                    ))}
-                  </select>
+                  <ComponentSelect
+                    options={availableMotherboards}
+                    selected={selectedMB}
+                    onSelect={(item) => setSelectedMB(item)}
+                  />
                 </div>
 
                 {/* 5. CPU COOLER */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span>CPU Cooler</span>
-                    <span className="text-slate-400 text-[11px]">Air / Liquid ARGB</span>
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-[#171717]">CPU Cooler</span>
+                    <span className="text-[#737373]">Air / Liquid ARGB</span>
                   </div>
-                  <select
-                    value={selectedCooler?.id || ''}
-                    onChange={(e) => {
-                      const item = coolers.find(c => c.id === e.target.value);
-                      if (item) setSelectedCooler(item);
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-medium focus:outline-none focus:border-blue-600 transition-colors"
-                  >
-                    {coolers.map(cooler => (
-                      <option key={cooler.id} value={cooler.id} className="text-slate-900">
-                        {cooler.name} {cooler.price > 0 ? `— ₹${cooler.price.toLocaleString('en-IN')}` : ''}
-                      </option>
-                    ))}
-                  </select>
+                  <ComponentSelect
+                    options={coolers}
+                    selected={selectedCooler}
+                    onSelect={(item) => setSelectedCooler(item)}
+                  />
                 </div>
 
                 {/* 6. RAM & QUANTITY */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span>RAM ({selectedMB?.ramType || 'DDR4'}) *</span>
-                    <span className="text-slate-400 text-[11px]">Quantity</span>
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-[#171717]">RAM ({selectedMB?.ramType || 'DDR4'}) *</span>
+                    <span className="text-[#737373]">Quantity</span>
                   </div>
-                  <div className="flex gap-3">
-                    <select
-                      value={selectedRAM?.id || ''}
-                      onChange={(e) => {
-                        const item = rams.find(r => r.id === e.target.value);
-                        if (item) setSelectedRAM(item);
-                      }}
-                      className="flex-1 bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-medium focus:outline-none focus:border-blue-600 transition-colors"
-                    >
-                      {availableRAMs.map(ram => (
-                        <option key={ram.id} value={ram.id} className="text-slate-900">
-                          {ram.name} {ram.price > 0 ? `— ₹${ram.price.toLocaleString('en-IN')}` : ''}
-                        </option>
-                      ))}
-                    </select>
+                  <div className="flex flex-col sm:flex-row gap-2.5 min-w-0">
+                    <div className="flex-1 min-w-0">
+                      <ComponentSelect
+                        options={availableRAMs}
+                        selected={selectedRAM}
+                        onSelect={(item) => setSelectedRAM(item)}
+                      />
+                    </div>
 
                     <select
                       value={ramQty}
                       onChange={(e) => setRamQty(Number(e.target.value))}
-                      className="w-24 bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-bold focus:outline-none focus:border-blue-600 transition-colors text-center"
+                      className="w-full sm:w-28 shrink-0 h-11 bg-white border border-[#171717]/15 rounded-lg px-3 text-sm text-[#171717] font-medium focus:outline-none focus:border-[#171717] transition-colors text-center"
                     >
                       <option value={1}>Qty: 1</option>
                       <option value={2}>Qty: 2</option>
@@ -741,113 +836,68 @@ export default function CustomPCBuilder() {
                 </div>
 
                 {/* 7. GRAPHICS CARD (GPU) */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span>Graphics Card (GPU)</span>
-                    <span className="text-slate-400 text-[11px]">NVIDIA / AMD</span>
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-[#171717]">Graphics Card (GPU)</span>
+                    <span className="text-[#737373]">NVIDIA / AMD</span>
                   </div>
-                  <select
-                    value={selectedGPU?.id || ''}
-                    onChange={(e) => {
-                      const item = gpus.find(g => g.id === e.target.value);
-                      if (item) setSelectedGPU(item);
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-medium focus:outline-none focus:border-blue-600 transition-colors"
-                  >
-                    {gpus.map(gpu => (
-                      <option key={gpu.id} value={gpu.id} className="text-slate-900">
-                        {gpu.name} {gpu.price > 0 ? `— ₹${gpu.price.toLocaleString('en-IN')}` : ''}
-                      </option>
-                    ))}
-                  </select>
+                  <ComponentSelect
+                    options={gpus}
+                    selected={selectedGPU}
+                    onSelect={(item) => setSelectedGPU(item)}
+                  />
                 </div>
 
                 {/* 8. PRIMARY SSD STORAGE */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span>Primary SSD Storage *</span>
-                    <span className="text-slate-400 text-[11px]">NVMe M.2</span>
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-[#171717]">Primary SSD Storage *</span>
+                    <span className="text-[#737373]">NVMe M.2</span>
                   </div>
-                  <select
-                    value={selectedSSD?.id || ''}
-                    onChange={(e) => {
-                      const item = ssds.find(s => s.id === e.target.value);
-                      if (item) setSelectedSSD(item);
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-medium focus:outline-none focus:border-blue-600 transition-colors"
-                  >
-                    {ssds.map(ssd => (
-                      <option key={ssd.id} value={ssd.id} className="text-slate-900">
-                        {ssd.name} {ssd.price > 0 ? `— ₹${ssd.price.toLocaleString('en-IN')}` : ''}
-                      </option>
-                    ))}
-                  </select>
+                  <ComponentSelect
+                    options={ssds}
+                    selected={selectedSSD}
+                    onSelect={(item) => setSelectedSSD(item)}
+                  />
                 </div>
 
                 {/* 9. SECONDARY STORAGE */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span>Secondary Storage</span>
-                    <span className="text-slate-400 text-[11px]">Optional HDD / SSD</span>
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-[#171717]">Secondary Storage</span>
+                    <span className="text-[#737373]">Optional HDD / SSD</span>
                   </div>
-                  <select
-                    value={selectedSecStorage?.id || ''}
-                    onChange={(e) => {
-                      const item = secStorages.find(s => s.id === e.target.value);
-                      if (item) setSelectedSecStorage(item);
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-medium focus:outline-none focus:border-blue-600 transition-colors"
-                  >
-                    {secStorages.map(sec => (
-                      <option key={sec.id} value={sec.id} className="text-slate-900">
-                        {sec.name} {sec.price > 0 ? `— ₹${sec.price.toLocaleString('en-IN')}` : ''}
-                      </option>
-                    ))}
-                  </select>
+                  <ComponentSelect
+                    options={secStorages}
+                    selected={selectedSecStorage}
+                    onSelect={(item) => setSelectedSecStorage(item)}
+                  />
                 </div>
 
                 {/* 10. POWER SUPPLY (PSU) */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span>Power Supply (PSU) *</span>
-                    <span className="text-amber-600 text-[11px] font-mono font-bold">Recommended: 650W+</span>
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-[#171717]">Power Supply (PSU) *</span>
+                    <span className="text-amber-700 font-mono text-[12px] font-medium">Recommended: 650W+</span>
                   </div>
-                  <select
-                    value={selectedPSU?.id || ''}
-                    onChange={(e) => {
-                      const item = psus.find(p => p.id === e.target.value);
-                      if (item) setSelectedPSU(item);
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-medium focus:outline-none focus:border-blue-600 transition-colors"
-                  >
-                    {psus.map(psu => (
-                      <option key={psu.id} value={psu.id} className="text-slate-900">
-                        {psu.name} {psu.price > 0 ? `— ₹${psu.price.toLocaleString('en-IN')}` : ''}
-                      </option>
-                    ))}
-                  </select>
+                  <ComponentSelect
+                    options={psus}
+                    selected={selectedPSU}
+                    onSelect={(item) => setSelectedPSU(item)}
+                  />
                 </div>
 
                 {/* 11. CABINET (CASE) */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-widest">
-                    <span>PC Cabinet / Case *</span>
-                    <span className="text-slate-400 text-[11px]">Tempered Glass</span>
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-[#171717]">PC Cabinet / Case *</span>
+                    <span className="text-[#737373]">Tempered Glass</span>
                   </div>
-                  <select
-                    value={selectedCase?.id || ''}
-                    onChange={(e) => {
-                      const item = cases.find(c => c.id === e.target.value);
-                      if (item) setSelectedCase(item);
-                    }}
-                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 font-medium focus:outline-none focus:border-blue-600 transition-colors"
-                  >
-                    {cases.map(cs => (
-                      <option key={cs.id} value={cs.id} className="text-slate-900">
-                        {cs.name} {cs.price > 0 ? `— ₹${cs.price.toLocaleString('en-IN')}` : ''}
-                      </option>
-                    ))}
-                  </select>
+                  <ComponentSelect
+                    options={cases}
+                    selected={selectedCase}
+                    onSelect={(item) => setSelectedCase(item)}
+                  />
                 </div>
 
               </div>
@@ -856,159 +906,173 @@ export default function CustomPCBuilder() {
           </div>
 
           {/* --- LIVE BUILD SUMMARY & PREVIEW CARD (DESKTOP STICKY, SECOND ON MOBILE) --- */}
-          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-3xl p-6 space-y-6 relative lg:sticky lg:top-24 shadow-md order-2 lg:order-1">
+          <div className="lg:col-span-4 min-w-0 bg-white border border-[#171717]/8 rounded-2xl p-5 sm:p-6 space-y-5 relative lg:sticky lg:top-24 order-2 lg:order-1">
 
             {/* PC Rig Image */}
-            <div className="relative bg-slate-100 border border-slate-200 rounded-2xl p-4 flex items-center justify-center overflow-hidden">
+            <div className="relative bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 flex items-center justify-center overflow-hidden">
               <img
                 src={platform === 'intel'
                   ? "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80"
                   : "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80"}
                 alt="Custom PC Build Preview"
-                className="w-full max-h-56 object-contain rounded-xl"
+                className="w-full max-h-52 object-contain rounded-lg"
               />
 
-              <div className={`absolute top-3 left-3 px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-widest border shadow-sm ${platform === 'intel' ? 'bg-blue-600 text-white border-blue-400/30' : 'bg-red-600 text-white border-red-400/30'
-                }`}>
+              <div className={`absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-medium ${
+                platform === 'intel' ? 'bg-[#171717] text-white' : 'bg-[#dc2626] text-white'
+              }`}>
                 {platform === 'intel' ? 'Intel Rig' : 'AMD Ryzen Rig'}
               </div>
             </div>
 
             {/* Price Calculation Box */}
             <div className="space-y-3">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block">Inclusive Of All Taxes</span>
+              <span className="text-[12px] font-medium text-[#737373] block">Inclusive of all taxes</span>
 
-              <div className="flex items-baseline gap-3">
-                <span className="text-sm text-slate-400 line-through">₹{subTotal.toLocaleString('en-IN')}</span>
-                <span className="text-3xl font-extrabold text-slate-900">₹{finalPrice.toLocaleString('en-IN')}</span>
+              <div className="flex items-baseline gap-3 font-mono tabular-nums flex-wrap">
+                {subTotal > finalPrice && (
+                  <span className="text-sm text-[#737373] line-through">₹{subTotal.toLocaleString('en-IN')}</span>
+                )}
+                <span className="text-3xl font-semibold text-[#171717]">₹{finalPrice.toLocaleString('en-IN')}</span>
               </div>
 
-              {/* Summer Sale Discount Highlight */}
-              <div className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between text-xs text-red-700">
-                <span className="font-bold flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-red-600" /> Store Discount Offer
+              {/* Store Discount Highlight */}
+              <div className="p-3 bg-red-50 border border-red-200/80 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-[#dc2626]">
+                <span className="font-medium flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                  <span>Store Discount Offer</span>
                 </span>
-                <span className="font-bold text-white bg-red-600 px-2 py-0.5 rounded text-[11px]">Save ₹{discountAmount.toLocaleString('en-IN')}</span>
+                <span className="font-mono font-semibold text-white bg-[#dc2626] px-2 py-0.5 rounded text-[11px] tabular-nums shrink-0">
+                  Save ₹{discountAmount.toLocaleString('en-IN')}
+                </span>
               </div>
             </div>
 
             {/* Compatibility Badge */}
-            <div className="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
-              <div className="font-bold flex items-center gap-2 text-blue-700">
-                <ShieldCheck className="w-4 h-4 text-blue-600" /> Socket & RAM Verified
+            <div className="p-3.5 rounded-xl bg-[#fafafa] border border-[#171717]/8 text-xs text-[#171717] space-y-1">
+              <div className="font-medium flex items-center gap-2 text-[#16a34a]">
+                <ShieldCheck className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                <span>Socket & RAM Verified</span>
               </div>
-              <p className="text-[11px] text-blue-700 leading-normal">
-                {selectedCPU?.socket ? `CPU Socket: ${selectedCPU.socket}` : 'Socket Matching Active'} | {selectedMB?.ramType ? `Memory: ${selectedMB.ramType}` : 'RAM Matched'}
+              <p className="text-[12px] text-[#525252] leading-normal">
+                {selectedCPU?.socket ? `CPU Socket: ${selectedCPU.socket}` : 'Socket Matching Active'} · {selectedMB?.ramType ? `Memory: ${selectedMB.ramType}` : 'RAM Matched'}
               </p>
             </div>
 
             {/* Actions: Primary Store Quotation */}
-            <div className="space-y-3 pt-2">
+            <div className="pt-1">
               <button
                 onClick={triggerWhatsAppQuote}
-                className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-3.5 px-4 rounded-2xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-600/20"
+                className="w-full bg-[#16a34a] hover:bg-[#15803d] text-white h-11 px-4 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                <MessageCircle className="w-5 h-5" /> Get WhatsApp PC Quotation
+                <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
+                <span>Get WhatsApp PC Quotation</span>
               </button>
             </div>
 
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs text-slate-500 space-y-1">
-              <div className="font-bold text-slate-700 flex items-center gap-1.5 mb-1">
-                <Building2 className="w-4 h-4 text-slate-600" /> Visit Tech Beast Store
+            <div className="p-4 bg-[#fafafa] border border-[#171717]/8 rounded-xl text-xs text-[#525252] space-y-1">
+              <div className="font-medium text-[#171717] flex items-center gap-1.5 mb-1">
+                <Building2 className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
+                <span>Visit Tech Beast Store</span>
               </div>
               <p>Ground Floor, Shinde Complex, Hubli, Karnataka 580029</p>
-              <p>Ph: {settings?.supportPhone || '+91-9248071734'} | Testing & Cable Management included.</p>
+              <p className="tabular-nums">Ph: {settings?.supportPhone || '+91-9248071734'} · Testing & Cable Management included.</p>
             </div>
 
           </div>
 
 
           {/* Mobile Floating Sticky Bottom Quote Bar */}
-          <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-3.5 shadow-2xl flex items-center justify-between gap-3">
+          <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-t border-[#171717]/10 p-3.5 shadow-lg flex items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest block">Est. Total</span>
-              <span className="text-xl font-black text-slate-900">₹{finalPrice.toLocaleString('en-IN')}</span>
+              <span className="text-[12px] text-[#737373] block">Estimated total</span>
+              <span className="text-[20px] font-mono font-semibold text-[#171717] tabular-nums">
+                ₹{finalPrice.toLocaleString('en-IN')}
+              </span>
             </div>
             <button
               onClick={triggerWhatsAppQuote}
-              className="bg-[#25D366] hover:bg-[#128C7E] active:scale-95 text-white px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-emerald-600/20 transition-all"
+              className="bg-[#16a34a] hover:bg-[#15803d] text-white px-4 h-10 rounded-lg font-medium text-[13px] flex items-center gap-1.5 transition-colors"
             >
-              <MessageCircle className="w-4 h-4" /> Get Quote
+              <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+              <span>Get quote</span>
             </button>
           </div>
 
           {showModal && (
-            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl relative">
+            <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+              <div className="bg-white rounded-2xl p-6 md:p-8 max-w-md w-full shadow-xl border border-[#171717]/10 relative">
                 <button
                   onClick={() => setShowModal(false)}
-                  className="absolute top-4 right-4 text-slate-400 hover:text-slate-900"
+                  className="absolute top-4 right-4 text-[#737373] hover:text-[#171717] p-1.5 rounded-lg hover:bg-[#f4f4f5]"
+                  aria-label="Close"
                 >
-                  <ArrowLeft className="w-5 h-5 rotate-180" />
+                  <ArrowLeft className="w-4 h-4 rotate-180" strokeWidth={1.5} />
                 </button>
 
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2.5 bg-emerald-100 text-emerald-600 rounded-2xl">
-                    <MessageCircle className="w-6 h-6" />
+                  <div className="p-2.5 bg-[#16a34a]/10 text-[#16a34a] rounded-xl">
+                    <MessageCircle className="w-5 h-5" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-extrabold text-slate-900">Get Store Quotation</h3>
-                    <p className="text-xs text-slate-500">Enter your details so we can save your configuration and open WhatsApp.</p>
+                    <h3 className="text-[18px] font-medium text-[#171717]">Get store quotation</h3>
+                    <p className="text-[13px] text-[#525252]">Save your configuration and open WhatsApp.</p>
                   </div>
                 </div>
 
-                <form onSubmit={handleFinalSubmit} className="space-y-4 mt-6">
+                <form onSubmit={handleFinalSubmit} className="space-y-4 mt-5">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Your Name *</label>
+                    <label className="block text-[13px] font-medium text-[#171717] mb-1.5">Your name *</label>
                     <input
                       required
                       type="text"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-blue-500 text-sm font-medium"
-                      placeholder="e.g. Rahul Sharma"
+                      className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-3.5 h-10 text-[#171717] focus:outline-none focus:border-[#171717]/30 text-[14px]"
+                      placeholder="Rahul Sharma"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Mobile / WhatsApp Number *</label>
+                    <label className="block text-[13px] font-medium text-[#171717] mb-1.5">Mobile / WhatsApp number *</label>
                     <input
                       required
                       type="tel"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-blue-500 text-sm font-medium"
-                      placeholder="e.g. 9876543210"
+                      className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-3.5 h-10 text-[#171717] font-mono tabular-nums focus:outline-none focus:border-[#171717]/30 text-[14px]"
+                      placeholder="9876543210"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-3.5 px-4 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all mt-6 shadow-lg shadow-emerald-600/20"
+                    className="w-full bg-[#16a34a] hover:bg-[#15803d] text-white h-11 px-4 rounded-lg font-medium text-[14px] flex items-center justify-center gap-2 transition-colors mt-4"
                   >
-                    <MessageCircle className="w-5 h-5" /> Generate & Open WhatsApp
+                    <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+                    <span>Generate & open WhatsApp</span>
                   </button>
                 </form>
               </div>
             </div>
           )}
 
-          {/* Success Dialog with 1-Click Online Quotation Link */}
+          {/* Success Dialog */}
           {showSuccessModal && savedQuoteId && (
-            <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl relative text-center">
-                <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                  🎉
+            <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+              <div className="bg-white rounded-2xl p-6 md:p-8 max-w-lg w-full shadow-xl border border-[#171717]/10 relative text-center">
+                <div className="w-12 h-12 bg-[#16a34a]/10 text-[#16a34a] rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <Check className="w-6 h-6" strokeWidth={1.5} />
                 </div>
 
-                <h3 className="text-xl font-extrabold text-slate-900 mb-1">Quotation Created Successfully!</h3>
-                <p className="text-xs text-slate-500 mb-6">
-                  Your custom PC configuration has been saved with an official online link.
+                <h3 className="text-[20px] font-medium text-[#171717] mb-1">Quotation created</h3>
+                <p className="text-[13px] text-[#525252] mb-5">
+                  Your custom PC configuration is saved with an online link.
                 </p>
 
                 {/* Direct Link Box */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 mb-6 flex items-center justify-between gap-3 text-left">
+                <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-3.5 mb-5 flex items-center justify-between gap-3 text-left">
                   <div className="overflow-hidden">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block">Direct Quotation URL</span>
-                    <span className="text-xs font-mono font-medium text-blue-600 truncate block">
+                    <span className="text-[12px] text-[#737373] block">Quotation URL</span>
+                    <span className="text-[12px] font-mono text-[#171717] truncate block">
                       {`${window.location.origin}/quote/${savedQuoteId}`}
                     </span>
                   </div>
@@ -1018,25 +1082,34 @@ export default function CustomPCBuilder() {
                       setCopiedLink(true);
                       setTimeout(() => setCopiedLink(false), 2500);
                     }}
-                    className="shrink-0 bg-white hover:bg-slate-100 text-slate-700 font-bold px-3 py-2 rounded-xl text-xs border border-slate-200 shadow-sm flex items-center gap-1 transition-all"
+                    className="shrink-0 bg-white hover:bg-[#f4f4f5] text-[#171717] font-medium px-3 h-8 rounded-lg text-[12px] border border-[#171717]/10 flex items-center gap-1.5 transition-colors"
                   >
-                    {copiedLink ? <><Check className="w-3.5 h-3.5 text-emerald-600" /> Copied!</> : <><Share2 className="w-3.5 h-3.5 text-slate-500" /> Copy</>}
+                    {copiedLink ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#16a34a]" strokeWidth={1.5} /> Copied
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="w-3.5 h-3.5 text-[#737373]" strokeWidth={1.5} /> Copy
+                      </>
+                    )}
                   </button>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <button
                     onClick={() => navigate(`/quote/${savedQuoteId}`)}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 transition-all"
+                    className="w-full bg-[#dc2626] hover:bg-[#b91c1c] text-white h-11 px-4 rounded-lg font-medium text-[14px] flex items-center justify-center gap-2 transition-colors"
                   >
-                    <ExternalLink className="w-4 h-4" /> View Online Quotation & Specs
+                    <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
+                    <span>View online quotation</span>
                   </button>
 
                   <button
                     onClick={() => setShowSuccessModal(false)}
-                    className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl font-bold text-xs transition-all"
+                    className="w-full bg-[#f4f4f5] hover:bg-[#e4e4e7]/70 text-[#171717] h-10 rounded-lg font-medium text-[13px] transition-colors"
                   >
-                    Close / Build Another PC
+                    Close and build another
                   </button>
                 </div>
               </div>

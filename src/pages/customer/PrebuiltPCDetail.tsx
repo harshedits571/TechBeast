@@ -249,394 +249,332 @@ export default function PrebuiltPCDetail() {
 
   if (!product) {
     return (
-      <div className="bg-slate-50 min-h-screen py-16 px-4 flex flex-col items-center justify-center text-center space-y-4">
-        <Cpu className="w-16 h-16 text-purple-600" />
-        <h2 className="text-2xl font-bold text-slate-900">Prebuilt Desktop Not Found</h2>
-        <p className="text-sm text-slate-500 max-w-md">This prebuilt gaming desktop was not found or has been removed. Please browse our active prebuilt desktop list.</p>
-        <Link 
+      <div className="bg-[#fafafa] min-h-screen py-16 px-4 flex flex-col items-center justify-center text-center space-y-4">
+        <Cpu className="w-12 h-12 text-[#dc2626]" strokeWidth={1.5} />
+        <h2 className="text-[22px] font-medium text-[#171717]">Prebuilt desktop not found</h2>
+        <p className="text-[14px] text-[#525252] max-w-md">This prebuilt desktop was not found or has been removed.</p>
+        <Link
           to="/prebuilt-pc"
-          className="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-6 py-3 rounded-xl uppercase tracking-wider shadow-md transition-all flex items-center gap-2"
+          className="bg-[#171717] hover:bg-[#262626] text-white text-[13px] font-medium px-5 h-10 rounded-lg transition-colors flex items-center gap-2"
         >
-          <ArrowLeft className="w-4 h-4" /> View All Prebuilt PCs
+          <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+          <span>View all prebuilt PCs</span>
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-50 text-slate-800 min-h-screen py-8 px-4 sm:px-6 lg:px-8">
-      <SEO 
+    <div className="bg-[#fafafa] text-[#171717] min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+      <SEO
         title={`${product?.title || 'Prebuilt PC'} - Tech Beast Hubli`}
         description="Review base specs and customize component upgrades for prebuilt gaming desktops."
       />
 
-      <div className="max-w-7xl mx-auto space-y-8">
-        
-        {/* Breadcrumb & Navigation */}
-        <div className="flex items-center justify-between border-b border-slate-200 pb-4 bg-white p-4 rounded-2xl shadow-sm">
-          <div className="text-xs text-slate-500 font-medium flex items-center gap-2">
-            <Link to="/" className="hover:text-red-600">Home</Link> &gt; 
-            <Link to="/products?category=Desktops" className="hover:text-red-600">Prebuilt PC</Link> &gt; 
-            <span className="text-slate-900 font-bold">{product?.title}</span>
+      <div className="max-w-[1440px] mx-auto space-y-6">
+        {/* Breadcrumb */}
+        <div className="flex items-center justify-between border border-[#171717]/8 bg-white px-5 py-3.5 rounded-xl">
+          <div className="text-[13px] text-[#737373] flex items-center gap-2">
+            <Link to="/" className="hover:text-[#171717]">Home</Link>
+            <span>/</span>
+            <Link to="/prebuilt-pc" className="hover:text-[#171717]">Prebuilt PCs</Link>
+            <span>/</span>
+            <span className="text-[#171717] font-medium">{product?.title}</span>
           </div>
 
-          <button 
-            onClick={() => navigate('/products?category=Desktops')}
-            className="text-slate-600 hover:text-slate-900 flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-colors"
+          <button
+            onClick={() => navigate('/prebuilt-pc')}
+            className="text-[#525252] hover:text-[#171717] flex items-center gap-1.5 text-[13px] font-medium transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Desktops
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+            <span>Back</span>
           </button>
         </div>
 
-
-        {/* --- SECTION 1: TOP REVIEW YOUR PREBUILT (MATCHING SCREENSHOT 1) --- */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Box: Rig Photo & Included Free Gifts */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col items-center justify-center min-h-[460px] gap-6 relative group">
-              <div className="relative w-full aspect-square max-w-md flex items-center justify-center">
+        {/* Section 1: Overview */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: Photo & Gifts */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="bg-white border border-[#171717]/8 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[420px] gap-5 relative">
+              <div className="relative w-full aspect-square max-w-md flex items-center justify-center bg-[#fafafa] rounded-xl border border-[#171717]/6 p-4">
                 {mainImage ? (
                   <>
                     <button
                       onClick={() => setIsLightboxOpen(true)}
                       title="View full screen"
                       aria-label="View full screen"
-                      className="absolute top-0 right-0 bg-white/90 hover:bg-white border border-slate-200 rounded-full p-2.5 text-slate-500 hover:text-purple-600 shadow-sm z-10 transition-all hover:scale-110 active:scale-95 cursor-pointer"
+                      className="absolute top-3 right-3 bg-white hover:bg-[#f4f4f5] border border-[#171717]/10 rounded-lg p-2 text-[#525252] hover:text-[#171717] z-10 transition-colors cursor-pointer"
                     >
-                      <Maximize2 className="w-4 h-4" />
+                      <Maximize2 className="w-4 h-4" strokeWidth={1.5} />
                     </button>
-                    <img 
-                      src={mainImage} 
+                    <img
+                      src={mainImage}
                       alt={product?.title}
                       onClick={() => setIsLightboxOpen(true)}
-                      className="w-full h-full object-contain rounded-2xl cursor-zoom-in transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-full object-contain cursor-zoom-in"
                     />
                   </>
                 ) : (
-                  <span className="text-slate-400 font-bold text-lg">No Image Available</span>
+                  <span className="text-[#737373] text-[14px]">No image available</span>
                 )}
               </div>
 
-              {/* Thumbnails Row */}
               {product?.imageUrls && product.imageUrls.length > 1 && (
-                <div className="flex gap-4 overflow-x-auto custom-scrollbar pb-2 w-full justify-center">
+                <div className="flex gap-3 overflow-x-auto pb-1 w-full justify-center">
                   {product.imageUrls.map((url: string, index: number) => (
-                    <div
+                    <button
+                      type="button"
                       key={index}
                       onClick={() => setMainImage(url)}
-                      className={`shrink-0 w-16 h-16 border-2 ${mainImage === url ? 'border-purple-600' : 'border-slate-100'} rounded-xl flex items-center justify-center cursor-pointer hover:border-purple-400 transition-colors bg-white overflow-hidden p-1.5`}
+                      className={`shrink-0 w-16 h-16 border ${
+                        mainImage === url ? 'border-[#dc2626]' : 'border-[#171717]/10'
+                      } rounded-lg flex items-center justify-center cursor-pointer hover:border-[#171717]/30 transition-colors bg-white overflow-hidden p-1.5`}
                     >
                       <img src={url} alt={`Thumbnail ${index + 1}`} className="w-full h-full object-contain" />
-                    </div>
+                    </button>
                   ))}
                 </div>
               )}
             </div>
 
-            {/* Included Free Gifts Card */}
-            <div className="bg-slate-100 border border-slate-200 rounded-3xl p-5 shadow-sm flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <div className="bg-emerald-900 text-white p-3 rounded-2xl flex flex-col items-center justify-center shrink-0 border border-emerald-700 shadow-sm">
-                  <Gift className="w-6 h-6 text-emerald-300" />
-                  <span className="text-[9px] font-bold uppercase tracking-widest mt-1">GIFTS</span>
+            <div className="bg-white border border-[#171717]/8 rounded-xl p-4 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <div className="bg-[#f4f4f5] text-[#171717] p-2.5 rounded-lg shrink-0">
+                  <Gift className="w-5 h-5 text-[#16a34a]" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">
-                    Included Free Accessories
-                  </h4>
-                  <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                  <h4 className="text-[14px] font-medium text-[#171717]">Included accessories</h4>
+                  <p className="text-[13px] text-[#525252] mt-0.5">
                     {product?.freeGifts || 'USB Keyboard, Mouse, WiFi Receiver, Mousepad, USB Speaker'}
                   </p>
                 </div>
               </div>
-              <span className="bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider shrink-0 shadow-md">
-                Free
-              </span>
-            </div>
-          </div>
-
-          {/* Right Box: Specs Breakdown */}
-          <div className="lg:col-span-6 space-y-6">
-            
-            {/* Model Name Box */}
-            <div className="bg-slate-200/70 border border-slate-300 rounded-2xl p-4 text-center space-y-1.5">
-              <div className="flex items-center justify-center gap-2">
-                <span className={`text-[10px] font-black uppercase px-3 py-0.5 rounded-full shadow-sm flex items-center gap-1 ${
-                  product?.status === 'Out of Stock' 
-                    ? 'bg-red-600 text-white' 
-                    : product?.status === 'Pre-Order' 
-                    ? 'bg-blue-600 text-white' 
-                    : 'bg-emerald-600 text-white'
-                }`}>
-                  {product?.status || 'In Stock'}
-                </span>
-              </div>
-              <h1 className="text-2xl font-black tracking-wider text-slate-900 uppercase">{product?.title}</h1>
-            </div>
-
-            {/* Review Your PreBuilt Heading & Specs List */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-              <h2 className="text-xl font-bold text-center text-slate-900">Review Your PreBuilt</h2>
-
-              <ul className="space-y-2 text-xs text-slate-700 font-medium divide-y divide-slate-100">
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span>{product?.cabinet}</span>
-                </li>
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span className="font-bold text-slate-900">{product?.processor}</span>
-                </li>
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span>{product?.motherboard}</span>
-                </li>
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span className="font-bold text-blue-700">{product?.gpu}</span>
-                </li>
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span>{product?.psu}</span>
-                </li>
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span>{product?.ram}</span>
-                </li>
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span>{product?.cooler}</span>
-                </li>
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span>{product?.primarySsd}</span>
-                </li>
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span>{product?.secStorage}</span>
-                </li>
-                <li className="pt-2 flex items-start gap-2">
-                  <span className="text-slate-400 font-bold">•</span>
-                  <span>{product?.os}</span>
-                </li>
-                {product?.monitor && (
-                  <li className="pt-2 flex items-start gap-2">
-                    <span className="text-slate-400 font-bold">•</span>
-                    <span>{product.monitor}</span>
-                  </li>
-                )}
-                {product?.keyboard && (
-                  <li className="pt-2 flex items-start gap-2">
-                    <span className="text-slate-400 font-bold">•</span>
-                    <span>{product.keyboard}</span>
-                  </li>
-                )}
-                {product?.mouse && (
-                  <li className="pt-2 flex items-start gap-2">
-                    <span className="text-slate-400 font-bold">•</span>
-                    <span>{product.mouse}</span>
-                  </li>
-                )}
-              </ul>
-            </div>
-
-            {/* Included Free Warranty Card */}
-            <div className="bg-slate-100 border border-slate-200 rounded-3xl p-5 shadow-sm flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <div className="bg-purple-900 text-white p-3 rounded-2xl flex flex-col items-center justify-center shrink-0 border border-purple-700 shadow-sm">
-                  <ShieldCheck className="w-6 h-6 text-purple-300" />
-                  <span className="text-[9px] font-bold uppercase tracking-widest mt-1">3 YEAR</span>
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900">
-                    {product?.freeGiftTitle || 'Premium Warranty Package (Worth ₹9,999) - FREE'}
-                  </h4>
-                  <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                    {product?.freeGiftSubtext || 'Includes expert troubleshooting and free pick-up & drop. (Exclusively from Tech Beast Hubli)'}
-                  </p>
-                </div>
-              </div>
-              <span className="bg-purple-600 text-white px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider shrink-0 shadow-md">
+              <span className="bg-[#16a34a]/10 text-[#16a34a] px-2.5 py-1 rounded-md text-[12px] font-medium shrink-0">
                 Included
               </span>
             </div>
-
           </div>
 
+          {/* Right: Specs Breakdown */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="bg-white border border-[#171717]/8 rounded-2xl p-6 space-y-2">
+              <div className="flex items-center gap-2">
+                <span
+                  className={`text-[12px] font-medium px-2.5 py-0.5 rounded ${
+                    product?.status === 'Out of Stock'
+                      ? 'bg-[#dc2626]/10 text-[#dc2626]'
+                      : product?.status === 'Pre-Order'
+                      ? 'bg-[#171717]/8 text-[#171717]'
+                      : 'bg-[#16a34a]/10 text-[#16a34a]'
+                  }`}
+                >
+                  {product?.status || 'In stock'}
+                </span>
+              </div>
+              <h1 className="text-[24px] sm:text-[28px] font-medium tracking-tight text-[#171717]">
+                {product?.title}
+              </h1>
+            </div>
+
+            <div className="bg-white border border-[#171717]/8 rounded-2xl p-6 space-y-4">
+              <h2 className="text-[16px] font-medium text-[#171717]">Base specifications</h2>
+
+              <ul className="space-y-2.5 text-[13px] text-[#525252] divide-y divide-[#171717]/6">
+                <li className="pt-2.5 first:pt-0">{product?.cabinet}</li>
+                <li className="pt-2.5 font-medium text-[#171717]">{product?.processor}</li>
+                <li className="pt-2.5">{product?.motherboard}</li>
+                <li className="pt-2.5 font-medium text-[#dc2626]">{product?.gpu}</li>
+                <li className="pt-2.5">{product?.psu}</li>
+                <li className="pt-2.5">{product?.ram}</li>
+                <li className="pt-2.5">{product?.cooler}</li>
+                <li className="pt-2.5">{product?.primarySsd}</li>
+                <li className="pt-2.5">{product?.secStorage}</li>
+                <li className="pt-2.5">{product?.os}</li>
+                {product?.monitor && <li className="pt-2.5">{product.monitor}</li>}
+                {product?.keyboard && <li className="pt-2.5">{product.keyboard}</li>}
+                {product?.mouse && <li className="pt-2.5">{product.mouse}</li>}
+              </ul>
+            </div>
+
+            <div className="bg-white border border-[#171717]/8 rounded-xl p-4 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <div className="bg-[#f4f4f5] text-[#171717] p-2.5 rounded-lg shrink-0">
+                  <ShieldCheck className="w-5 h-5 text-[#171717]" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h4 className="text-[14px] font-medium text-[#171717]">
+                    {product?.freeGiftTitle || '3-Year Store Warranty Package'}
+                  </h4>
+                  <p className="text-[13px] text-[#525252] mt-0.5">
+                    {product?.freeGiftSubtext || 'Includes troubleshooting and Hubli store support.'}
+                  </p>
+                </div>
+              </div>
+              <span className="bg-[#f4f4f5] text-[#171717] px-2.5 py-1 rounded-md text-[12px] font-medium shrink-0">
+                Included
+              </span>
+            </div>
+          </div>
         </div>
 
-
-        {/* --- SECTION 2: UPGRADE YOUR PREBUILT (MATCHING SCREENSHOT 2) --- */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-8">
-          
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Upgrade your prebuilt</h2>
-            <p className="text-sm text-slate-500">
-              Want to level up your Prebuilt? Upgrade your components as you like to get that extra Performance.
+        {/* Section 2: Upgrade Your Prebuilt */}
+        <div className="bg-white border border-[#171717]/8 rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="space-y-1">
+            <h2 className="text-[22px] font-medium text-[#171717]">Customize components</h2>
+            <p className="text-[14px] text-[#525252]">
+              Upgrade memory, cooling, or storage before adding this system to your cart.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-            {/* 1. Upgrade RAM */}
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-900 block">Upgrade RAM</label>
-              <select 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-medium text-[#171717] block">RAM</label>
+              <select
                 value={selectedRam.id}
                 onChange={(e) => {
                   if (e.target.value === 'base-ram') {
                     setSelectedRam({ id: 'base-ram', name: 'Keep Base RAM (Included)', price: 0 });
                   } else {
-                    const opt = ramUpgrades.find(r => r.id === e.target.value);
+                    const opt = ramUpgrades.find((r) => r.id === e.target.value);
                     if (opt) setSelectedRam(opt);
                     else setSelectedRam({ id: e.target.value, name: 'Upgrade to 32GB DDR5 RAM', price: 4500 });
                   }
                 }}
-                className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-3.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-purple-600 transition-colors shadow-sm"
+                className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg h-10 px-3 text-[13px] text-[#171717] focus:outline-none focus:border-[#171717]/30"
               >
                 <option value="base-ram">Keep Base RAM (Included)</option>
-                {ramUpgrades.map(r => (
+                {ramUpgrades.map((r) => (
                   <option key={r.id} value={r.id}>{r.name} (+₹{r.price.toLocaleString('en-IN')})</option>
                 ))}
               </select>
-              <span className="text-[11px] text-slate-400 block">Need more Memory? Find your preferred RAM here.</span>
             </div>
 
-            {/* 2. Upgrade Cooler */}
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-900 block">Upgrade Cooler</label>
-              <select 
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-medium text-[#171717] block">CPU Cooler</label>
+              <select
                 value={selectedCooler.id}
                 onChange={(e) => {
                   if (e.target.value === 'base-cooler') {
                     setSelectedCooler({ id: 'base-cooler', name: 'Keep Base Cooler (Included)', price: 0 });
                   } else {
-                    const opt = coolerUpgrades.find(c => c.id === e.target.value);
+                    const opt = coolerUpgrades.find((c) => c.id === e.target.value);
                     if (opt) setSelectedCooler(opt);
                   }
                 }}
-                className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-3.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-purple-600 transition-colors shadow-sm"
+                className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg h-10 px-3 text-[13px] text-[#171717] focus:outline-none focus:border-[#171717]/30"
               >
                 <option value="base-cooler">Keep Base Cooler (Included)</option>
-                {coolerUpgrades.map(c => (
+                {coolerUpgrades.map((c) => (
                   <option key={c.id} value={c.id}>{c.name} (+₹{c.price.toLocaleString('en-IN')})</option>
                 ))}
               </select>
-              <span className="text-[11px] text-slate-400 block">Need better Cooling? Upgrade your Cooler here.</span>
             </div>
 
-            {/* 3. Upgrade Primary Storage */}
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-900 block">Upgrade Primary Storage</label>
-              <select 
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-medium text-[#171717] block">Primary Storage</label>
+              <select
                 value={selectedPrimarySsd.id}
                 onChange={(e) => {
                   if (e.target.value === 'base-ssd') {
                     setSelectedPrimarySsd({ id: 'base-ssd', name: 'Keep Base Storage (Included)', price: 0 });
                   } else {
-                    const opt = primarySsdUpgrades.find(s => s.id === e.target.value);
+                    const opt = primarySsdUpgrades.find((s) => s.id === e.target.value);
                     if (opt) setSelectedPrimarySsd(opt);
                   }
                 }}
-                className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-3.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-purple-600 transition-colors shadow-sm"
+                className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg h-10 px-3 text-[13px] text-[#171717] focus:outline-none focus:border-[#171717]/30"
               >
                 <option value="base-ssd">Keep Base Storage (Included)</option>
-                {primarySsdUpgrades.map(s => (
+                {primarySsdUpgrades.map((s) => (
                   <option key={s.id} value={s.id}>{s.name} (+₹{s.price.toLocaleString('en-IN')})</option>
                 ))}
               </select>
-              <span className="text-[11px] text-slate-400 block">Increase your primary storage.</span>
             </div>
 
-            {/* 4. Secondary Storage */}
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-900 block">Secondary Storage</label>
-              <select 
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-medium text-[#171717] block">Secondary Storage</label>
+              <select
                 value={selectedSecStorage.id}
                 onChange={(e) => {
                   if (e.target.value === 'none-sec') {
                     setSelectedSecStorage({ id: 'none-sec', name: 'No Secondary Storage (Included)', price: 0 });
                   } else {
-                    const opt = secStorageUpgrades.find(s => s.id === e.target.value);
+                    const opt = secStorageUpgrades.find((s) => s.id === e.target.value);
                     if (opt) setSelectedSecStorage(opt);
                   }
                 }}
-                className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-3.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-purple-600 transition-colors shadow-sm"
+                className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg h-10 px-3 text-[13px] text-[#171717] focus:outline-none focus:border-[#171717]/30"
               >
                 <option value="none-sec">No Secondary Storage (Included)</option>
-                {secStorageUpgrades.map(s => (
+                {secStorageUpgrades.map((s) => (
                   <option key={s.id} value={s.id}>{s.name} (+₹{s.price.toLocaleString('en-IN')})</option>
                 ))}
               </select>
-              <span className="text-[11px] text-slate-400 block">Need more Storage? Upgrade to a second one here.</span>
             </div>
 
-            {/* 5. Operating System */}
-            <div className="space-y-2 md:col-span-2">
-              <label className="text-sm font-bold text-slate-900 block">Operating System</label>
-              <select 
+            <div className="space-y-1.5 md:col-span-2">
+              <label className="text-[13px] font-medium text-[#171717] block">Operating System</label>
+              <select
                 value={selectedOS.id}
                 onChange={(e) => setSelectedOS({ id: e.target.value, name: e.target.options[e.target.selectedIndex].text, price: 0 })}
-                className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-3.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-purple-600 transition-colors shadow-sm"
+                className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg h-10 px-3 text-[13px] text-[#171717] focus:outline-none focus:border-[#171717]/30"
               >
-                <option value="win-11-pro">Windows 11 Professional 64 Bit Genuine (Activated) - FREE</option>
-                <option value="win-11-home">Windows 11 Home Genuine (Activated) - FREE</option>
+                <option value="win-11-pro">Windows 11 Professional 64 Bit (Activated) - Included</option>
+                <option value="win-11-home">Windows 11 Home (Activated) - Included</option>
               </select>
-              <span className="text-[11px] text-slate-400 block">Need a licenced operating system? Choose it here.</span>
             </div>
-
           </div>
 
-          {/* Pricing & Actions Bar */}
-          <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+          <div className="pt-5 border-t border-[#171717]/8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#fafafa] p-5 rounded-xl border border-[#171717]/8">
             <div>
-              <span className="text-xs text-slate-400 uppercase tracking-widest font-bold block">Total Upgraded Price</span>
-              <div className="flex items-baseline gap-3">
-                <span className="text-3xl font-extrabold text-slate-900">₹{finalTotalPrice.toLocaleString('en-IN')}</span>
+              <span className="text-[12px] text-[#737373] block">Total configuration price</span>
+              <div className="flex items-baseline gap-3 mt-0.5">
+                <span className="text-[28px] font-mono font-semibold text-[#171717] tabular-nums">
+                  ₹{finalTotalPrice.toLocaleString('en-IN')}
+                </span>
                 {upgradeTotal > 0 && (
-                  <span className="text-xs text-purple-700 font-bold bg-purple-100 px-2 py-1 rounded-md">
-                    Includes +₹{upgradeTotal.toLocaleString('en-IN')} in Upgrades
+                  <span className="text-[12px] font-mono text-[#525252] bg-[#f4f4f5] px-2 py-0.5 rounded tabular-nums">
+                    +₹{upgradeTotal.toLocaleString('en-IN')} upgrades
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-              <button 
+            <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+              <button
                 onClick={handleWhatsAppQuote}
-                className="w-full sm:w-auto bg-[#25D366] hover:bg-[#128C7E] text-white py-3.5 px-6 rounded-2xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md shadow-emerald-600/20"
+                className="w-full sm:w-auto bg-[#16a34a] hover:bg-[#15803d] text-white h-11 px-5 rounded-lg font-medium text-[14px] flex items-center justify-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4" /> {product?.status === 'Out of Stock' ? 'Inquire on WhatsApp' : 'Get WhatsApp Quotation'}
+                <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+                <span>{product?.status === 'Out of Stock' ? 'Inquire on WhatsApp' : 'WhatsApp quote'}</span>
               </button>
 
               {product?.status === 'Out of Stock' ? (
-                <button 
+                <button
                   disabled
-                  className="w-full sm:w-auto bg-slate-200 text-slate-400 py-3.5 px-6 rounded-2xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-not-allowed border border-slate-300 shadow-none"
+                  className="w-full sm:w-auto bg-[#f4f4f5] text-[#737373] h-11 px-5 rounded-lg font-medium text-[14px] flex items-center justify-center gap-2 cursor-not-allowed border border-[#171717]/10"
                 >
-                  <ShoppingCart className="w-4 h-4" /> Out of Stock
+                  <ShoppingCart className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Out of stock</span>
                 </button>
               ) : (
-                <button 
+                <button
                   onClick={handleAddToCart}
-                  className="w-full sm:w-auto bg-purple-700 hover:bg-purple-800 text-white py-3.5 px-6 rounded-2xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md shadow-purple-600/20"
+                  className="w-full sm:w-auto bg-[#dc2626] hover:bg-[#b91c1c] text-white h-11 px-5 rounded-lg font-medium text-[14px] flex items-center justify-center gap-2 transition-colors"
                 >
-                  <ShoppingCart className="w-4 h-4" /> Add Upgraded Prebuilt To Cart
+                  <ShoppingCart className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Add to cart</span>
                 </button>
               )}
             </div>
           </div>
-
         </div>
-
       </div>
 
-      {/* Product Image Fullscreen Lightbox */}
       <ProductImageLightbox
         isOpen={isLightboxOpen}
         onClose={() => setIsLightboxOpen(false)}
-        images={product?.imageUrls && product.imageUrls.length > 0 ? product.imageUrls : (mainImage ? [mainImage] : [])}
+        images={product?.imageUrls && product.imageUrls.length > 0 ? product.imageUrls : mainImage ? [mainImage] : []}
         initialIndex={product?.imageUrls?.indexOf(mainImage) >= 0 ? product.imageUrls.indexOf(mainImage) : 0}
         productTitle={product?.title || 'Prebuilt PC'}
         onIndexChange={(newIndex) => {

@@ -343,45 +343,41 @@ export default function ProductDetail() {
   const { label: categoryLabel, link: categoryLink } = getCategoryDetails();
 
   return (
-    <div className="bg-[#f8f9fa] min-h-screen text-slate-800 font-sans pb-20">
+    <div className="bg-[#fafafa] min-h-screen text-[#171717] font-sans pb-20">
       <SEO
         title={`${product.title} - Tech Beast Hubli`}
-        description={product.description ? product.description.substring(0, 155) : `Buy ${product.title} - Premium Second Hand Laptops & Computer Repairs in Hubli`}
+        description={product.description ? product.description.substring(0, 155) : `Buy ${product.title} at Tech Beast Hubli`}
         schema={productSchema}
         ogImage={product.imageUrls && product.imageUrls.length > 0 ? product.imageUrls[0] : undefined}
       />
 
       {/* Breadcrumb */}
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
-        <Link to="/" className="hover:text-blue-600 transition-colors">Home</Link>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 text-[13px] text-[#737373] flex items-center gap-2">
+        <Link to="/" className="hover:text-[#171717] transition-colors">Home</Link>
         <span>/</span>
-        <Link to={categoryLink} className="hover:text-blue-600 transition-colors">{categoryLabel}</Link>
+        <Link to={categoryLink} className="hover:text-[#171717] transition-colors">{categoryLabel}</Link>
         <span>/</span>
-        <span className="text-slate-800 line-clamp-1">{product.title}</span>
+        <span className="text-[#171717] font-medium line-clamp-1">{product.title}</span>
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-
-        {/* Top Product Section */}
-        <div className="flex flex-col lg:grid lg:grid-cols-[1fr_450px] gap-8 items-start">
-
-          {/* 1. Image Gallery Card (Top Left) */}
-          <div className="order-1 lg:col-start-1 lg:row-start-1 bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm relative w-full">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <div className="flex flex-col lg:grid lg:grid-cols-[1fr_440px] gap-6 items-start">
+          {/* 1. Image Gallery Card */}
+          <div className="order-1 lg:col-start-1 lg:row-start-1 bg-white rounded-2xl border border-[#171717]/8 p-5 sm:p-6 relative w-full">
             {isDiscounted && (
-              <div className="absolute top-8 left-8 bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded-full z-10 shadow-sm">
-                SALE
+              <div className="absolute top-6 left-6 bg-[#dc2626] text-white text-[12px] font-mono font-medium px-2.5 py-0.5 rounded z-10">
+                Sale
               </div>
             )}
 
-            {/* Main Image */}
-            <div className="w-full aspect-[4/3] sm:aspect-video bg-[#f8f9fa] rounded-2xl flex items-center justify-center relative mb-6 overflow-hidden group">
+            <div className="w-full aspect-[4/3] sm:aspect-video bg-[#fafafa] rounded-xl flex items-center justify-center relative mb-4 overflow-hidden border border-[#171717]/6">
               <button
                 onClick={() => setIsLightboxOpen(true)}
                 title="View full screen"
                 aria-label="View full screen"
-                className="absolute top-4 right-4 bg-white/90 hover:bg-white border border-slate-200 rounded-full p-2.5 text-slate-500 hover:text-red-600 shadow-sm z-10 transition-all hover:scale-110 active:scale-95 cursor-pointer"
+                className="absolute top-3 right-3 bg-white hover:bg-[#f4f4f5] border border-[#171717]/10 rounded-lg p-2 text-[#525252] hover:text-[#171717] z-10 transition-colors cursor-pointer"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" /></svg>
+                <Maximize2 className="w-4 h-4" strokeWidth={1.5} />
               </button>
 
               {product.imageUrls && product.imageUrls.length > 0 ? (
@@ -389,62 +385,67 @@ export default function ProductDetail() {
                   src={product.imageUrls[mainImageIndex]}
                   alt={product.title}
                   onClick={() => setIsLightboxOpen(true)}
-                  className="w-full h-full object-contain p-8 mix-blend-multiply transition-transform duration-300 group-hover:scale-105 cursor-zoom-in"
+                  className="w-full h-full object-contain p-6 cursor-zoom-in"
                 />
               ) : (
-                <div className="w-4/5 h-4/5 flex flex-col items-center justify-center relative opacity-50">
-                  <span className="text-slate-400 font-bold text-2xl z-10">No Image Available</span>
+                <div className="w-4/5 h-4/5 flex flex-col items-center justify-center text-[#737373]">
+                  <Monitor className="w-12 h-12 text-[#171717]/15 mb-2" strokeWidth={1.5} />
+                  <span className="text-[13px]">No image available</span>
                 </div>
               )}
             </div>
 
-            {/* Thumbnails Row */}
-            <div className="flex gap-4 overflow-x-auto custom-scrollbar pb-2">
+            <div className="flex gap-3 overflow-x-auto pb-1">
               {product.imageUrls && product.imageUrls.length > 0 && product.imageUrls.map((url: string, index: number) => (
-                <div
+                <button
+                  type="button"
                   key={index}
                   onClick={() => setMainImageIndex(index)}
-                  className={`shrink-0 w-20 sm:w-24 aspect-square border-2 ${mainImageIndex === index ? 'border-red-500' : 'border-slate-100'} rounded-xl flex items-center justify-center cursor-pointer hover:border-red-400 transition-colors bg-white overflow-hidden p-2`}
+                  className={`shrink-0 w-18 sm:w-20 aspect-square border ${
+                    mainImageIndex === index ? 'border-[#dc2626]' : 'border-[#171717]/10'
+                  } rounded-lg flex items-center justify-center cursor-pointer hover:border-[#171717]/30 transition-colors bg-white overflow-hidden p-1.5`}
                 >
-                  <img src={url} alt={`Thumbnail ${index + 1}`} className="w-full h-full object-contain mix-blend-multiply" />
-                </div>
+                  <img src={url} alt={`Thumbnail ${index + 1}`} className="w-full h-full object-contain" />
+                </button>
               ))}
             </div>
           </div>
 
-
-
-          {/* 3. Information Tabs Card (Bottom Left) */}
-          <div className="order-3 lg:col-start-1 lg:row-start-2 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden w-full">
-            <div className="flex border-b border-slate-100 px-6 sm:px-8 bg-slate-50/50">
-              <nav className="flex space-x-6 sm:space-x-10 overflow-x-auto custom-scrollbar">
+          {/* 3. Information Tabs Card */}
+          <div className="order-3 lg:col-start-1 lg:row-start-2 bg-white rounded-2xl border border-[#171717]/8 overflow-hidden w-full">
+            <div className="flex border-b border-[#171717]/8 px-6 bg-[#fafafa]">
+              <nav className="flex space-x-8 overflow-x-auto">
                 <button
                   onClick={() => setActiveTab('specs')}
-                  className={`py-5 text-[11px] font-bold uppercase tracking-widest transition-colors border-b-2 whitespace-nowrap ${activeTab === 'specs'
-                    ? 'border-red-600 text-red-600'
-                    : 'border-transparent text-slate-500 hover:text-slate-800'
-                    }`}
+                  className={`py-4 text-[14px] font-medium transition-colors border-b-2 whitespace-nowrap ${
+                    activeTab === 'specs'
+                      ? 'border-[#dc2626] text-[#171717]'
+                      : 'border-transparent text-[#737373] hover:text-[#171717]'
+                  }`}
                 >
                   Overview
                 </button>
                 <button
                   onClick={() => setActiveTab('shipping')}
-                  className={`py-5 text-[11px] font-bold uppercase tracking-widest transition-colors border-b-2 whitespace-nowrap ${activeTab === 'shipping'
-                    ? 'border-red-600 text-red-600'
-                    : 'border-transparent text-slate-500 hover:text-slate-800'
-                    }`}
+                  className={`py-4 text-[14px] font-medium transition-colors border-b-2 whitespace-nowrap ${
+                    activeTab === 'shipping'
+                      ? 'border-[#dc2626] text-[#171717]'
+                      : 'border-transparent text-[#737373] hover:text-[#171717]'
+                  }`}
                 >
                   Specs & Shipping
                 </button>
 
                 <button
                   onClick={() => setActiveTab('faqs')}
-                  className={`py-5 text-[11px] font-bold uppercase tracking-widest transition-colors border-b-2 whitespace-nowrap flex items-center gap-2 ${activeTab === 'faqs'
-                    ? 'border-red-600 text-red-600'
-                    : 'border-transparent text-slate-500 hover:text-slate-800'
-                    }`}
+                  className={`py-4 text-[14px] font-medium transition-colors border-b-2 whitespace-nowrap flex items-center gap-2 ${
+                    activeTab === 'faqs'
+                      ? 'border-[#dc2626] text-[#171717]'
+                      : 'border-transparent text-[#737373] hover:text-[#171717]'
+                  }`}
                 >
-                  Q&A <span className="bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-full text-[9px]">4</span>
+                  <span>Q&A</span>
+                  <span className="bg-[#f4f4f5] text-[#525252] px-1.5 py-0.5 rounded text-[11px] font-mono tabular-nums">4</span>
                 </button>
               </nav>
             </div>
@@ -555,67 +556,58 @@ export default function ProductDetail() {
               )}
             </div>
           </div>
-          {/* 2. Right Column - Product Info (Middle on mobile, Right on Desktop) */}
-          <div className="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 flex flex-col gap-6 w-full">
-
+          {/* 2. Right Column - Product Info */}
+          <div className="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 flex flex-col gap-5 w-full">
             {/* Header Card */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm relative">
-              <div className="flex items-center justify-between mb-4">
-                <span className={`inline-block px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-sm shadow-sm ${product.condition === 'New'
-                  ? 'bg-red-500 text-white'
-                  : 'bg-amber-500 text-white'
-                  }`}>
+            <div className="bg-white rounded-2xl border border-[#171717]/8 p-6 relative">
+              <div className="flex items-center justify-between mb-3">
+                <span className="inline-block px-2.5 py-0.5 text-[12px] font-medium rounded bg-[#f4f4f5] text-[#171717]">
                   {product.category || 'Product'} {product.componentType && `(${product.componentType})`}
                 </span>
-                <button className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-900 transition-colors uppercase tracking-widest">
-                  <Share2 className="h-4 w-4" /> Share
+                <button className="flex items-center gap-1.5 text-[12px] font-medium text-[#737373] hover:text-[#171717] transition-colors">
+                  <Share2 className="h-3.5 w-3.5" strokeWidth={1.5} /> Share
                 </button>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2 leading-tight tracking-tight">
+              <h1 className="text-[22px] sm:text-[26px] font-medium text-[#171717] mb-2 leading-snug tracking-tight">
                 {product.title}
               </h1>
 
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
+              <div className="text-[12px] font-mono text-[#737373] tabular-nums">
                 SKU: {product.sku || 'N/A'}
               </div>
-
-
             </div>
 
             {/* Pricing & Actions Card */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col gap-6">
-
-              {/* Pricing */}
+            <div className="bg-white rounded-2xl border border-[#171717]/8 p-6 flex flex-col gap-5">
               <div>
-                <div className="flex items-baseline gap-3 mb-1">
-                  <span className="text-3xl font-extrabold text-slate-900">₹{Number(product.price).toLocaleString('en-IN')}</span>
-                  {product.oldPrice && (
-                    <span className="text-sm font-bold text-slate-400 line-through">₹{Number(product.oldPrice).toLocaleString('en-IN')}</span>
-                  )}
-                  {isDiscounted && (
-                    <span className="text-xs font-bold bg-emerald-100 text-emerald-700 px-2 py-1 rounded-sm ml-2 tracking-widest uppercase">
-                      Save Extra
+                <div className="flex items-baseline gap-3 font-mono tabular-nums">
+                  <span className="text-[28px] font-semibold text-[#171717]">
+                    ₹{Number(product.price).toLocaleString('en-IN')}
+                  </span>
+                  {product.oldPrice && Number(product.oldPrice) > Number(product.price) && (
+                    <span className="text-[14px] text-[#737373] line-through">
+                      ₹{Number(product.oldPrice).toLocaleString('en-IN')}
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Stock Status & Availability */}
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Availability</div>
-                <div className={`text-xs font-bold flex items-center gap-1.5 ${isProductInStock ? 'text-emerald-500' : 'text-red-500'}`}>
-                  <div className={`w-2 h-2 rounded-full ${isProductInStock ? 'bg-emerald-500' : 'bg-red-500'}`}></div>
-                  {isProductInStock ? 'IN STOCK' : 'OUT OF STOCK'}
+              {/* Availability */}
+              <div className="flex items-center justify-between border-b border-[#171717]/8 pb-4">
+                <div className="text-[13px] text-[#737373]">Availability</div>
+                <div className={`text-[13px] font-medium flex items-center gap-1.5 ${isProductInStock ? 'text-[#16a34a]' : 'text-[#dc2626]'}`}>
+                  <span className={`w-1.5 h-1.5 rounded-full ${isProductInStock ? 'bg-[#16a34a]' : 'bg-[#dc2626]'}`} />
+                  {isProductInStock ? 'In stock' : 'Out of stock'}
                 </div>
               </div>
 
               {/* Add to Cart Actions */}
-              <div className="flex flex-col sm:flex-row items-center gap-4">
-                <div className={`flex items-center border-2 border-slate-200 rounded-xl bg-white px-4 py-3 sm:py-3.5 w-full sm:w-32 justify-between ${!isProductInStock ? 'opacity-50 pointer-events-none' : ''}`}>
-                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="text-slate-500 hover:text-black font-bold focus:outline-none">-</button>
-                  <span className="text-sm font-bold text-slate-800">{quantity.toString().padStart(2, '0')}</span>
-                  <button onClick={() => setQuantity(Math.min(product.stock, quantity + 1))} className="text-slate-500 hover:text-black font-bold focus:outline-none">+</button>
+              <div className="flex flex-col sm:flex-row items-center gap-3">
+                <div className={`flex items-center border border-[#171717]/15 rounded-lg bg-white px-3 h-11 w-full sm:w-28 justify-between ${!isProductInStock ? 'opacity-50 pointer-events-none' : ''}`}>
+                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="text-[#525252] hover:text-[#171717] font-medium focus:outline-none px-1">−</button>
+                  <span className="text-[14px] font-mono font-medium text-[#171717] tabular-nums">{quantity}</span>
+                  <button onClick={() => setQuantity(Math.min(product.stock, quantity + 1))} className="text-[#525252] hover:text-[#171717] font-medium focus:outline-none px-1">+</button>
                 </div>
                 <button
                   onClick={() => addToCart({
@@ -627,43 +619,56 @@ export default function ProductDetail() {
                     stock: product.stock
                   })}
                   disabled={!isProductInStock}
-                  className={`flex-1 w-full text-slate-900 border-2 border-slate-900 text-sm font-bold py-3 sm:py-3.5 px-6 rounded-xl transition-colors flex items-center justify-center uppercase tracking-widest ${isProductInStock ? 'hover:bg-slate-50' : 'bg-slate-100 border-slate-300 text-slate-400 cursor-not-allowed'}`}
+                  className={`flex-1 w-full text-[14px] font-medium h-11 px-5 rounded-lg transition-colors flex items-center justify-center border ${
+                    isProductInStock
+                      ? 'border-[#171717] text-[#171717] hover:bg-[#f4f4f5]'
+                      : 'bg-[#f4f4f5] border-[#171717]/10 text-[#737373] cursor-not-allowed'
+                  }`}
                 >
                   {isProductInStock ? 'Add to cart' : 'Out of stock'}
                 </button>
               </div>
-              <button
-                onClick={handleBuyNow}
-                disabled={!isProductInStock}
-                className={`w-full text-white text-sm font-bold py-3.5 px-6 rounded-xl transition-colors flex items-center justify-center uppercase tracking-widest ${isProductInStock ? 'bg-red-600 hover:bg-red-700 shadow-md shadow-red-600/20' : 'bg-slate-400 cursor-not-allowed hidden'}`}
-              >
-                Buy it Now
-              </button>
 
-              {/* Warranty Links */}
-              <div className="space-y-3 pt-4 border-t border-slate-100">
-                <div className="text-xs font-medium text-slate-600 flex flex-col gap-1">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Warranty Protection</span>
+              {isProductInStock && (
+                <button
+                  onClick={handleBuyNow}
+                  className="w-full bg-[#dc2626] hover:bg-[#b91c1c] text-white text-[14px] font-medium h-11 px-5 rounded-lg transition-colors flex items-center justify-center"
+                >
+                  Buy now
+                </button>
+              )}
+
+              {/* Warranty */}
+              <div className="space-y-2.5 pt-4 border-t border-[#171717]/8 text-[13px] text-[#525252]">
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-[12px] text-[#737373]">Warranty</span>
                   <span>
-                    {product.condition === 'New'
-                      ? <span className="font-bold text-slate-800">
+                    {product.condition === 'New' ? (
+                      <span className="font-medium text-[#171717]">
                         {product.brandWarranty || '1 Year'} by {product.brand || 'Brand'} Service Center
                         {isFullSystem && ' + 1-Year TechBeast Software Support'}
                       </span>
-                      : <span className="font-bold text-slate-800">{settings.warrantyText || '3 Months TechBeast Certified Warranty'}</span>
-                    }
-                    <button onClick={() => setIsWarrantyModalOpen(true)} className="text-blue-600 font-bold hover:underline bg-transparent border-none p-0 cursor-pointer ml-1">Know More</button>
+                    ) : (
+                      <span className="font-medium text-[#171717]">
+                        {settings.warrantyText || '3 Months TechBeast Certified Warranty'}
+                      </span>
+                    )}
+                    <button
+                      onClick={() => setIsWarrantyModalOpen(true)}
+                      className="text-[#dc2626] font-medium hover:underline bg-transparent border-none p-0 cursor-pointer ml-1.5"
+                    >
+                      Details
+                    </button>
                   </span>
                 </div>
                 {product.condition !== 'New' && (
-                  <div className="text-xs font-medium text-slate-600">
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest block mb-1">Upgrade Options</span>
-                    Extended Warranty – <button onClick={() => setIsWarrantyModalOpen(true)} className="text-blue-600 font-bold hover:underline">Secure It Now</button>
+                  <div>
+                    Extended warranty –{' '}
+                    <button onClick={() => setIsWarrantyModalOpen(true)} className="text-[#dc2626] font-medium hover:underline">
+                      View options
+                    </button>
                   </div>
                 )}
-                <div className="text-xs font-medium text-slate-600 pt-2">
-                  Nearest Service Center : <a href="#" className="text-blue-600 font-bold hover:underline">Find Here</a>
-                </div>
               </div>
 
               {/* Free Accessories Highlight */}
@@ -676,37 +681,33 @@ export default function ProductDetail() {
                 if (allAccessories.length === 0) return null;
 
                 return (
-                  <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 relative overflow-hidden shadow-sm mt-2">
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-100 rounded-bl-full -z-0 opacity-50"></div>
-                    <div className="relative z-10">
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="bg-emerald-500 text-white p-1 rounded-full shadow-sm">
-                          <Gift className="w-3 h-3" />
-                        </div>
-                        <h3 className="font-bold text-emerald-800 text-[10px] uppercase tracking-widest">FREE ACCESSORIES INCLUDED!</h3>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {allAccessories.map((accessory: string, idx: number) => {
-                          const hasImage = !!accessoryImages[accessory];
-                          return (
-                            <span
-                              key={idx}
-                              onClick={() => hasImage && setSelectedAccessoryImage(accessoryImages[accessory])}
-                              className={`bg-white border border-emerald-200 text-emerald-700 text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1 uppercase tracking-widest ${hasImage ? 'cursor-pointer hover:bg-emerald-50 transition-colors' : ''}`}
-                              title={hasImage ? "Click to view image" : ""}
-                            >
-                              <Check className="w-2.5 h-2.5 stroke-[3]" />
-                              {accessory}
-                            </span>
-                          );
-                        })}
-                      </div>
+                  <div className="bg-[#fafafa] border border-[#171717]/8 rounded-xl p-4 mt-1">
+                    <div className="flex items-center gap-2 mb-2.5">
+                      <Gift className="w-4 h-4 text-[#16a34a]" strokeWidth={1.5} />
+                      <h3 className="font-medium text-[#171717] text-[13px]">Included accessories</h3>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {allAccessories.map((accessory: string, idx: number) => {
+                        const hasImage = !!accessoryImages[accessory];
+                        return (
+                          <span
+                            key={idx}
+                            onClick={() => hasImage && setSelectedAccessoryImage(accessoryImages[accessory])}
+                            className={`bg-white border border-[#171717]/10 text-[#171717] text-[12px] px-2.5 py-1 rounded-md flex items-center gap-1.5 ${
+                              hasImage ? 'cursor-pointer hover:bg-[#f4f4f5] transition-colors' : ''
+                            }`}
+                            title={hasImage ? 'Click to view image' : ''}
+                          >
+                            <Check className="w-3 h-3 text-[#16a34a]" strokeWidth={1.5} />
+                            {accessory}
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
                 );
               })()}
             </div>
-
           </div>
         </div>
       </div>

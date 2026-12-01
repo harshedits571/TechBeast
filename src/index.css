@@ -1,117 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Tech Beast Graphite + Crimson Design Tokens */
+  --color-accent: #dc2626;
+  --color-accent-hover: #b91c1c;
+
+  /* Light Storefront Ramp */
+  --color-light-bg: #fafafa;
+  --color-light-card: #ffffff;
+  --color-light-raised: #f4f4f5;
+  --color-light-text: #171717;
+  --color-light-secondary: #525252;
+  --color-light-muted: #737373;
+
+  /* Dark Admin Graphite Ramp */
+  --color-dark-deepest: #0f0f10;
+  --color-dark-bg: #141415;
+  --color-dark-card: #19191b;
+  --color-dark-raised: #232325;
+  --color-dark-text: #ededed;
+  --color-dark-secondary: #a1a1a6;
+  --color-dark-muted: #85858b;
 }
 
-@keyframes sunburstSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+:root {
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes winnerCardEnter {
   0% {
     opacity: 0;
-    transform: scale(0.4) translateY(40px);
-    filter: blur(12px);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.04) translateY(-6px);
-    filter: blur(0px);
-  }
-  80% {
-    transform: scale(0.98) translateY(2px);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0px);
+    transform: translateY(0);
   }
-}
-
-@keyframes shimmerGold {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-@keyframes pulseHalo {
-  0%, 100% {
-    transform: scale(0.95);
-    opacity: 0.4;
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 0.85;
-  }
-}
-
-@keyframes beaconBorderGlow {
-  0%, 100% {
-    box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), 0 0 60px rgba(234, 179, 8, 0.2), inset 0 0 15px rgba(245, 158, 11, 0.15);
-    border-color: rgba(245, 158, 11, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 60px rgba(245, 158, 11, 0.75), 0 0 100px rgba(234, 179, 8, 0.4), inset 0 0 30px rgba(245, 158, 11, 0.3);
-    border-color: rgba(253, 224, 71, 0.9);
-  }
-}
-
-@keyframes floatSparkle {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg) scale(1);
-    opacity: 0.75;
-  }
-  50% {
-    transform: translateY(-15px) rotate(15deg) scale(1.2);
-    opacity: 1;
-  }
-}
-
-@keyframes ribbonFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-.animate-sunburst-spin {
-  animation: sunburstSpin 24s linear infinite;
 }
 
 .animate-winner-enter {
-  animation: winnerCardEnter 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-shimmer-gold {
-  background-size: 200% auto;
-  animation: shimmerGold 3.5s linear infinite;
-}
-
-.animate-pulse-halo {
-  animation: pulseHalo 3s ease-in-out infinite;
-}
-
-.animate-beacon-glow {
-  animation: beaconBorderGlow 2.5s ease-in-out infinite;
-}
-
-.animate-float-sparkle {
-  animation: floatSparkle 3s ease-in-out infinite;
-}
-
-.animate-ribbon-float {
-  animation: ribbonFloat 2s ease-in-out infinite;
+  animation: winnerCardEnter 0.36s var(--ease-ui) forwards;
 }
 
 /* Remove number input spin arrows globally */

@@ -11,31 +11,37 @@ export default function CheckoutSuccess() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-12">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center md:p-12">
-          <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle2 className="h-10 w-10 text-emerald-600" />
+    <div className="min-h-screen bg-[#fafafa] py-14">
+      <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl border border-[#171717]/8 p-8 text-center md:p-10">
+          <div className="w-14 h-14 bg-[#16a34a]/10 rounded-xl flex items-center justify-center mx-auto mb-5">
+            <CheckCircle2 className="w-7 h-7 text-[#16a34a]" strokeWidth={1.5} />
           </div>
-          
-          <h1 className="text-3xl font-bold text-slate-900 mb-4">Inquiry Submitted!</h1>
-          <p className="text-lg text-slate-600 mb-2">Thank you for sharing your details and showing interest in our products!</p>
-          <p className="text-slate-500 mb-8">
-            Your inquiry reference number is <span className="font-mono font-bold text-slate-800 bg-slate-100 px-2 py-1 rounded">{orderNumber}</span>
+
+          <h1 className="text-[26px] font-medium text-[#171717] mb-2">Inquiry submitted</h1>
+          <p className="text-[15px] text-[#525252] mb-2">
+            We have received your request and product details.
+          </p>
+          <p className="text-[14px] text-[#525252] mb-6">
+            Reference number:{' '}
+            <span className="font-mono font-medium text-[#171717] bg-[#f4f4f5] px-2 py-0.5 rounded border border-[#171717]/8 tabular-nums">
+              {orderNumber}
+            </span>
           </p>
 
-          <div className="bg-slate-50 rounded-xl p-6 mb-8 text-left border border-slate-100">
-            <h3 className="font-bold text-slate-900 mb-2">What happens next?</h3>
-            <p className="text-sm text-slate-600">
-              We have successfully received your inquiry. Our team will review your request and get back to you within 24 hours to assist you further.
+          <div className="bg-[#fafafa] rounded-xl p-5 mb-6 text-left border border-[#171717]/8">
+            <h3 className="text-[14px] font-medium text-[#171717] mb-1">Next steps</h3>
+            <p className="text-[13px] text-[#525252] leading-relaxed">
+              Our Hubli store team will review your inquiry and contact you within 24 hours to confirm availability and delivery or pickup.
             </p>
           </div>
 
-          <Link 
+          <Link
             to="/products"
-            className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition-colors"
+            className="inline-flex items-center justify-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-medium h-11 px-6 rounded-lg text-[14px] transition-colors"
           >
-            <ShoppingBag className="h-5 w-5" /> Continue Shopping
+            <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
+            <span>Continue shopping</span>
           </Link>
         </div>
       </div>

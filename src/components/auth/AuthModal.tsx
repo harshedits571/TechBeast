@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
-import { X, Mail, Lock, Chrome, ShieldCheck } from 'lucide-react';
+import { X, Chrome } from 'lucide-react';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -9,14 +9,11 @@ interface AuthModalProps {
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   const { loginWithGoogle, user } = useAuth();
-  
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
 
-  // If user is already logged in, we shouldn't really see this modal,
-  // but if we do, just close it or show a success message.
   if (user) {
     onClose();
     return null;
@@ -27,12 +24,12 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
     setLoading(true);
     try {
       await loginWithGoogle();
-      onClose(); // Auto close on success
+      onClose();
     } catch (err: any) {
       if (err.code === 'auth/operation-not-allowed') {
-        setError('Google authentication is not enabled in your Firebase Console.');
+        setError('Google authentication is not enabled in Firebase Console.');
       } else if (err.code === 'auth/popup-closed-by-user') {
-        setError(''); // User cancelled popup, silently reset
+        setError('');
       } else {
         setError(err.message || 'Google sign-in failed.');
       }
@@ -41,23 +38,25 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl relative overflow-hidden">
-        <button onClick={onClose} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 z-10">
-          <X className="w-5 h-5" />
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl p-6 sm:p-8 max-w-md w-full shadow-xl border border-[#171717]/10 relative">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 p-1.5 text-[#737373] hover:text-[#171717] hover:bg-[#f4f4f5] rounded-lg transition-colors"
+          aria-label="Close"
+        >
+          <X className="w-4 h-4" strokeWidth={1.5} />
         </button>
 
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-slate-800">
-            Welcome to Tech Beast
-          </h2>
-          <p className="text-slate-500 mt-1 text-sm">
-            Sign in to track orders and checkout faster
+        <div className="mb-6">
+          <h2 className="text-[20px] font-medium text-[#171717]">Sign in to Tech Beast</h2>
+          <p className="text-[#525252] mt-1 text-[14px]">
+            Track orders and speed up checkout
           </p>
         </div>
 
         {error && (
-          <div className="bg-red-50 text-red-600 p-3 rounded-lg text-xs mb-6 border border-red-100 text-center">
+          <div className="bg-[#dc2626]/8 text-[#dc2626] p-3 rounded-lg text-[13px] mb-5 border border-[#dc2626]/15">
             {error}
           </div>
         )}
@@ -66,14 +65,14 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
           type="button"
           onClick={handleGoogleAuth}
           disabled={loading}
-          className="w-full bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold py-3 rounded-xl flex items-center justify-center gap-3 transition-colors"
+          className="w-full bg-[#171717] hover:bg-[#262626] disabled:opacity-50 text-white font-medium h-11 rounded-lg flex items-center justify-center gap-2.5 text-[14px] transition-colors"
         >
-          <Chrome className="w-5 h-5 text-blue-500" />
-          Continue with Google
+          <Chrome className="w-4 h-4" strokeWidth={1.5} />
+          <span>{loading ? 'Signing in...' : 'Continue with Google'}</span>
         </button>
 
-        <p className="text-center text-sm text-slate-500 mt-6">
-          By signing in, you agree to our Terms of Service and Privacy Policy.
+        <p className="text-[12px] text-[#737373] mt-5 leading-relaxed">
+          By signing in, you agree to our Terms & Conditions and Privacy Policy.
         </p>
       </div>
     </div>

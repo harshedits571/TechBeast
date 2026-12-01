@@ -94,20 +94,20 @@ export default function InventoryList() {
           <p className="text-sm text-slate-500 mt-1">Track parts, components, and accessories stock levels.</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <button onClick={() => setIsComboModalOpen(true)} className="bg-white/5 hover:bg-white/10 text-white px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg border border-white/10 uppercase tracking-wider flex items-center gap-2">
+          <button onClick={() => setIsComboModalOpen(true)} className="bg-white/5 hover:bg-white/10 text-white px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg border border-[#ededed]/10 uppercase tracking-wider flex items-center gap-2">
             <Package className="h-4 w-4" />
             Combos
           </button>
-          <Link to="/admin/inventory/new" className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg shadow-blue-900/20 uppercase tracking-wider flex items-center gap-2">
+          <Link to="/admin/inventory/new" className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-5 py-2 rounded-full text-xs font-bold transition-all  uppercase tracking-wider flex items-center gap-2">
             <Plus className="h-4 w-4" />
             Add Item
           </Link>
         </div>
       </div>
 
-      <div className="bg-[#0d0d0e] rounded-3xl border border-white/10 flex flex-col overflow-hidden shadow-2xl">
+      <div className="bg-[#19191b] rounded-2xl border border-[#ededed]/10 flex flex-col overflow-hidden ">
         {/* Toolbar */}
-        <div className="p-4 sm:p-6 border-b border-white/5 flex flex-wrap items-center gap-4">
+        <div className="p-4 sm:p-6 border-b border-[#ededed]/8 flex flex-wrap items-center gap-4">
           <div className="relative flex-1 min-w-[200px] max-w-md">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Search className="h-4 w-4 text-slate-500" />
@@ -117,19 +117,19 @@ export default function InventoryList() {
               placeholder="Search items, SKU..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-white/5 border border-white/10 rounded-full py-2 pl-10 pr-4 text-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500"
+              className="bg-white/5 border border-[#ededed]/10 rounded-full py-2 pl-10 pr-4 text-sm w-full focus:outline-none focus:ring-1 focus:ring-[#dc2626] text-white placeholder-slate-500"
             />
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 border border-white/10 rounded-full text-xs font-bold text-slate-300 hover:bg-white/5 hover:text-white transition-colors uppercase tracking-widest relative">
+          <div className="flex items-center gap-2 px-4 py-2 border border-[#ededed]/10 rounded-full text-xs font-bold text-slate-300 hover:bg-white/5 hover:text-white transition-colors uppercase tracking-widest relative">
             <Filter className="h-4 w-4" />
             <select 
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
               className="appearance-none bg-transparent outline-none cursor-pointer text-white pl-1 pr-4"
             >
-              <option value="All" className="bg-[#0d0d0e]">All Categories</option>
+              <option value="All" className="bg-[#19191b]">All Categories</option>
               {categories.map(cat => (
-                <option key={cat} value={cat} className="bg-[#0d0d0e]">{cat}</option>
+                <option key={cat} value={cat} className="bg-[#19191b]">{cat}</option>
               ))}
             </select>
           </div>
@@ -139,7 +139,7 @@ export default function InventoryList() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[800px]">
             <thead>
-              <tr className="text-left text-[10px] text-slate-500 uppercase tracking-tighter border-b border-white/5">
+              <tr className="text-left text-[10px] text-slate-500 uppercase tracking-tighter border-b border-[#ededed]/8">
                 <th className="px-6 py-4">Item Details</th>
                 <th className="px-6 py-4">Category</th>
                 <th className="px-6 py-4">Stock</th>
@@ -155,13 +155,13 @@ export default function InventoryList() {
                 <tr><td colSpan={6} className="px-6 py-4 text-center text-slate-500">No items found in inventory.</td></tr>
               ) : (
                 filteredInventory.map((item) => (
-                  <tr key={item.id} className="border-t border-white/5 hover:bg-white/5 transition-colors">
+                  <tr key={item.id} className="border-t border-[#ededed]/8 hover:bg-white/5 transition-colors">
                     <td className="px-6 py-4">
                       <div className="font-bold text-slate-200">{item.name}</div>
                       <div className="text-xs text-slate-500 font-mono mt-1">{item.sku || 'No SKU'}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-bold text-slate-300">
+                      <span className="px-2 py-1 bg-white/5 border border-[#ededed]/10 rounded-md text-xs font-bold text-slate-300">
                         {item.category}
                       </span>
                     </td>

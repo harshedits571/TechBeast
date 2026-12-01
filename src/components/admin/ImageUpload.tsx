@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Upload, X, Image as ImageIcon, Loader2 } from 'lucide-react';
+import { Upload, X, Loader2 } from 'lucide-react';
 import { deleteCloudinaryImage, uploadCloudinaryImage, compressImageToDataUrl } from '../../utils/cloudinary';
 
 interface ImageUploadProps {
@@ -27,20 +27,13 @@ export default function ImageUpload({ images, onChange, maxImages }: ImageUpload
     try {
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-
-        // Basic validation
-        if (!file.type.startsWith('image/')) {
-          console.warn(`File ${file.name} is not an image.`);
-          continue;
-        }
+        if (!file.type.startsWith('image/')) continue;
 
         try {
-          // 1. Try Signed Cloudinary Upload
           const cloudUrl = await uploadCloudinaryImage(file);
           newUrls.push(cloudUrl);
         } catch (cloudErr) {
-          console.warn("Cloudinary upload failed, using optimized local compression fallback:", cloudErr);
-          // 2. High-quality client-side compression (guaranteed zero-failure)
+          console.warn('Cloudinary upload failed, using local compression fallback:', cloudErr);
           const dataUrl = await compressImageToDataUrl(file, 1400, 1400, 0.84);
           newUrls.push(dataUrl);
         }
@@ -59,15 +52,12 @@ export default function ImageUpload({ images, onChange, maxImages }: ImageUpload
     }
   };
 
-
   const removeImage = async (indexToRemove: number) => {
     const imageToRemove = images[indexToRemove];
     const newImages = (images || []).filter((_, index) => index !== indexToRemove);
     onChange(newImages);
-    
-    // Auto-delete from Cloudinary
+
     if (imageToRemove && imageToRemove.includes('cloudinary.com')) {
-      console.log("Auto-deleting image from Cloudinary...");
       await deleteCloudinaryImage(imageToRemove);
     }
   };
@@ -80,14 +70,13 @@ export default function ImageUpload({ images, onChange, maxImages }: ImageUpload
 
   const handleDragStart = (e: React.DragEvent, position: number) => {
     dragItem.current = position;
-    // For Firefox to allow dragging
     if (e.dataTransfer) {
       e.dataTransfer.effectAllowed = 'move';
       e.dataTransfer.setData('text/html', e.currentTarget.outerHTML);
     }
   };
 
-  const handleDragEnter = (e: React.DragEvent, position: number) => {
+  const handleDragEnter = (_e: React.DragEvent, position: number) => {
     dragOverItem.current = position;
   };
 
@@ -104,28 +93,32 @@ export default function ImageUpload({ images, onChange, maxImages }: ImageUpload
   };
 
   return (
-    <div className="space-y-4 w-full">
-      <div className="flex flex-wrap gap-4 mb-4">
+    <div className="space-y-3 w-full">
+      <div className="flex flex-wrap gap-3">
         {(images || []).map((url, index) => (
-          <div 
-            key={index} 
+          <div
+            key={index}
             draggable
             onDragStart={(e) => handleDragStart(e, index)}
             onDragEnter={(e) => handleDragEnter(e, index)}
             onDragEnd={handleDragEnd}
             onDragOver={(e) => e.preventDefault()}
-            className="relative w-24 h-24 group rounded-xl border border-white/10 overflow-hidden bg-white/5 shadow-md cursor-grab active:cursor-grabbing"
+            className="relative w-24 h-24 rounded-xl border border-[#ededed]/15 overflow-hidden bg-[#141415] cursor-grab active:cursor-grabbing"
           >
             {index === 0 && (
-               <div className="absolute bottom-0 w-full bg-blue-600/90 text-white text-[9px] font-bold text-center py-0.5 z-10 uppercase tracking-widest backdrop-blur-sm">Main</div>
+              <div className="absolute bottom-0 w-full bg-[#dc2626] text-white text-[11px] font-medium text-center py-0.5 z-10">
+                Main
+              </div>
             )}
-            <img src={url} alt={`Upload ${index + 1}`} className="w-full h-full object-cover pointer-events-none" />
+            <img src={url} alt={`Product ${index + 1}`} className="w-full h-full object-cover pointer-events-none" />
             <button
               type="button"
               onClick={() => removeImage(index)}
-              className="absolute top-1 right-1 bg-red-500/80 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 shadow-sm"
+              title="Remove photo"
+              aria-label="Remove photo"
+              className="absolute top-1.5 right-1.5 bg-[#0f0f10]/85 hover:bg-[#dc2626] text-white rounded-md p-1 transition-colors border border-white/15"
             >
-              <X className="w-3 h-3" />
+              <X className="w-3.5 h-3.5" strokeWidth={1.75} />
             </button>
           </div>
         ))}
@@ -135,14 +128,14 @@ export default function ImageUpload({ images, onChange, maxImages }: ImageUpload
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
-            className="w-24 h-24 border-2 border-dashed border-white/20 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-blue-500 hover:bg-blue-500/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-slate-400 hover:text-blue-400 bg-[#0d0d0e]"
+            className="w-24 h-24 border border-dashed border-[#ededed]/25 rounded-xl flex flex-col items-center justify-center gap-1.5 hover:border-[#dc2626] hover:bg-[#232325] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-[#a1a1a6] hover:text-[#ededed] bg-[#141415]"
           >
             {isUploading ? (
-              <Loader2 className="w-6 h-6 animate-spin text-blue-500" />
+              <Loader2 className="w-5 h-5 animate-spin text-[#dc2626]" />
             ) : (
               <>
-                <Upload className="w-6 h-6 mb-1" />
-                <span className="text-[10px] uppercase font-bold tracking-widest">Upload</span>
+                <Upload className="w-5 h-5" strokeWidth={1.5} />
+                <span className="text-[12px] font-medium">Upload</span>
               </>
             )}
           </button>
@@ -159,28 +152,28 @@ export default function ImageUpload({ images, onChange, maxImages }: ImageUpload
       />
 
       {showUploadControls && (
-        <>
-          <p className="text-xs text-slate-500 uppercase tracking-widest font-bold">
-            Upload high-quality images. Hosted securely on Cloudinary.
+        <div className="space-y-2.5 pt-1">
+          <p className="text-[12px] text-[#85858b]">
+            Drag photos to reorder. The first photo is the main store image.
           </p>
-          
-          <div className="flex gap-2 pt-2 border-t border-white/10">
-            <input 
-              type="text" 
-              placeholder="Or paste an image URL here..." 
+
+          <div className="flex gap-2">
+            <input
+              type="text"
+              placeholder="Or paste an image URL"
               value={linkInput}
               onChange={(e) => setLinkInput(e.target.value)}
-              className="flex-1 bg-[#0d0d0e] border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-blue-500 transition-colors normal-case"
+              className="flex-1 bg-[#141415] border border-[#ededed]/10 rounded-lg px-3 h-9 text-[#ededed] text-[13px] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/30 transition-colors"
             />
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={handleAddLink}
-              className="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors"
+              className="bg-[#232325] hover:bg-[#2c2c2e] border border-[#ededed]/10 text-[#ededed] px-3.5 h-9 rounded-lg text-[13px] font-medium transition-colors shrink-0"
             >
               Add URL
             </button>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

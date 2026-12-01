@@ -95,10 +95,10 @@ export default function SendEmailModal({ order, onClose }: SendEmailModalProps) 
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-[#0d0d0e] border border-white/10 rounded-2xl w-full max-w-xl text-white shadow-2xl overflow-hidden animate-fade-in">
+      <div className="bg-[#19191b] border border-[#ededed]/10 rounded-2xl w-full max-w-xl text-white  overflow-hidden animate-fade-in">
         
         {/* Header */}
-        <div className="p-6 border-b border-white/10 flex items-center justify-between bg-white/5">
+        <div className="p-6 border-b border-[#ededed]/10 flex items-center justify-between bg-white/5">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
               <Mail className="w-5 h-5" />
@@ -144,7 +144,7 @@ export default function SendEmailModal({ order, onClose }: SendEmailModalProps) 
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
               placeholder="customer@example.com"
-              className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors normal-case tracking-normal font-normal"
+              className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case tracking-normal font-normal"
             />
           </label>
 
@@ -156,7 +156,7 @@ export default function SendEmailModal({ order, onClose }: SendEmailModalProps) 
               type="text" 
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors normal-case tracking-normal font-normal"
+              className="bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case tracking-normal font-normal"
             />
           </label>
 
@@ -167,23 +167,23 @@ export default function SendEmailModal({ order, onClose }: SendEmailModalProps) 
               rows={6}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="bg-white/5 border border-white/10 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors normal-case tracking-normal font-normal resize-none leading-relaxed"
+              className="bg-white/5 border border-[#ededed]/10 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-[#ededed]/30 transition-colors normal-case tracking-normal font-normal resize-none leading-relaxed"
             />
           </label>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+          <div className="pt-4 border-t border-[#ededed]/10 flex items-center justify-between">
             <button 
               type="button" 
               onClick={onClose} 
-              className="px-5 py-2.5 rounded-xl border border-white/10 text-slate-400 hover:text-white hover:bg-white/5 text-sm font-bold transition-all"
+              className="px-5 py-2.5 rounded-xl border border-[#ededed]/10 text-slate-400 hover:text-white hover:bg-white/5 text-sm font-bold transition-all"
             >
               Cancel
             </button>
             <button 
               type="submit" 
               disabled={isSending}
-              className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all shadow-lg shadow-blue-900/30"
+              className="bg-[#dc2626] hover:bg-[#b91c1c] disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all "
             >
               {isSending ? (
                 <>Sending via Gmail...</>

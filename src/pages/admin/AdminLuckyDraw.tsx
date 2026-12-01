@@ -16,6 +16,7 @@ import {
 import { 
   Gift, 
   Trophy, 
+  Users,
   Sparkles, 
   RotateCw, 
   Plus, 
@@ -1486,7 +1487,7 @@ export default function AdminLuckyDraw() {
       
       {/* Toast Alert */}
       {toastMsg && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 border border-amber-500/40 text-amber-300 font-bold px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 animate-fade-in">
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 border border-amber-500/40 text-amber-300 font-bold px-5 py-3 rounded-2xl  flex items-center gap-2 animate-fade-in">
           <Sparkles className="w-4 h-4 text-amber-400" />
           <span>{toastMsg}</span>
         </div>
@@ -1496,43 +1497,45 @@ export default function AdminLuckyDraw() {
       {/* 📺 FULL PAGE / FULL STAGE VIEW (CLEAN CORPORATE BROADCAST VIEW) */}
       {/* ========================================================================= */}
       {isBigScreenMode && (
-        <div className="fixed inset-0 z-[99999] bg-[#090d16] text-white flex flex-col justify-between p-6 sm:p-10 select-none overflow-hidden">
-          
+        <div className="fixed inset-0 z-[99999] bg-[#0f0f10] text-[#ededed] flex flex-col justify-between p-6 sm:p-10 select-none overflow-hidden">
+
           {/* Top Stage Header */}
-          <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
+          <div className="flex items-center justify-between border-b border-[#ededed]/10 pb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center font-black text-amber-400 text-lg font-heading">
+              <div className="w-10 h-10 bg-[#19191b] border border-[#ededed]/12 rounded-lg flex items-center justify-center font-semibold text-[#f59e0b] text-base">
                 TB
               </div>
               <div>
-                <h1 className="text-base sm:text-lg font-bold text-white uppercase tracking-wider font-heading">
-                  TECH BEAST HUBLI • {config.campaignName || 'OFFICIAL LUCKY DRAW'}
+                <h1 className="text-base sm:text-lg font-semibold text-[#ededed] tracking-tight">
+                  Tech Beast Hubli · {config.campaignName || 'Official Lucky Draw'}
                 </h1>
-                <div className="flex items-center gap-2 text-xs text-slate-400 font-medium">
-                  <span className="text-amber-400 font-bold uppercase">{config.campaignName || 'Active Contest'}</span>
-                  <span>•</span>
+                <div className="flex items-center gap-2 text-xs text-[#85858b] font-medium flex-wrap">
+                  <span className="text-[#f59e0b] font-medium">{config.campaignName || 'Active Contest'}</span>
+                  <span>·</span>
                   {previewEntryCount !== null ? (
-                    <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold flex items-center gap-1.5">
-                      <Eye className="w-3.5 h-3.5 text-amber-400" />
-                      Visual Preview: {previewEntryCount} Names (Test Mode)
+                    <span className="px-2 py-0.5 rounded-md bg-[#f59e0b]/15 text-[#f59e0b] border border-[#f59e0b]/30 font-medium flex items-center gap-1.5 tabular-nums">
+                      <Eye className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Preview: {previewEntryCount} Names</span>
                     </span>
                   ) : (
-                    <span>{eligiblePool.length} Eligible Participants</span>
+                    <span className="tabular-nums">{eligiblePool.length} Eligible Participants</span>
                   )}
-                  <span>•</span>
-                  <span>Draw Date: {config.drawDate}</span>
+                  <span>·</span>
+                  <span className="tabular-nums">Draw Date: {config.drawDate}</span>
                 </div>
               </div>
             </div>
 
             {/* Active Drawing Prize Tag */}
-            <div className="hidden md:flex items-center gap-3 bg-slate-900/90 border border-slate-700/80 px-5 py-2.5 rounded-2xl shadow-sm">
-              <span className="text-xl">{selectedPrize.icon || '🏆'}</span>
+            <div className="hidden md:flex items-center gap-3 bg-[#19191b] border border-[#ededed]/12 px-4 py-2.5 rounded-xl">
+              <div className="w-8 h-8 rounded-lg bg-[#f59e0b]/15 border border-[#f59e0b]/30 flex items-center justify-center text-[#f59e0b] shrink-0">
+                <Trophy className="w-4 h-4" strokeWidth={1.75} />
+              </div>
               <div className="text-left">
-                <span className="text-[10px] uppercase font-bold text-amber-400 tracking-wider block">
-                  DRAWING FOR: {selectedPrize.subtitle.toUpperCase()}
+                <span className="text-[11px] font-medium text-[#f59e0b] block">
+                  Drawing for {selectedPrize.subtitle}
                 </span>
-                <span className="text-sm font-bold text-white block">
+                <span className="text-sm font-semibold text-[#ededed] block">
                   {selectedPrize.title}
                 </span>
               </div>
@@ -1547,16 +1550,19 @@ export default function AdminLuckyDraw() {
                     setCurrentWinner(null);
                     setWinningEntry(null);
                   }}
-                  className="px-3 py-2 bg-red-600/80 hover:bg-red-600 text-white border border-red-500/50 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
-                  title="Remove fake preview names and return to real store entries"
+                  className="px-3 py-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+                  title="Return to real store entries"
                 >
-                  <X className="w-4 h-4" /> Exit Preview
+                  <X className="w-4 h-4" strokeWidth={1.75} />
+                  <span>Exit Preview</span>
                 </button>
               )}
               <button
                 onClick={() => setSoundEnabled(!soundEnabled)}
-                className={`p-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                  soundEnabled ? 'bg-slate-800 text-amber-400 border-slate-700' : 'bg-slate-900 text-slate-600 border-slate-800'
+                className={`p-2.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                  soundEnabled
+                    ? 'bg-[#19191b] text-[#f59e0b] border-[#ededed]/12'
+                    : 'bg-[#141415] text-[#85858b] border-[#ededed]/10'
                 }`}
                 title="Toggle tick sound effects"
               >
@@ -1564,186 +1570,161 @@ export default function AdminLuckyDraw() {
               </button>
               <button
                 onClick={toggleFullscreenStage}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                className="px-3.5 py-2 bg-[#19191b] hover:bg-[#232325] text-[#ededed] border border-[#ededed]/12 rounded-lg text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
               >
-                <Minimize2 className="w-4 h-4" /> Exit Fullscreen
+                <Minimize2 className="w-4 h-4" strokeWidth={1.75} />
+                <span>Exit Stage</span>
               </button>
             </div>
           </div>
 
           {/* Center Stage: Wheel & Spin Button */}
           <div className="flex-1 flex flex-col items-center justify-center my-auto space-y-6">
-            
+
             {/* Small Screen Target indicator */}
             <div className="md:hidden text-center space-y-1">
-              <span className="text-xs font-bold uppercase text-amber-400 tracking-wider">
+              <span className="text-xs font-medium text-[#f59e0b]">
                 {selectedPrize.subtitle}: {selectedPrize.title}
               </span>
             </div>
 
             {/* Canvas Wheel */}
-            <div className="relative">
+            <div className="relative p-3 rounded-full bg-[#19191b] border border-[#ededed]/12">
               <canvas
                 ref={bigScreenCanvasRef}
                 width={520}
                 height={520}
-                className="max-w-full w-[340px] sm:w-[480px] md:w-[520px] h-[340px] sm:h-[480px] md:h-[520px] drop-shadow-2xl mx-auto"
+                className="max-w-full w-[320px] sm:w-[460px] md:w-[500px] h-[320px] sm:h-[460px] md:h-[500px] mx-auto"
               />
             </div>
 
-            {/* Professional Spin Button */}
+            {/* Spin Button */}
             <div>
               <button
                 onClick={startRealisticSpin}
                 disabled={isSpinning || (previewEntryCount === null && eligiblePool.length === 0)}
-                className="px-12 sm:px-16 py-4 sm:py-4.5 bg-red-600 hover:bg-red-500 text-white font-black text-sm sm:text-base uppercase tracking-widest rounded-xl shadow-xl shadow-red-900/20 transform active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
+                className="px-10 sm:px-14 py-3.5 sm:py-4 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold text-sm sm:text-base rounded-xl active:scale-95 transition-all disabled:opacity-40 cursor-pointer"
               >
-                {isSpinning 
-                  ? 'SPINNING WHEEL...' 
-                  : previewEntryCount !== null 
-                  ? `TEST SPIN FOR ${selectedPrize.subtitle.toUpperCase()} (${previewEntryCount} NAMES)` 
-                  : `SPIN FOR ${selectedPrize.subtitle.toUpperCase()}`}
+                {isSpinning
+                  ? 'Spinning Wheel...'
+                  : previewEntryCount !== null
+                  ? `Test Spin for ${selectedPrize.subtitle} (${previewEntryCount} Names)`
+                  : `Spin for ${selectedPrize.subtitle}`}
               </button>
             </div>
           </div>
 
           {/* Bottom Bar: Sequential Prize List */}
-          <div className="border-t border-slate-800/80 pt-3 flex flex-wrap items-center justify-between text-xs text-slate-400">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-slate-500 uppercase text-[11px]">Prize Schedule:</span>
-              <div className="flex items-center gap-1.5">
+          <div className="border-t border-[#ededed]/10 pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#85858b]">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-medium text-[#85858b]">Prize Schedule:</span>
+              <div className="flex items-center gap-1.5 flex-wrap">
                 {config.prizes?.map((p) => (
-                  <span 
+                  <span
                     key={p.id}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${
-                      p.rank === selectedPrizeRank 
-                        ? 'bg-amber-500/10 text-amber-300 border border-amber-500/30 font-bold' 
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition ${
+                      p.rank === selectedPrizeRank
+                        ? 'bg-[#f59e0b]/15 text-[#f59e0b] border border-[#f59e0b]/30'
                         : currentRoundWinners.some(w => w.rank === p.rank)
-                        ? 'bg-slate-900 text-slate-500 border border-slate-800 line-through opacity-50'
-                        : 'bg-slate-900/60 text-slate-400 border border-slate-800/60'
+                        ? 'bg-[#141415] text-[#85858b] border border-[#ededed]/8 line-through opacity-50'
+                        : 'bg-[#19191b] text-[#a1a1a6] border border-[#ededed]/10'
                     }`}
                   >
-                    {p.icon || '🎁'} {p.subtitle}
+                    {p.subtitle}
                   </span>
                 ))}
               </div>
             </div>
-            <div className="font-mono text-slate-500 text-[11px]">
-              Press ESC or Exit button to return
+            <div className="font-mono text-[#85858b] text-[11px]">
+              Press ESC or Exit Stage to return
             </div>
           </div>
 
           {/* PROMINENT CENTER STAGE WINNER ANNOUNCEMENT MODAL */}
           {currentWinner && (
-            <div className="fixed inset-0 z-[100000] bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-hidden select-none animate-fade-in">
-              
-              {/* Background Ambient Sunburst Rays & Pulsing Aura */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-                {/* Rotating Sunburst Rays */}
-                <div 
-                  className="w-[180vw] h-[180vw] max-w-[1400px] max-h-[1400px] rounded-full animate-sunburst-spin opacity-45 mix-blend-screen pointer-events-none"
-                  style={{
-                    background: 'repeating-conic-gradient(from 0deg, rgba(245, 158, 11, 0.3) 0deg 10deg, transparent 10deg 20deg, rgba(234, 179, 8, 0.2) 20deg 30deg, transparent 30deg 40deg)'
-                  }}
-                />
-                {/* Pulsing Aura Rings */}
-                <div className="absolute w-[520px] h-[520px] sm:w-[700px] sm:h-[700px] rounded-full bg-gradient-to-tr from-amber-500/30 via-yellow-500/25 to-emerald-500/20 blur-3xl animate-pulse-halo pointer-events-none" />
-                <div className="absolute w-[320px] h-[320px] sm:w-[450px] sm:h-[450px] rounded-full bg-amber-400/25 blur-2xl pointer-events-none opacity-40 animate-ping" style={{ animationDuration: '4s' }} />
-              </div>
-
-              {/* Floating Sparkles with staggered delays */}
-              <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
-                <div className="absolute top-[10%] left-[12%] sm:left-[22%] text-2xl sm:text-4xl animate-float-sparkle" style={{ animationDelay: '0s' }}>✨</div>
-                <div className="absolute top-[18%] right-[12%] sm:right-[22%] text-2xl sm:text-4xl animate-float-sparkle" style={{ animationDelay: '0.8s' }}>⭐</div>
-                <div className="absolute bottom-[16%] left-[14%] sm:left-[24%] text-2xl sm:text-4xl animate-float-sparkle" style={{ animationDelay: '1.4s' }}>🎉</div>
-                <div className="absolute bottom-[12%] right-[14%] sm:right-[24%] text-2xl sm:text-4xl animate-float-sparkle" style={{ animationDelay: '0.4s' }}>💫</div>
-                <div className="absolute top-[6%] right-[38%] text-xl sm:text-3xl animate-float-sparkle" style={{ animationDelay: '1.8s' }}>👑</div>
-                <div className="absolute bottom-[6%] left-[38%] text-xl sm:text-3xl animate-float-sparkle" style={{ animationDelay: '1.1s' }}>🎊</div>
-              </div>
-
+            <div className="fixed inset-0 z-[100000] bg-[#0b0b0c]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto select-none">
               {/* WINNER CARD CONTAINER */}
-              <div className="relative z-10 bg-slate-900/95 border-2 border-amber-400/80 rounded-3xl p-6 sm:p-10 max-w-2xl w-full text-center shadow-2xl animate-winner-enter animate-beacon-glow backdrop-blur-2xl space-y-6 overflow-hidden">
-                {/* Top Sheen Line */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent" />
-                
-                {/* Celebration Header Ribbon */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-yellow-500/30 to-amber-500/20 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-black uppercase tracking-widest animate-ribbon-float shadow-lg shadow-amber-500/20">
-                  <Sparkles className="w-4 h-4 text-amber-300 animate-spin-slow" />
-                  <span>WINNER ANNOUNCED!</span>
-                  <Sparkles className="w-4 h-4 text-amber-300 animate-spin-slow" />
-                </div>
+              <div className="relative z-10 bg-[#141415] border border-[#ededed]/15 rounded-2xl p-6 sm:p-10 max-w-2xl w-full text-center animate-winner-enter space-y-6 overflow-hidden shadow-2xl">
+                {/* Top Brass Accent Line */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-[#f59e0b]" />
 
                 {/* Prize Rank Badge */}
-                <div className="flex items-center justify-center">
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/80 border border-slate-700 text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-inner">
-                    <Trophy className="w-4 h-4 text-amber-400" />
+                <div className="flex items-center justify-center pt-1">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#f59e0b]/12 border border-[#f59e0b]/30 text-[#f59e0b] text-[13px] font-medium">
+                    <Trophy className="w-4 h-4" strokeWidth={1.5} />
                     <span>
-                      {currentWinner.rank === 1 ? '🥇 1ST PRIZE WINNER' : currentWinner.rank === 2 ? '🥈 2ND PRIZE WINNER' : currentWinner.rank === 3 ? '🥉 3RD PRIZE WINNER' : '🎁 PRIZE WINNER'}
+                      {currentWinner.rank === 1
+                        ? '1st Prize Winner'
+                        : currentWinner.rank === 2
+                        ? '2nd Prize Winner'
+                        : currentWinner.rank === 3
+                        ? '3rd Prize Winner'
+                        : 'Prize Winner'}
                     </span>
                   </div>
                 </div>
 
                 {/* Prize Won Title */}
-                <h3 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight drop-shadow-md">
+                <h3 className="text-[18px] sm:text-[22px] font-medium text-[#ededed] tracking-tight">
                   {currentWinner.prizeWon}
                 </h3>
 
                 {/* HERO WINNER NAME SPOTLIGHT */}
-                <div className="bg-gradient-to-b from-slate-950/90 to-slate-900/90 rounded-2xl p-5 sm:p-7 border border-amber-500/30 shadow-inner relative overflow-hidden space-y-2">
-                  <div className="text-[11px] sm:text-xs uppercase font-bold tracking-[0.25em] text-amber-400">
-                    👑 CONGRATULATIONS TO 👑
+                <div className="bg-[#0f0f10] rounded-xl p-6 sm:p-8 border border-[#ededed]/10 space-y-3">
+                  <div className="text-[12px] font-medium text-[#85858b]">
+                    Selected winner
                   </div>
-                  
-                  {/* Huge Shimmering Golden Name */}
-                  <h2 className="text-3xl sm:text-5xl md:text-6xl font-black font-heading tracking-wide uppercase bg-gradient-to-r from-amber-100 via-yellow-300 via-amber-200 to-yellow-400 bg-[length:200%_auto] animate-shimmer-gold bg-clip-text text-transparent drop-shadow-[0_4px_30px_rgba(245,158,11,0.7)] py-2 leading-tight">
+
+                  <h2 className="text-[32px] sm:text-[48px] md:text-[54px] font-semibold tracking-tight text-white leading-tight">
                     {currentWinner.customerName}
                   </h2>
-                  
-                  {/* Ticket Badge */}
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-slate-950 border border-amber-400/50 text-amber-300 font-mono font-black text-sm sm:text-base tracking-wider shadow-md">
-                    <QrCode className="w-4 h-4 text-amber-400" />
-                    <span>TICKET #{currentWinner.ticketNumber}</span>
+
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#19191b] border border-[#ededed]/12 text-[#f59e0b] font-mono font-medium text-[14px] tabular-nums">
+                    <QrCode className="w-4 h-4" strokeWidth={1.5} />
+                    <span>Ticket #{currentWinner.ticketNumber}</span>
                   </div>
                 </div>
 
                 {/* Customer Store Purchase Details */}
-                <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-300">
-                  <span className="bg-slate-950/90 px-3.5 py-1.5 rounded-xl border border-slate-800 font-medium flex items-center gap-1.5 shadow-sm">
-                    <span>📍</span> {currentWinner.place || 'Hubli'}
+                <div className="flex flex-wrap items-center justify-center gap-2 text-[13px] text-[#a1a1a6]">
+                  <span className="bg-[#19191b] px-3 py-1.5 rounded-lg border border-[#ededed]/8">
+                    {currentWinner.place || 'Hubli'}
                   </span>
-                  <span className="bg-slate-950/90 px-3.5 py-1.5 rounded-xl border border-slate-800 font-mono font-medium flex items-center gap-1.5 shadow-sm">
-                    <span>🧾</span> Bill: {currentWinner.billNumber || 'Store Invoice'}
+                  <span className="bg-[#19191b] px-3 py-1.5 rounded-lg border border-[#ededed]/8 font-mono tabular-nums">
+                    Bill: {currentWinner.billNumber || 'Store Invoice'}
                   </span>
                   {currentWinner.itemPurchased && (
-                    <span className="bg-slate-950/90 px-3.5 py-1.5 rounded-xl border border-slate-800 font-medium flex items-center gap-1.5 shadow-sm">
-                      <span>💻</span> {currentWinner.itemPurchased}
+                    <span className="bg-[#19191b] px-3 py-1.5 rounded-lg border border-[#ededed]/8">
+                      {currentWinner.itemPurchased}
                     </span>
                   )}
                 </div>
 
                 {/* Phone & Masking */}
-                <div className="text-xs text-slate-400 flex items-center justify-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-slate-500" />
-                  <span className="font-mono text-slate-300 font-semibold">
-                    {revealFullPhone ? currentWinner.customerPhone : `${currentWinner.customerPhone.slice(0, 3)}••••${currentWinner.customerPhone.slice(-3)}`}
+                <div className="text-[13px] text-[#85858b] flex items-center justify-center gap-2">
+                  <Phone className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  <span className="font-mono text-[#ededed] tabular-nums">
+                    {revealFullPhone
+                      ? currentWinner.customerPhone
+                      : `${currentWinner.customerPhone.slice(0, 3)}••••${currentWinner.customerPhone.slice(-3)}`}
                   </span>
                   <button
                     type="button"
                     onClick={() => setRevealFullPhone(!revealFullPhone)}
-                    className="text-[10px] text-amber-400 hover:text-amber-300 underline cursor-pointer ml-1"
+                    className="text-[12px] text-[#f59e0b] hover:underline cursor-pointer ml-1"
                   >
                     {revealFullPhone ? 'Mask' : 'Reveal'}
                   </button>
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
                   <button
                     onClick={triggerWinnerCelebration}
-                    className="w-full sm:w-auto px-4 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer"
-                    title="Fire celebration confetti again"
+                    className="w-full sm:w-auto px-4 h-11 bg-[#232325] hover:bg-[#2c2c2e] border border-[#ededed]/12 text-[#ededed] font-medium rounded-lg text-[13px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
-                    <PartyPopper className="w-4 h-4 text-amber-400" /> Replay Confetti
+                    <PartyPopper className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.5} />
+                    <span>Replay confetti</span>
                   </button>
 
                   {previewEntryCount !== null ? (
@@ -1754,9 +1735,10 @@ export default function AdminLuckyDraw() {
                           setWinningEntry(null);
                           setTimeout(() => startRealisticSpin(), 150);
                         }}
-                        className="w-full sm:w-auto px-5 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer shadow-lg shadow-purple-900/30"
+                        className="w-full sm:w-auto px-5 h-11 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-medium rounded-lg text-[13px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                       >
-                        <RotateCw className="w-4 h-4" /> Spin Again (Simulation)
+                        <RotateCw className="w-4 h-4" strokeWidth={1.5} />
+                        <span>Spin again</span>
                       </button>
                       <button
                         onClick={() => {
@@ -1764,29 +1746,32 @@ export default function AdminLuckyDraw() {
                           setCurrentWinner(null);
                           setWinningEntry(null);
                         }}
-                        className="w-full sm:w-auto px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer shadow-lg shadow-red-900/20"
+                        className="w-full sm:w-auto px-5 h-11 bg-[#19191b] hover:bg-[#232325] border border-[#ededed]/12 text-[#ededed] font-medium rounded-lg text-[13px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                       >
-                        <X className="w-4 h-4" /> Exit Preview Mode
+                        <X className="w-4 h-4" strokeWidth={1.5} />
+                        <span>Exit preview</span>
                       </button>
                     </>
                   ) : (
                     <>
                       <button
                         onClick={handleSendWinnerWhatsApp}
-                        className="w-full sm:w-auto px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer shadow-lg shadow-emerald-900/30"
+                        className="w-full sm:w-auto px-5 h-11 bg-[#16a34a] hover:bg-[#15803d] text-white font-medium rounded-lg text-[13px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                       >
-                        <Send className="w-4 h-4" /> Send WhatsApp Alert
+                        <Send className="w-4 h-4" strokeWidth={1.5} />
+                        <span>Send WhatsApp alert</span>
                       </button>
                       <button
                         onClick={handleConfirmWinnerAndNext}
-                        className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer shadow-lg shadow-amber-500/20"
+                        className="w-full sm:w-auto px-5 h-11 bg-[#f59e0b] hover:bg-[#d97706] text-[#0f0f10] font-semibold rounded-lg text-[13px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <CheckCircle className="w-4 h-4" /> Confirm & Next Prize <ChevronRight className="w-4 h-4" />
+                        <CheckCircle className="w-4 h-4" strokeWidth={1.75} />
+                        <span>Confirm & next prize</span>
+                        <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
                       </button>
                     </>
                   )}
                 </div>
-
               </div>
             </div>
           )}
@@ -1794,24 +1779,24 @@ export default function AdminLuckyDraw() {
         </div>
       )}
 
-      {/* Page Header (Standard Admin Panel) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-4 print:hidden">
-        <div>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400">
-              <Gift className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="text-lg sm:text-xl font-bold text-white font-heading tracking-tight uppercase flex items-center gap-2 flex-wrap">
-                In-Store Lucky Draw & Giveaways
-                <span className="text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-md font-bold truncate max-w-[240px]">
-                  {config.campaignName || 'Active Contest'}
-                </span>
+      {/* Page Header */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#ededed]/10 pb-5 print:hidden">
+        <div className="flex items-start sm:items-center gap-3.5">
+          <div className="w-10 h-10 rounded-lg bg-[#19191b] border border-[#ededed]/10 flex items-center justify-center text-[#f59e0b] shrink-0">
+            <Gift className="w-5 h-5" strokeWidth={1.75} />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="text-lg sm:text-xl font-semibold text-[#ededed] tracking-tight">
+                Lucky Draw & Giveaways
               </h1>
-              <p className="text-xs text-slate-400">
-                Manage store customer entries, spin the live lucky wheel, and print counter QR standees.
-              </p>
+              <span className="text-xs bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/25 px-2.5 py-0.5 rounded-md font-medium truncate max-w-[240px]">
+                {config.campaignName || 'Active Contest'}
+              </span>
             </div>
+            <p className="text-xs sm:text-sm text-[#85858b] mt-0.5">
+              Manage customer entries, run the live prize wheel, and record verified winners.
+            </p>
           </div>
         </div>
 
@@ -1819,125 +1804,140 @@ export default function AdminLuckyDraw() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={toggleFullscreenStage}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer"
+            className="px-3.5 py-2 bg-[#19191b] hover:bg-[#232325] text-[#ededed] border border-[#ededed]/12 font-medium rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer"
             title="Open full page stage view for big screen / video recording"
           >
-            <Tv className="w-4 h-4 text-amber-400" /> Full Stage View
+            <Tv className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.75} />
+            <span>Full Stage View</span>
           </button>
           <button
             onClick={() => setShowAddModal(true)}
-            className="px-3.5 py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer"
+            className="px-3.5 py-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-medium rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer"
           >
-            <Plus className="w-4 h-4" /> Add Walk-in Entry
+            <Plus className="w-4 h-4" strokeWidth={1.75} />
+            <span>Add Walk-in Entry</span>
           </button>
           <button
             onClick={() => fetchData()}
-            className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 bg-[#141415] hover:bg-[#19191b] text-[#a1a1a6] hover:text-[#ededed] border border-[#ededed]/10 rounded-lg text-xs font-medium transition flex items-center gap-1.5 cursor-pointer"
           >
-            <RotateCw className="w-4 h-4" /> Refresh
+            <RotateCw className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Refresh</span>
           </button>
           <a
             href="/lucky-draw"
             target="_blank"
             rel="noreferrer"
-            className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+            className="px-3 py-2 bg-[#141415] hover:bg-[#19191b] text-[#a1a1a6] hover:text-[#ededed] border border-[#ededed]/10 rounded-lg text-xs font-medium transition flex items-center gap-1.5"
           >
-            <ExternalLink className="w-4 h-4" /> Open Store Form
+            <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Store Form</span>
           </a>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-800 overflow-x-auto print:hidden">
+      <div className="flex items-center gap-1 bg-[#141415] p-1 rounded-xl border border-[#ededed]/10 overflow-x-auto print:hidden">
         <button
           onClick={() => setActiveTab('wheel')}
-          className={`px-4 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
             activeTab === 'wheel'
-              ? 'bg-slate-800 text-white border border-slate-700'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'bg-[#232325] text-[#ededed] border border-[#ededed]/12'
+              : 'text-[#85858b] hover:text-[#ededed] hover:bg-[#19191b]'
           }`}
         >
-          <Sparkles className="w-4 h-4 text-amber-400" /> Spin The Wheel
+          <Sparkles className={`w-4 h-4 ${activeTab === 'wheel' ? 'text-[#f59e0b]' : 'text-[#85858b]'}`} strokeWidth={1.75} />
+          <span>Spin The Wheel</span>
         </button>
         <button
           onClick={() => setActiveTab('entries')}
-          className={`px-4 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
             activeTab === 'entries'
-              ? 'bg-slate-800 text-white border border-slate-700'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'bg-[#232325] text-[#ededed] border border-[#ededed]/12'
+              : 'text-[#85858b] hover:text-[#ededed] hover:bg-[#19191b]'
           }`}
         >
-          <FileText className="w-4 h-4 text-slate-400" /> Customer Entries ({entries.length})
+          <FileText className="w-4 h-4" strokeWidth={1.75} />
+          <span>Customer Entries</span>
+          <span className="px-1.5 py-0.5 rounded bg-[#0f0f10] border border-[#ededed]/10 text-[11px] font-mono tabular-nums text-[#a1a1a6]">
+            {entries.length}
+          </span>
         </button>
         <button
           onClick={() => setActiveTab('standee')}
-          className={`px-4 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
             activeTab === 'standee'
-              ? 'bg-slate-800 text-white border border-slate-700'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'bg-[#232325] text-[#ededed] border border-[#ededed]/12'
+              : 'text-[#85858b] hover:text-[#ededed] hover:bg-[#19191b]'
           }`}
         >
-          <QrCode className="w-4 h-4 text-slate-400" /> Counter QR Standee
+          <QrCode className="w-4 h-4" strokeWidth={1.75} />
+          <span>Counter QR Standee</span>
         </button>
         <button
           onClick={() => setActiveTab('winners')}
-          className={`px-4 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
             activeTab === 'winners'
-              ? 'bg-slate-800 text-white border border-slate-700'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'bg-[#232325] text-[#ededed] border border-[#ededed]/12'
+              : 'text-[#85858b] hover:text-[#ededed] hover:bg-[#19191b]'
           }`}
         >
-          <Trophy className="w-4 h-4 text-amber-400" /> Winners Archive ({pastWinners.length})
+          <Trophy className={`w-4 h-4 ${activeTab === 'winners' ? 'text-[#f59e0b]' : 'text-[#85858b]'}`} strokeWidth={1.75} />
+          <span>Winners Archive</span>
+          <span className="px-1.5 py-0.5 rounded bg-[#0f0f10] border border-[#ededed]/10 text-[11px] font-mono tabular-nums text-[#a1a1a6]">
+            {pastWinners.length}
+          </span>
         </button>
         <button
           onClick={() => setActiveTab('campaign')}
-          className={`px-4 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
+          className={`px-3.5 py-2 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-2 cursor-pointer ${
             activeTab === 'campaign'
-              ? 'bg-slate-800 text-white border border-slate-700'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'bg-[#232325] text-[#ededed] border border-[#ededed]/12'
+              : 'text-[#85858b] hover:text-[#ededed] hover:bg-[#19191b]'
           }`}
         >
-          <Calendar className="w-4 h-4 text-slate-400" /> Campaign Setup & Next Round
+          <Calendar className="w-4 h-4" strokeWidth={1.75} />
+          <span>Campaign Setup</span>
         </button>
       </div>
 
       {/* ==================================================== */}
-      {/* TAB 1: 🎡 PROFESSIONAL LIVE LUCKY WHEEL */}
+      {/* TAB 1: LIVE LUCKY WHEEL */}
       {/* ==================================================== */}
       {activeTab === 'wheel' && (
         <div className="space-y-6 print:hidden">
 
-          {/* WHEEL VISUAL DENSITY / TEST PREVIEW BAR */}
-          <div className="bg-slate-900/90 border border-purple-500/30 rounded-2xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg shadow-purple-950/20">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex-shrink-0">
-                <Eye className="w-5 h-5" />
+          {/* Wheel Preview & Density Controls */}
+          <div className="bg-[#19191b] border border-[#ededed]/10 rounded-xl p-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3">
+              <div className="p-2 rounded-lg bg-[#141415] border border-[#ededed]/10 text-[#a1a1a6] shrink-0">
+                <Eye className="w-4 h-4" strokeWidth={1.75} />
               </div>
               <div className="text-left space-y-0.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold text-white text-xs uppercase tracking-wider">
-                    Wheel Visual Preview & Density Test
+                  <span className="font-semibold text-[#ededed] text-xs">
+                    Wheel Preview Mode
                   </span>
                   {previewEntryCount !== null ? (
-                    <span className="px-2 py-0.5 rounded-full bg-purple-500/25 text-purple-300 border border-purple-500/40 text-[10px] font-black uppercase tracking-wider animate-pulse">
+                    <span className="px-2 py-0.5 rounded-md bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/25 text-[11px] font-medium tabular-nums">
                       Simulating {previewEntryCount} Names
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold uppercase tracking-wider">
-                      Live Store Pool ({eligiblePool.length} Active)
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-[11px] font-medium tabular-nums">
+                      Live Pool ({eligiblePool.length} Active)
                     </span>
                   )}
                 </div>
-                <p className="text-slate-400 text-[11px] leading-relaxed">
+                <p className="text-[#85858b] text-xs leading-relaxed">
                   {previewEntryCount !== null
-                    ? "Previewing wheel appearance with sample names. Your real customer database and tickets are 100% untouched."
-                    : "Test how the wheel looks with 20, 40, 60, or 80 participants. Switch back anytime with 1 click."}
+                    ? 'Previewing wheel density with sample names. Real customer tickets are untouched.'
+                    : 'Test wheel slice readability with sample participant counts before going live.'}
                 </p>
               </div>
             </div>
 
             {/* Quick Preset Buttons & Controls */}
-            <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto justify-start md:justify-end">
+            <div className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto justify-start lg:justify-end">
               <button
                 type="button"
                 onClick={() => {
@@ -1945,90 +1945,45 @@ export default function AdminLuckyDraw() {
                   setCurrentWinner(null);
                   setWinningEntry(null);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5 cursor-pointer ${
                   previewEntryCount === null
-                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-900/30'
-                    : 'bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-[#141415] hover:bg-[#232325] text-[#a1a1a6] border border-[#ededed]/10'
                 }`}
               >
-                <CheckCircle className="w-3.5 h-3.5" />
-                <span>Real Live ({eligiblePool.length})</span>
+                <CheckCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span className="tabular-nums">Live ({eligiblePool.length})</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setPreviewEntryCount(20);
-                  setCurrentWinner(null);
-                  setWinningEntry(null);
-                }}
-                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  previewEntryCount === 20
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-900/30 ring-1 ring-purple-400'
-                    : 'bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800'
-                }`}
-              >
-                20 Names
-              </button>
+              {[20, 40, 60, 80].map((count) => (
+                <button
+                  key={count}
+                  type="button"
+                  onClick={() => {
+                    setPreviewEntryCount(count);
+                    setCurrentWinner(null);
+                    setWinningEntry(null);
+                  }}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-medium tabular-nums transition cursor-pointer ${
+                    previewEntryCount === count
+                      ? 'bg-[#dc2626] text-white'
+                      : 'bg-[#141415] hover:bg-[#232325] text-[#a1a1a6] border border-[#ededed]/10'
+                  }`}
+                >
+                  {count}
+                </button>
+              ))}
 
-              <button
-                type="button"
-                onClick={() => {
-                  setPreviewEntryCount(40);
-                  setCurrentWinner(null);
-                  setWinningEntry(null);
-                }}
-                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  previewEntryCount === 40
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-900/30 ring-1 ring-purple-400'
-                    : 'bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800'
-                }`}
-              >
-                40 Names
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setPreviewEntryCount(60);
-                  setCurrentWinner(null);
-                  setWinningEntry(null);
-                }}
-                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  previewEntryCount === 60
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-900/30 ring-1 ring-purple-400'
-                    : 'bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800'
-                }`}
-              >
-                60 Names
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setPreviewEntryCount(80);
-                  setCurrentWinner(null);
-                  setWinningEntry(null);
-                }}
-                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  previewEntryCount === 80
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-900/30 ring-1 ring-purple-400'
-                    : 'bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800'
-                }`}
-              >
-                80 Names
-              </button>
-
-              {/* Custom Count Stepper / Apply */}
-              <div className="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-xl px-2 py-1">
-                <span className="text-[10px] uppercase font-bold text-slate-500">Custom:</span>
+              {/* Custom Count */}
+              <div className="flex items-center gap-1.5 bg-[#141415] border border-[#ededed]/10 rounded-lg px-2 py-1">
+                <span className="text-[11px] font-medium text-[#85858b]">Custom</span>
                 <input
                   type="number"
                   min="5"
                   max="100"
                   value={customPreviewInput}
                   onChange={(e) => setCustomPreviewInput(e.target.value)}
-                  className="w-10 bg-slate-900 text-white text-xs font-mono font-bold rounded px-1 py-0.5 border border-slate-700 text-center"
+                  className="w-11 bg-[#0f0f10] text-[#ededed] text-xs font-mono tabular-nums rounded px-1.5 py-0.5 border border-[#ededed]/10 text-center focus:outline-none focus:border-[#ededed]/30"
                 />
                 <button
                   type="button"
@@ -2040,7 +1995,7 @@ export default function AdminLuckyDraw() {
                       setWinningEntry(null);
                     }
                   }}
-                  className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-purple-300 rounded text-[11px] font-bold cursor-pointer"
+                  className="px-2 py-0.5 bg-[#232325] hover:bg-[#2d2d30] text-[#ededed] rounded text-[11px] font-medium cursor-pointer transition"
                 >
                   Set
                 </button>
@@ -2072,7 +2027,7 @@ export default function AdminLuckyDraw() {
               </span>
               <span className="text-slate-400 font-medium">
                 {previewEntryCount !== null ? (
-                  <span className="text-purple-300 font-bold">
+                  <span className="text-[#a1a1a6] font-bold">
                     👁️ {previewEntryCount} Simulated Preview Participants
                   </span>
                 ) : (
@@ -2139,13 +2094,13 @@ export default function AdminLuckyDraw() {
           </div>
 
           {/* ACTIVE PRIZE BANNER */}
-          <div className="bg-slate-900 border border-slate-800 p-4 sm:p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="bg-[#19191b] border border-[#ededed]/8 p-5 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="space-y-1 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-slate-800 text-amber-400 text-xs font-bold uppercase tracking-wider">
-                <span>{selectedPrize.icon || '🏆'}</span>
-                <span>Current Target: {selectedPrize.subtitle}</span>
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#f59e0b]/12 text-[#f59e0b] text-[12px] font-medium">
+                <Trophy className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Drawing for: {selectedPrize.subtitle}</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              <h2 className="text-[20px] sm:text-[24px] font-medium text-[#ededed] tracking-tight">
                 {selectedPrize.title}
               </h2>
             </div>
@@ -2153,32 +2108,35 @@ export default function AdminLuckyDraw() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setSoundEnabled(!soundEnabled)}
-                className={`p-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                  soundEnabled ? 'bg-slate-800 text-amber-400 border-slate-700' : 'bg-slate-950 text-slate-600 border-slate-800'
+                className={`h-9 px-3 rounded-lg text-[13px] border transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                  soundEnabled
+                    ? 'bg-[#232325] text-[#f59e0b] border-[#ededed]/12'
+                    : 'bg-[#141415] text-[#85858b] border-[#ededed]/8'
                 }`}
-                title="Toggle tick sound effects"
+                title="Toggle wheel tick sound"
               >
-                {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                {soundEnabled ? <Volume2 className="w-4 h-4" strokeWidth={1.5} /> : <VolumeX className="w-4 h-4" strokeWidth={1.5} />}
+                <span>{soundEnabled ? 'Sound on' : 'Muted'}</span>
               </button>
               <button
                 onClick={toggleFullscreenStage}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer border border-slate-700"
+                className="px-4 h-9 bg-[#232325] hover:bg-[#2c2c2e] text-[#ededed] font-medium rounded-lg text-[13px] flex items-center gap-1.5 transition-colors cursor-pointer border border-[#ededed]/12"
               >
-                <Maximize2 className="w-4 h-4" /> Full Stage View
+                <Maximize2 className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+                <span>Full stage</span>
               </button>
             </div>
           </div>
 
           {/* MAIN STAGE: ROTATING CANVAS WHEEL */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-center relative overflow-hidden shadow-xl space-y-6">
-            
-            {/* Active Preview Banner (Removable with 1 click) */}
+          <div className="bg-[#0f0f10] border border-[#ededed]/10 rounded-2xl p-6 sm:p-10 text-center relative overflow-hidden space-y-6">
+            {/* Active Preview Banner */}
             {previewEntryCount !== null && (
-              <div className="bg-purple-950/60 border border-purple-500/40 text-purple-200 px-4 py-3 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs animate-fade-in max-w-xl mx-auto shadow-inner">
-                <div className="flex items-center gap-2 text-left">
-                  <Eye className="w-4 h-4 text-purple-400 flex-shrink-0" />
+              <div className="bg-[#19191b] border border-[#ededed]/12 text-[#ededed] px-4 py-3 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] max-w-xl mx-auto">
+                <div className="flex items-center gap-2.5 text-left">
+                  <Eye className="w-4 h-4 text-[#f59e0b] shrink-0" strokeWidth={1.5} />
                   <span>
-                    <strong>Visual Density Preview:</strong> Showing <strong>{previewEntryCount} sample names</strong> on the wheel. Database records are 100% safe.
+                    Preview mode: showing <strong className="font-mono">{previewEntryCount}</strong> sample names. Live entries are untouched.
                   </span>
                 </div>
                 <button
@@ -2188,112 +2146,97 @@ export default function AdminLuckyDraw() {
                     setCurrentWinner(null);
                     setWinningEntry(null);
                   }}
-                  className="px-3 py-1.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-[11px] uppercase tracking-wider flex items-center gap-1 transition cursor-pointer flex-shrink-0 shadow-sm"
+                  className="px-3 h-8 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-medium rounded-lg text-[12px] flex items-center gap-1 transition-colors cursor-pointer shrink-0"
                 >
-                  <X className="w-3.5 h-3.5" />
-                  <span>Remove Fake Names</span>
+                  <X className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  <span>Exit preview</span>
                 </button>
               </div>
             )}
 
-            {/* Center Canvas */}
-            <div className="relative inline-block mx-auto">
+            {/* Center Wheel with Machined Bezel */}
+            <div className="relative inline-flex items-center justify-center mx-auto p-3 sm:p-4 rounded-full bg-[#19191b] border border-[#ededed]/12">
               <canvas
                 ref={canvasRef}
                 width={500}
                 height={500}
-                className="max-w-full w-[340px] sm:w-[460px] h-[340px] sm:h-[460px] drop-shadow-2xl mx-auto transition-transform"
+                className="max-w-full w-[300px] sm:w-[440px] h-[300px] sm:h-[440px] mx-auto"
               />
             </div>
 
             {/* BIG SPIN BUTTON */}
-            <div>
+            <div className="space-y-2">
               <button
                 onClick={startRealisticSpin}
                 disabled={isSpinning || (previewEntryCount === null && eligiblePool.length === 0)}
-                className="px-10 sm:px-14 py-3.5 sm:py-4 bg-red-600 hover:bg-red-500 text-white font-bold text-sm sm:text-base uppercase tracking-wider rounded-xl shadow-lg shadow-red-900/20 transform active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
+                className="px-10 sm:px-14 h-12 sm:h-14 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold text-[15px] sm:text-[16px] rounded-xl active:scale-[0.98] transition-all disabled:opacity-40 cursor-pointer"
               >
-                {isSpinning 
-                  ? 'SPINNING THE WHEEL...' 
-                  : previewEntryCount !== null 
-                  ? `TEST SPIN FOR ${selectedPrize.subtitle.toUpperCase()} (${previewEntryCount} NAMES)` 
-                  : `SPIN FOR ${selectedPrize.subtitle.toUpperCase()}`}
+                {isSpinning
+                  ? 'Spinning wheel...'
+                  : previewEntryCount !== null
+                  ? `Test spin for ${selectedPrize.subtitle} (${previewEntryCount} names)`
+                  : `Spin for ${selectedPrize.subtitle}`}
               </button>
+              <div className="text-[12px] font-mono text-[#85858b] tabular-nums">
+                {previewEntryCount !== null ? `${previewEntryCount} sample entries` : `${eligiblePool.length} eligible entries`}
+              </div>
             </div>
 
-            {/* STANDARD WINNER CELEBRATION CARD */}
+            {/* INLINE WINNER CARD */}
             {currentWinner && (
-              <div className="relative max-w-xl mx-auto rounded-3xl p-6 sm:p-8 space-y-4 animate-winner-enter animate-beacon-glow bg-slate-900/95 border-2 border-amber-400/80 shadow-2xl backdrop-blur-xl text-center overflow-hidden">
-                {/* Ambient Top Sheen */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent" />
-                
-                {/* Floating sparkles background glow */}
-                <div className="absolute inset-0 pointer-events-none overflow-hidden select-none opacity-30">
-                  <div className="absolute -top-10 -left-10 w-48 h-48 rounded-full bg-amber-500/20 blur-2xl animate-pulse-halo" />
-                  <div className="absolute -bottom-10 -right-10 w-48 h-48 rounded-full bg-yellow-500/20 blur-2xl animate-pulse-halo" />
+              <div className="relative max-w-xl mx-auto rounded-2xl p-6 sm:p-7 space-y-4 animate-winner-enter bg-[#19191b] border border-[#f59e0b]/40 text-center overflow-hidden">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#f59e0b]/12 text-[#f59e0b] text-[12px] font-medium">
+                  <Trophy className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  <span>
+                    {previewEntryCount !== null ? 'Test simulation winner' : 'Winner selected'} ·{' '}
+                    {currentWinner.rank === 1 ? '1st Prize' : currentWinner.rank === 2 ? '2nd Prize' : currentWinner.rank === 3 ? '3rd Prize' : 'Prize'}
+                  </span>
                 </div>
 
-                {/* Celebration Header Ribbon */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black uppercase tracking-widest animate-ribbon-float">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-spin-slow" />
-                  <span>{previewEntryCount !== null ? 'TEST SIMULATION WINNER' : 'WINNER ANNOUNCED!'}</span>
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-spin-slow" />
-                </div>
+                <div className="text-[16px] sm:text-[18px] font-medium text-[#ededed]">{currentWinner.prizeWon}</div>
 
-                {previewEntryCount !== null && (
-                  <div className="px-3 py-1 rounded-lg bg-purple-950/80 border border-purple-500/40 text-purple-300 text-[11px] font-bold">
-                    🧪 Ephemeral Visual Preview Result — No database records modified.
-                  </div>
-                )}
-
-                {/* Prize Rank Tag */}
-                <div className="text-xs font-bold uppercase text-amber-400 tracking-wider">
-                  {currentWinner.rank === 1 ? '🥇 1st Prize Winner' : currentWinner.rank === 2 ? '🥈 2nd Prize Winner' : currentWinner.rank === 3 ? '🥉 3rd Prize Winner' : 'Prize Winner'}
-                </div>
-                <div className="text-lg sm:text-xl font-bold text-white uppercase">{currentWinner.prizeWon}</div>
-
-                {/* Big Winner Name Hero Box */}
-                <div className="bg-gradient-to-b from-slate-950/90 to-slate-900/90 p-4 sm:p-6 rounded-2xl border border-amber-500/30 space-y-1.5 shadow-inner">
-                  <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-amber-400/80 block">👑 OFFICIAL WINNER 👑</span>
-                  <h3 className="text-2xl sm:text-4xl font-black font-heading uppercase tracking-wide bg-gradient-to-r from-amber-100 via-yellow-300 via-amber-200 to-yellow-400 bg-[length:200%_auto] animate-shimmer-gold bg-clip-text text-transparent drop-shadow-[0_2px_15px_rgba(245,158,11,0.6)] py-1">
+                <div className="bg-[#141415] p-5 rounded-xl border border-[#ededed]/10 space-y-2">
+                  <h3 className="text-[26px] sm:text-[36px] font-semibold text-white tracking-tight">
                     {currentWinner.customerName}
                   </h3>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-950 border border-amber-400/40 text-amber-300 font-mono font-black text-xs sm:text-sm">
-                    <QrCode className="w-3.5 h-3.5 text-amber-400" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#19191b] border border-[#ededed]/10 text-[#f59e0b] font-mono text-[13px] tabular-nums">
+                    <QrCode className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>Ticket #{currentWinner.ticketNumber}</span>
                   </div>
                 </div>
 
-                {/* Customer Details Grid */}
-                <div className="grid grid-cols-2 gap-2.5 text-xs text-slate-300 bg-slate-950/90 p-3 rounded-xl border border-slate-800 text-left">
+                <div className="grid grid-cols-2 gap-3 text-[13px] bg-[#141415] p-3.5 rounded-xl border border-[#ededed]/8 text-left">
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase font-bold block">WhatsApp Phone:</span>
-                    <strong className="font-mono text-white">
-                      {revealFullPhone ? currentWinner.customerPhone : `${currentWinner.customerPhone.slice(0, 3)}••••${currentWinner.customerPhone.slice(-3)}`}
+                    <span className="text-[12px] text-[#85858b] block">Phone</span>
+                    <strong className="font-mono text-[#ededed] tabular-nums">
+                      {revealFullPhone
+                        ? currentWinner.customerPhone
+                        : `${currentWinner.customerPhone.slice(0, 3)}••••${currentWinner.customerPhone.slice(-3)}`}
                     </strong>
-                    <button 
-                      type="button" 
+                    <button
+                      type="button"
                       onClick={() => setRevealFullPhone(!revealFullPhone)}
-                      className="text-[9px] text-amber-400 hover:underline block mt-0.5 cursor-pointer"
+                      className="text-[12px] text-[#f59e0b] hover:underline block mt-0.5 cursor-pointer"
                     >
-                      {revealFullPhone ? 'Mask Phone' : 'Reveal Full'}
+                      {revealFullPhone ? 'Mask' : 'Reveal'}
                     </button>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase font-bold block">City & Invoice:</span>
-                    <strong className="text-white block truncate">{currentWinner.place || 'Hubli'}</strong>
-                    <span className="text-[10px] text-slate-400 block truncate">Bill: {currentWinner.billNumber || 'Store Invoice'}</span>
+                    <span className="text-[12px] text-[#85858b] block">City & bill</span>
+                    <strong className="text-[#ededed] block truncate">{currentWinner.place || 'Hubli'}</strong>
+                    <span className="text-[12px] font-mono text-[#85858b] block truncate">
+                      {currentWinner.billNumber || 'Store Invoice'}
+                    </span>
                   </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row items-center gap-2 pt-2 border-t border-slate-800">
+                <div className="flex flex-col sm:flex-row items-center gap-2 pt-2 border-t border-[#ededed]/8">
                   <button
                     onClick={triggerWinnerCelebration}
-                    className="w-full sm:w-auto px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
-                    title="Fire celebration confetti again"
+                    className="w-full sm:w-auto px-3.5 h-10 bg-[#232325] hover:bg-[#2c2c2e] text-[#ededed] border border-[#ededed]/10 font-medium rounded-lg text-[13px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <PartyPopper className="w-3.5 h-3.5" /> Celebrate Again
+                    <PartyPopper className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.5} />
+                    <span>Confetti</span>
                   </button>
 
                   {previewEntryCount !== null ? (
@@ -2304,9 +2247,10 @@ export default function AdminLuckyDraw() {
                           setWinningEntry(null);
                           setTimeout(() => startRealisticSpin(), 150);
                         }}
-                        className="w-full sm:flex-1 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-lg shadow-purple-900/30"
+                        className="w-full sm:flex-1 h-10 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-medium rounded-lg text-[13px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <RotateCw className="w-3.5 h-3.5" /> Test Spin Again
+                        <RotateCw className="w-4 h-4" strokeWidth={1.5} />
+                        <span>Spin again</span>
                       </button>
                       <button
                         onClick={() => {
@@ -2314,31 +2258,34 @@ export default function AdminLuckyDraw() {
                           setCurrentWinner(null);
                           setWinningEntry(null);
                         }}
-                        className="w-full sm:flex-1 py-2.5 bg-red-600/90 hover:bg-red-600 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-lg shadow-red-900/20"
+                        className="w-full sm:flex-1 h-10 bg-[#141415] hover:bg-[#232325] border border-[#ededed]/10 text-[#ededed] font-medium rounded-lg text-[13px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <X className="w-3.5 h-3.5" /> Remove Fake Names
+                        <X className="w-4 h-4" strokeWidth={1.5} />
+                        <span>Exit preview</span>
                       </button>
                     </>
                   ) : (
                     <>
                       <button
                         onClick={handleSendWinnerWhatsApp}
-                        className="w-full sm:flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-lg shadow-emerald-900/30"
+                        className="w-full sm:flex-1 h-10 bg-[#16a34a] hover:bg-[#15803d] text-white font-medium rounded-lg text-[13px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <Send className="w-3.5 h-3.5" /> Send WhatsApp Alert
+                        <Send className="w-4 h-4" strokeWidth={1.5} />
+                        <span>WhatsApp alert</span>
                       </button>
                       <button
                         onClick={handleConfirmWinnerAndNext}
-                        className="w-full sm:flex-1 py-2.5 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-lg shadow-amber-500/20"
+                        className="w-full sm:flex-1 h-10 bg-[#f59e0b] hover:bg-[#d97706] text-[#0f0f10] font-semibold rounded-lg text-[13px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <CheckCircle className="w-3.5 h-3.5" /> Save & Next Prize <ChevronRight className="w-3.5 h-3.5" />
+                        <CheckCircle className="w-4 h-4" strokeWidth={1.75} />
+                        <span>Save & next prize</span>
+                        <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
                       </button>
                     </>
                   )}
                 </div>
               </div>
             )}
-
           </div>
 
         </div>
@@ -2347,47 +2294,116 @@ export default function AdminLuckyDraw() {
       {/* ==================================================== */}
       {/* TAB 2: CUSTOMER ENTRIES LEDGER */}
       {/* ==================================================== */}
-      {activeTab === 'entries' && (
+      {activeTab === 'entries' && (() => {
+        const verifiedCount = entries.filter(e => e.verified).length;
+        const verifiedPct = entries.length > 0 ? Math.round((verifiedCount / entries.length) * 100) : 0;
+
+        return (
         <div className="space-y-4 print:hidden">
-          
-          {/* Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block truncate">{config.campaignName || 'Current Contest'} Pool</span>
-              <strong className="text-xl font-bold text-white">{eligiblePool.length}</strong>
+
+          {/* Entries Counter & Verification Summary */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="bg-[#19191b] border border-[#ededed]/10 p-4 rounded-xl flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#85858b] truncate">
+                  Active Wheel Pool
+                </span>
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#141415] border border-[#ededed]/10 text-[#a1a1a6] truncate max-w-[110px]">
+                  {config.campaignName || 'Current'}
+                </span>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <strong className="text-2xl font-semibold text-[#ededed] tabular-nums">
+                  {eligiblePool.length}
+                </strong>
+                <span className="text-xs text-[#85858b]">eligible</span>
+              </div>
             </div>
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Total Lifetime Entries</span>
-              <strong className="text-xl font-bold text-amber-400">{entries.length}</strong>
+
+            <div className="bg-[#19191b] border border-[#ededed]/10 p-4 rounded-xl flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#85858b]">Total Entries</span>
+                <Users className="w-4 h-4 text-[#85858b]" strokeWidth={1.75} />
+              </div>
+              <div className="flex items-baseline gap-2">
+                <strong className="text-2xl font-semibold text-[#ededed] tabular-nums">
+                  {entries.length}
+                </strong>
+                <span className="text-xs text-[#85858b]">all rounds</span>
+              </div>
             </div>
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Verified Bills</span>
-              <strong className="text-xl font-bold text-emerald-400">{entries.filter(e => e.verified).length}</strong>
+
+            <div className="bg-[#19191b] border border-[#ededed]/10 p-4 rounded-xl flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#85858b]">Verified Bills</span>
+                <span className="text-xs font-mono tabular-nums text-emerald-400 font-medium">
+                  {verifiedPct}%
+                </span>
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex items-baseline gap-1.5">
+                  <strong className="text-2xl font-semibold text-emerald-400 tabular-nums">
+                    {verifiedCount}
+                  </strong>
+                  <span className="text-xs text-[#85858b] tabular-nums">/ {entries.length}</span>
+                </div>
+                <div className="h-1.5 w-full bg-[#141415] rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-emerald-500 rounded-full transition-all"
+                    style={{ width: `${verifiedPct}%` }}
+                  />
+                </div>
+              </div>
             </div>
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Winners Recorded</span>
-              <strong className="text-xl font-bold text-blue-400">{pastWinners.length}</strong>
+
+            <div className="bg-[#19191b] border border-[#ededed]/10 p-4 rounded-xl flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#85858b]">Winners Recorded</span>
+                <Trophy className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.75} />
+              </div>
+              <div className="flex items-baseline gap-2">
+                <strong className="text-2xl font-semibold text-[#f59e0b] tabular-nums">
+                  {pastWinners.length}
+                </strong>
+                <span className="text-xs text-[#85858b]">archived</span>
+              </div>
             </div>
           </div>
 
-          {/* Search Toolbar */}
-          <div className="bg-slate-900 border border-slate-800 p-3.5 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search name, phone, ticket, bill, contest..."
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:border-slate-600 focus:outline-none"
-              />
+          {/* Search & Filter Toolbar */}
+          <div className="bg-[#19191b] border border-[#ededed]/10 p-3.5 rounded-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+              <div className="relative flex-1 max-w-md">
+                <Search className="w-4 h-4 text-[#85858b] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.75} />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search by name, phone, ticket, bill no, or item..."
+                  className="w-full h-10 bg-[#141415] border border-[#ededed]/10 rounded-lg pl-9 pr-8 text-xs text-[#ededed] placeholder-[#85858b] focus:border-[#ededed]/30 focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#85858b] hover:text-[#ededed] cursor-pointer"
+                    title="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <span className="text-xs text-[#85858b] tabular-nums whitespace-nowrap px-1">
+                Showing <strong className="text-[#ededed] font-medium">{filteredEntries.length}</strong> of {entries.length}
+              </span>
             </div>
 
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-2">
               <select
                 value={filterContest}
                 onChange={(e) => setFilterContest(e.target.value)}
-                className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-bold text-slate-300 focus:outline-none cursor-pointer max-w-[240px] truncate"
+                className="h-10 bg-[#141415] border border-[#ededed]/10 rounded-lg px-3 text-xs font-medium text-[#ededed] focus:outline-none focus:border-[#ededed]/30 cursor-pointer max-w-full sm:max-w-[240px] truncate"
               >
                 <option value="current">Current Contest ({config.campaignName})</option>
                 <option value="all">All Contests Combined</option>
@@ -2398,96 +2414,193 @@ export default function AdminLuckyDraw() {
 
               <button
                 onClick={handleExportCSV}
-                className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0"
+                className="h-10 px-3.5 bg-[#232325] hover:bg-[#2d2d30] text-[#ededed] border border-[#ededed]/10 font-medium rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0"
               >
-                <Download className="w-4 h-4" /> Export CSV
+                <Download className="w-4 h-4" strokeWidth={1.75} />
+                <span>Export CSV</span>
               </button>
             </div>
           </div>
 
-          {/* Entries Table */}
-          <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+          {/* Mobile Entries Cards */}
+          <div className="grid grid-cols-1 gap-3 md:hidden">
+            {filteredEntries.length === 0 ? (
+              <div className="bg-[#19191b] border border-[#ededed]/10 rounded-xl p-8 text-center text-[#85858b] text-sm">
+                No customer entries match your search.
+              </div>
+            ) : (
+              filteredEntries.map((entry) => (
+                <div key={entry.id} className="bg-[#19191b] border border-[#ededed]/10 rounded-xl p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-mono text-xs font-semibold text-[#f59e0b] tabular-nums">
+                          {entry.ticketNumber}
+                        </span>
+                        {entry.isWinner && (
+                          <span className="bg-[#f59e0b]/15 text-[#f59e0b] border border-[#f59e0b]/25 text-[11px] px-2 py-0.5 rounded font-medium">
+                            Winner
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="text-sm font-semibold text-[#ededed] mt-1 truncate">
+                        {entry.customerName}
+                      </h4>
+                    </div>
+                    <button
+                      onClick={() => handleToggleVerify(entry)}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1 cursor-pointer shrink-0 ${
+                        entry.verified
+                          ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25'
+                          : 'bg-[#141415] text-[#85858b] border border-[#ededed]/10 hover:text-[#ededed]'
+                      }`}
+                    >
+                      <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>{entry.verified ? 'Verified' : 'Verify'}</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-xs bg-[#141415] border border-[#ededed]/8 rounded-lg p-2.5">
+                    <div>
+                      <span className="text-[#85858b] block text-[11px]">WhatsApp</span>
+                      <a
+                        href={`https://wa.me/91${entry.customerPhone.replace(/\D/g, '')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-emerald-400 font-mono tabular-nums hover:underline"
+                      >
+                        {entry.customerPhone}
+                      </a>
+                    </div>
+                    <div>
+                      <span className="text-[#85858b] block text-[11px]">Bill / Invoice</span>
+                      <span className="text-[#ededed] font-mono tabular-nums">{entry.billNumber || '—'}</span>
+                    </div>
+                    <div className="col-span-2">
+                      <span className="text-[#85858b] block text-[11px]">Item Purchased</span>
+                      <span className="text-[#a1a1a6]">{entry.itemPurchased || '—'}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <span className="text-xs text-[#85858b] tabular-nums">
+                      {entry.place ? `${entry.place} · ` : ''}{entry.purchaseDate || '—'}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() => {
+                          handleOpenAddWinnerModal(entry);
+                          setActiveTab('winners');
+                        }}
+                        className="px-2.5 py-1.5 bg-[#232325] hover:bg-[#2d2d30] text-[#f59e0b] border border-[#ededed]/10 rounded-lg text-xs font-medium flex items-center gap-1 cursor-pointer"
+                      >
+                        <Trophy className="w-3.5 h-3.5" strokeWidth={1.75} />
+                        <span>Winner</span>
+                      </button>
+                      <button
+                        onClick={() => handleDeleteEntry(entry.id, entry.ticketNumber, entry.customerName)}
+                        className="p-1.5 text-[#85858b] hover:text-red-400 hover:bg-red-500/10 rounded-lg transition cursor-pointer"
+                        title="Delete entry"
+                      >
+                        <Trash2 className="w-4 h-4" strokeWidth={1.75} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Desktop Entries Table */}
+          <div className="hidden md:block bg-[#19191b] border border-[#ededed]/10 rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950 text-slate-400 font-bold uppercase text-[10px] tracking-wider border-b border-slate-800">
+                <thead className="bg-[#141415] text-[#85858b] font-medium border-b border-[#ededed]/10">
                   <tr>
-                    <th className="p-3">Ticket No</th>
-                    <th className="p-3">Customer Name</th>
-                    <th className="p-3">WhatsApp Mobile</th>
-                    <th className="p-3">City / Place</th>
-                    <th className="p-3">Bill / Invoice</th>
-                    <th className="p-3">Item Purchased</th>
-                    <th className="p-3">Date</th>
-                    <th className="p-3 text-center">Verified</th>
-                    <th className="p-3 text-right">Actions</th>
+                    <th className="py-3 px-4">Ticket No</th>
+                    <th className="py-3 px-4">Customer Name</th>
+                    <th className="py-3 px-4">WhatsApp Mobile</th>
+                    <th className="py-3 px-4">City / Place</th>
+                    <th className="py-3 px-4">Bill / Invoice</th>
+                    <th className="py-3 px-4">Item Purchased</th>
+                    <th className="py-3 px-4">Date</th>
+                    <th className="py-3 px-4 text-center">Bill Status</th>
+                    <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800 font-medium text-slate-300">
+                <tbody className="divide-y divide-[#ededed]/8 text-[#a1a1a6]">
                   {filteredEntries.length === 0 ? (
                     <tr>
-                      <td colSpan={9} className="p-8 text-center text-slate-500 text-xs">
-                        No customer entries found.
+                      <td colSpan={9} className="p-10 text-center text-[#85858b] text-sm">
+                        No customer entries match your search.
                       </td>
                     </tr>
                   ) : (
                     filteredEntries.map((entry) => (
-                      <tr key={entry.id} className="hover:bg-slate-800/40 transition">
-                        <td className="p-3 font-mono font-bold text-amber-400">
+                      <tr key={entry.id} className="hover:bg-[#232325]/60 transition">
+                        <td className="py-3 px-4 font-mono font-semibold text-[#f59e0b] tabular-nums whitespace-nowrap">
                           {entry.ticketNumber}
                           {entry.isWinner && (
-                            <span className="ml-1.5 inline-block bg-amber-400/20 text-amber-300 text-[9px] px-1.5 py-0.5 rounded font-bold uppercase">
-                              WINNER
+                            <span className="ml-2 inline-block bg-[#f59e0b]/15 text-[#f59e0b] border border-[#f59e0b]/25 text-[11px] px-1.5 py-0.5 rounded font-medium font-sans">
+                              Winner
                             </span>
                           )}
                         </td>
-                        <td className="p-3 font-bold text-white">
+                        <td className="py-3 px-4 font-medium text-[#ededed]">
                           {entry.customerName}
                         </td>
-                        <td className="p-3 font-mono text-slate-300">
-                          <a 
+                        <td className="py-3 px-4 font-mono tabular-nums whitespace-nowrap">
+                          <a
                             href={`https://wa.me/91${entry.customerPhone.replace(/\D/g, '')}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-emerald-400 hover:underline flex items-center gap-1"
+                            className="text-emerald-400 hover:underline inline-flex items-center gap-1.5"
                           >
-                            <Phone className="w-3 h-3" /> {entry.customerPhone}
+                            <Phone className="w-3.5 h-3.5" strokeWidth={1.75} />
+                            <span>{entry.customerPhone}</span>
                           </a>
                         </td>
-                        <td className="p-3">{entry.place || '—'}</td>
-                        <td className="p-3 font-mono text-slate-200">{entry.billNumber || '—'}</td>
-                        <td className="p-3 truncate max-w-[180px]">{entry.itemPurchased || '—'}</td>
-                        <td className="p-3 text-slate-400">{entry.purchaseDate || '—'}</td>
-                        <td className="p-3 text-center">
+                        <td className="py-3 px-4">{entry.place || '—'}</td>
+                        <td className="py-3 px-4 font-mono tabular-nums text-[#ededed]">{entry.billNumber || '—'}</td>
+                        <td className="py-3 px-4 truncate max-w-[200px]" title={entry.itemPurchased || ''}>
+                          {entry.itemPurchased || '—'}
+                        </td>
+                        <td className="py-3 px-4 text-[#85858b] tabular-nums whitespace-nowrap">
+                          {entry.purchaseDate || '—'}
+                        </td>
+                        <td className="py-3 px-4 text-center">
                           <button
                             onClick={() => handleToggleVerify(entry)}
-                            className={`p-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                              entry.verified 
-                                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' 
-                                : 'bg-slate-950 text-slate-600 hover:text-slate-400'
+                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition inline-flex items-center gap-1 cursor-pointer ${
+                              entry.verified
+                                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25'
+                                : 'bg-[#141415] text-[#85858b] border border-[#ededed]/10 hover:text-[#ededed]'
                             }`}
                             title="Click to toggle bill verification"
                           >
-                            <Check className="w-3.5 h-3.5" />
+                            <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
+                            <span>{entry.verified ? 'Verified' : 'Verify'}</span>
                           </button>
                         </td>
-                        <td className="p-3 text-right">
-                          <div className="flex items-center justify-end gap-1">
+                        <td className="py-3 px-4 text-right">
+                          <div className="flex items-center justify-end gap-1.5">
                             <button
                               onClick={() => {
                                 handleOpenAddWinnerModal(entry);
                                 setActiveTab('winners');
                               }}
-                              className="p-1.5 text-amber-400 hover:bg-amber-400/10 rounded-lg transition cursor-pointer"
-                              title="Record / Restore as Winner in Archive"
+                              className="px-2.5 py-1 bg-[#141415] hover:bg-[#232325] text-[#f59e0b] border border-[#ededed]/10 rounded-md text-xs font-medium transition inline-flex items-center gap-1 cursor-pointer"
+                              title="Record or restore as winner in archive"
                             >
-                              <Trophy className="w-3.5 h-3.5" />
+                              <Trophy className="w-3.5 h-3.5" strokeWidth={1.75} />
+                              <span>Winner</span>
                             </button>
                             <button
                               onClick={() => handleDeleteEntry(entry.id, entry.ticketNumber, entry.customerName)}
-                              className="p-1.5 text-red-400 hover:bg-red-950/40 rounded-lg transition cursor-pointer"
+                              className="p-1.5 text-[#85858b] hover:text-red-400 hover:bg-red-500/10 rounded-md transition cursor-pointer"
                               title="Delete entry"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-4 h-4" strokeWidth={1.75} />
                             </button>
                           </div>
                         </td>
@@ -2500,7 +2613,8 @@ export default function AdminLuckyDraw() {
           </div>
 
         </div>
-      )}
+        );
+      })()}
 
       {/* ==================================================== */}
       {/* TAB 3: 🖨️ PRINTABLE BILLING COUNTER QR STANDEE */}
@@ -2527,29 +2641,29 @@ export default function AdminLuckyDraw() {
           <div className="flex justify-center">
             <div 
               ref={standeePrintRef}
-              className="bg-white text-slate-900 p-8 rounded-3xl border-4 border-red-600 shadow-xl max-w-lg w-full text-center space-y-6 relative overflow-hidden"
+              className="bg-white text-slate-900 p-8 rounded-2xl border-4 border-red-600  max-w-lg w-full text-center space-y-6 relative overflow-hidden"
             >
               {/* Header */}
               <div className="border-b-2 border-red-600 pb-4">
                 <div className="flex items-center justify-center gap-2 mb-1">
-                  <div className="w-10 h-10 bg-red-600 text-white rounded-xl flex items-center justify-center font-black text-lg font-heading">
+                  <div className="w-10 h-10 bg-red-600 text-white rounded-xl flex items-center justify-center font-semibold text-lg font-heading">
                     TB
                   </div>
-                  <h2 className="text-2xl font-black font-heading tracking-tight text-slate-900 uppercase">
+                  <h2 className="text-2xl font-semibold font-heading tracking-tight text-slate-900 uppercase">
                     TECH BEAST HUBLI
                   </h2>
                 </div>
-                <p className="text-[10px] font-black tracking-widest text-red-600 uppercase">
+                <p className="text-[10px] font-semibold tracking-widest text-red-600 uppercase">
                   LAPTOPS • DESKTOPS • CUSTOM PCS • ACCESSORIES
                 </p>
               </div>
 
               {/* Headline */}
               <div className="space-y-1">
-                <span className="bg-red-600 text-white font-black text-[11px] uppercase px-3 py-1 rounded-full">
+                <span className="bg-red-600 text-white font-semibold text-[11px] uppercase px-3 py-1 rounded-full">
                   🎁 BUY & WIN CONTEST
                 </span>
-                <h3 className="text-3xl font-black font-heading text-slate-900 leading-tight uppercase mt-2">
+                <h3 className="text-3xl font-semibold font-heading text-slate-900 leading-tight uppercase mt-2">
                   SCAN TO ENTER MONTHLY LUCKY DRAW!
                 </h3>
                 <p className="text-xs text-slate-600 font-bold">
@@ -2558,7 +2672,7 @@ export default function AdminLuckyDraw() {
               </div>
 
               {/* QR Code */}
-              <div className="p-4 bg-white border-2 border-slate-200 rounded-3xl inline-block shadow-inner">
+              <div className="p-4 bg-white border-2 border-slate-200 rounded-2xl inline-block shadow-inner">
                 <img
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(standeeQrUrl)}&margin=8`}
                   alt="Giveaway QR Standee"
@@ -2570,15 +2684,15 @@ export default function AdminLuckyDraw() {
               {/* Steps */}
               <div className="grid grid-cols-3 gap-2 text-left bg-red-50/70 border border-red-200 p-3.5 rounded-2xl text-[11px]">
                 <div>
-                  <span className="font-black text-red-600 block text-xs">STEP 1</span>
+                  <span className="font-semibold text-red-600 block text-xs">STEP 1</span>
                   <span className="font-bold text-slate-800">Scan this QR with phone camera</span>
                 </div>
                 <div>
-                  <span className="font-black text-red-600 block text-xs">STEP 2</span>
+                  <span className="font-semibold text-red-600 block text-xs">STEP 2</span>
                   <span className="font-bold text-slate-800">Ask staff to unlock & enter details</span>
                 </div>
                 <div>
-                  <span className="font-black text-red-600 block text-xs">STEP 3</span>
+                  <span className="font-semibold text-red-600 block text-xs">STEP 3</span>
                   <span className="font-bold text-slate-800">Win prizes on live draw date!</span>
                 </div>
               </div>
@@ -2614,212 +2728,225 @@ export default function AdminLuckyDraw() {
         return (
           <div className="space-y-4 print:hidden">
             {/* Header Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-4 sm:p-5 rounded-2xl shadow-lg">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-amber-400" />
-                  <h3 className="text-sm font-black text-white uppercase tracking-wide">
-                    Historical Winners Archive
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#19191b] border border-[#ededed]/10 p-4 sm:p-5 rounded-xl">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <Trophy className="w-5 h-5 text-[#f59e0b]" strokeWidth={1.75} />
+                  <h3 className="text-base font-semibold text-[#ededed]">
+                    Winners Archive
                   </h3>
-                  <span className="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full font-bold">
+                  <span className="text-xs bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/25 px-2.5 py-0.5 rounded-md font-medium tabular-nums">
                     {pastWinners.length} Winners
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 mt-1">
-                  All recorded winners from live spins. Send WhatsApp notifications individually or in batch.
+                <p className="text-xs text-[#85858b]">
+                  Recorded winners from live spins. Upload ceremony photos and notify winners via WhatsApp.
                 </p>
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
-                {/* Filter by Campaign/Round */}
                 {distinctWinnerCampaigns.length > 1 && (
                   <select
                     value={winnersRoundFilter}
                     onChange={(e) => setWinnersRoundFilter(e.target.value)}
-                    className="bg-slate-950 border border-slate-700 text-slate-200 text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:border-amber-400 cursor-pointer"
+                    className="h-9 bg-[#141415] border border-[#ededed]/10 text-[#ededed] text-xs font-medium rounded-lg px-3 focus:outline-none focus:border-[#ededed]/30 cursor-pointer"
                   >
-                    <option value="all">All Contests / Rounds ({pastWinners.length})</option>
+                    <option value="all">All Rounds ({pastWinners.length})</option>
                     {distinctWinnerCampaigns.map((cName) => (
                       <option key={cName} value={cName}>{cName}</option>
                     ))}
                   </select>
                 )}
 
-                {/* Add / Restore Winner Button */}
                 <button
                   type="button"
                   onClick={() => handleOpenAddWinnerModal()}
-                  className="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition cursor-pointer active:scale-95"
+                  className="h-9 px-3.5 bg-[#f59e0b] hover:bg-[#d97706] text-[#0f0f10] font-semibold rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5" /> + Add / Restore Winner
+                  <Plus className="w-3.5 h-3.5" strokeWidth={2} />
+                  <span>Add Winner</span>
                 </button>
 
-                {/* 1-Click WhatsApp to Winners Button */}
                 <button
                   type="button"
                   disabled={pastWinners.length === 0}
                   onClick={() => setShowWinnersWhatsAppModal(true)}
-                  className="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold rounded-xl text-xs flex items-center gap-1.5 shadow-md shadow-emerald-600/20 transition cursor-pointer disabled:opacity-50 active:scale-95"
+                  className="h-9 px-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer disabled:opacity-40"
                 >
-                  <Send className="w-3.5 h-3.5" /> 📲 Send WhatsApp to Winners
+                  <Send className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>WhatsApp Winners</span>
                 </button>
 
-                {/* Copy Announcement */}
                 <button
                   type="button"
                   disabled={pastWinners.length === 0}
                   onClick={() => handleCopyFullWinnersAnnouncement(filteredWinners)}
-                  className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50"
-                  title="Copy ready-to-share announcement text for WhatsApp Status & Groups"
+                  className="h-9 px-3.5 bg-[#232325] hover:bg-[#2d2d30] text-[#ededed] border border-[#ededed]/10 font-medium rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer disabled:opacity-40"
+                  title="Copy announcement text for WhatsApp Status & Groups"
                 >
-                  <Copy className="w-3.5 h-3.5" /> Copy Announcement
+                  <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>Copy Announcement</span>
                 </button>
 
                 <a
                   href="/lucky-draw/winners"
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3 py-2 bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+                  className="h-9 px-3 bg-[#141415] hover:bg-[#232325] text-[#a1a1a6] hover:text-[#ededed] border border-[#ededed]/10 rounded-lg text-xs font-medium transition flex items-center gap-1.5"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" /> Public Page
+                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>Public Page</span>
                 </a>
               </div>
             </div>
 
             {/* Winners Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredWinners.length === 0 ? (
-                <div className="col-span-full bg-slate-900/80 border border-slate-800 rounded-2xl p-10 text-center space-y-2">
-                  <Trophy className="w-8 h-8 text-slate-600 mx-auto" />
-                  <p className="text-xs text-slate-400 font-semibold">
+                <div className="col-span-full bg-[#19191b] border border-[#ededed]/10 rounded-xl p-12 text-center space-y-2.5">
+                  <Trophy className="w-8 h-8 text-[#85858b] mx-auto" strokeWidth={1.5} />
+                  <p className="text-sm text-[#85858b] font-medium">
                     {pastWinners.length === 0
-                      ? "No winners recorded yet. Spin the lucky wheel in the live draw tab to record winners!"
-                      : "No winners found for the selected contest filter."}
+                      ? 'No winners recorded yet. Spin the wheel to draw your first winner.'
+                      : 'No winners found for the selected round.'}
                   </p>
                 </div>
               ) : (
                 filteredWinners.map((winner) => {
                   const wKey = winner.id || winner.ticketNumber;
                   const isSent = sentWinnerIds.includes(wKey);
+                  const rankLabel =
+                    winner.rank === 1 ? '1st Prize' :
+                    winner.rank === 2 ? '2nd Prize' :
+                    winner.rank === 3 ? '3rd Prize' :
+                    'Lucky Draw';
+                  const rankStyle =
+                    winner.rank === 1
+                      ? 'bg-[#f59e0b]/15 text-[#f59e0b] border-[#f59e0b]/30'
+                      : winner.rank === 2
+                      ? 'bg-[#ededed]/10 text-[#ededed] border-[#ededed]/20'
+                      : winner.rank === 3
+                      ? 'bg-amber-700/20 text-amber-300 border-amber-600/30'
+                      : 'bg-[#141415] text-[#a1a1a6] border-[#ededed]/10';
+                  const photos = winner.photos?.length ? winner.photos : (winner.photoUrl ? [winner.photoUrl] : []);
+                  const hasPhotos = photos.length > 0;
+
                   return (
                     <div
                       key={wKey}
-                      className="bg-slate-900/90 border border-slate-800 hover:border-slate-700 p-4 rounded-2xl space-y-3 shadow-sm hover:shadow-md transition relative flex flex-col justify-between"
+                      className="bg-[#19191b] border border-[#ededed]/10 hover:border-[#ededed]/20 p-4 rounded-xl space-y-3.5 transition flex flex-col justify-between"
                     >
-                      <div>
+                      <div className="space-y-3">
                         {/* Top Rank & Ticket */}
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="text-2xl select-none">
-                              {winner.rank === 1 ? '🥇' : winner.rank === 2 ? '🥈' : winner.rank === 3 ? '🥉' : '🎁'}
-                            </span>
-                            <div>
-                              <span className="text-[10px] font-bold uppercase text-amber-400 truncate max-w-[180px] block">
+                        <div className="flex items-start justify-between gap-2.5">
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium border ${rankStyle}`}>
+                                {winner.rank && winner.rank <= 3 ? (
+                                  <Trophy className="w-3 h-3" strokeWidth={1.75} />
+                                ) : (
+                                  <Gift className="w-3 h-3" strokeWidth={1.75} />
+                                )}
+                                <span>{rankLabel}</span>
+                              </span>
+                              <span className="text-[11px] text-[#85858b] truncate max-w-[150px]">
                                 {winner.campaignName || `Round #${winner.roundNumber || 1}`}
                               </span>
-                              <h4 className="text-sm font-extrabold text-white truncate" title={winner.customerName}>
-                                {winner.customerName}
-                              </h4>
                             </div>
+                            <h4 className="text-base font-semibold text-[#ededed] truncate" title={winner.customerName}>
+                              {winner.customerName}
+                            </h4>
                           </div>
-                          <span className="text-xs font-mono font-black text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/30 shrink-0">
+                          <span className="text-xs font-mono font-medium tabular-nums text-[#f59e0b] bg-[#141415] px-2.5 py-1 rounded-md border border-[#ededed]/10 shrink-0">
                             {winner.ticketNumber}
                           </span>
                         </div>
 
                         {/* Prize Won Banner */}
-                        <div className="mt-2.5 bg-slate-950 p-2.5 rounded-xl text-xs font-bold text-slate-100 border border-slate-800/80 flex items-center justify-between">
-                          <span className="text-slate-400 text-[10px] uppercase tracking-wider font-extrabold shrink-0">Prize:</span>
-                          <span className="text-amber-300 font-extrabold truncate text-right ml-2">{winner.prizeWon}</span>
+                        <div className="bg-[#141415] px-3 py-2 rounded-lg text-xs border border-[#ededed]/8 flex items-center justify-between gap-2">
+                          <span className="text-[#85858b] font-medium shrink-0">Prize</span>
+                          <span className="text-[#f59e0b] font-semibold truncate text-right">{winner.prizeWon}</span>
                         </div>
 
-                        {/* Winner Photo Preview Thumbnail if available */}
-                        {(() => {
-                          const photos = winner.photos?.length ? winner.photos : (winner.photoUrl ? [winner.photoUrl] : []);
-                          const hasPhotos = photos.length > 0;
-
-                          return (
-                            <div className="mt-2.5">
-                              {hasPhotos ? (
-                                <div 
-                                  onClick={() => handleOpenPhotoManager(winner)}
-                                  className="relative rounded-xl overflow-hidden group cursor-pointer border border-amber-500/30 bg-slate-950 aspect-[4/3] flex items-center justify-center shadow-xs"
-                                  title="Click to manage winner photos"
-                                >
-                                  <img 
-                                    src={photos[0]} 
-                                    alt={`Winner ${winner.customerName}`}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                  />
-                                  <div className="absolute top-2 right-2 bg-black/80 backdrop-blur-sm text-amber-300 border border-amber-400/40 text-[9px] font-extrabold px-2 py-0.5 rounded-md flex items-center gap-1">
-                                    <Camera className="w-3 h-3 text-amber-400" />
-                                    <span>{photos.length} Photo{photos.length > 1 ? 's' : ''}</span>
-                                  </div>
-                                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                    <span className="text-xs font-bold text-white bg-slate-800/90 px-3 py-1 rounded-lg border border-slate-600 flex items-center gap-1.5 shadow-lg">
-                                      <Camera className="w-3.5 h-3.5 text-amber-400" /> Manage Photos
-                                    </span>
-                                  </div>
-                                </div>
-                              ) : (
-                                <button
-                                  type="button"
-                                  onClick={() => handleOpenPhotoManager(winner)}
-                                  className="w-full py-2 bg-slate-950 hover:bg-slate-800/80 border border-dashed border-slate-700 hover:border-amber-400/60 rounded-xl text-[11px] font-bold text-slate-400 hover:text-amber-300 transition flex items-center justify-center gap-1.5 cursor-pointer"
-                                >
-                                  <Camera className="w-3.5 h-3.5 text-amber-400" />
-                                  <span>+ Add Winner Photo</span>
-                                </button>
-                              )}
+                        {/* Winner Photo Preview Thumbnail */}
+                        {hasPhotos ? (
+                          <div
+                            onClick={() => handleOpenPhotoManager(winner)}
+                            className="relative rounded-lg overflow-hidden group cursor-pointer border border-[#ededed]/10 bg-[#141415] aspect-[4/3] flex items-center justify-center"
+                            title="Click to manage winner photos"
+                          >
+                            <img
+                              src={photos[0]}
+                              alt={`Winner ${winner.customerName}`}
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute top-2 right-2 bg-[#0f0f10]/85 text-[#ededed] border border-[#ededed]/15 text-[11px] font-medium px-2 py-0.5 rounded flex items-center gap-1 tabular-nums">
+                              <Camera className="w-3 h-3 text-[#f59e0b]" strokeWidth={1.75} />
+                              <span>{photos.length} Photo{photos.length > 1 ? 's' : ''}</span>
                             </div>
-                          );
-                        })()}
+                            <div className="absolute inset-0 bg-[#0f0f10]/65 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                              <span className="text-xs font-medium text-[#ededed] bg-[#19191b] px-3 py-1.5 rounded-lg border border-[#ededed]/15 flex items-center gap-1.5">
+                                <Camera className="w-3.5 h-3.5 text-[#f59e0b]" strokeWidth={1.75} />
+                                <span>Manage Photos</span>
+                              </span>
+                            </div>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleOpenPhotoManager(winner)}
+                            className="w-full py-2.5 bg-[#141415] hover:bg-[#232325] border border-dashed border-[#ededed]/15 hover:border-[#f59e0b]/40 rounded-lg text-xs font-medium text-[#85858b] hover:text-[#ededed] transition flex items-center justify-center gap-1.5 cursor-pointer"
+                          >
+                            <Camera className="w-3.5 h-3.5 text-[#f59e0b]" strokeWidth={1.75} />
+                            <span>Add Ceremony Photo</span>
+                          </button>
+                        )}
 
                         {/* Details Info */}
-                        <div className="mt-2 space-y-1 text-[11px] text-slate-400">
-                          <div className="flex items-center justify-between">
-                            <span>📍 Location:</span>
-                            <span className="text-slate-200 font-semibold">{winner.place || 'Hubli'}</span>
+                        <div className="space-y-1.5 text-xs bg-[#141415] border border-[#ededed]/8 rounded-lg p-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[#85858b]">Location</span>
+                            <span className="text-[#ededed] font-medium">{winner.place || 'Hubli'}</span>
                           </div>
-                          <div className="flex items-center justify-between">
-                            <span>📱 Phone:</span>
-                            <span className="font-mono text-slate-200 font-bold">{winner.customerPhone}</span>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[#85858b]">Phone</span>
+                            <span className="font-mono tabular-nums text-[#ededed]">{winner.customerPhone}</span>
                           </div>
                           {winner.billNumber && (
-                            <div className="flex items-center justify-between">
-                              <span>🧾 Bill / Invoice:</span>
-                              <span className="font-mono text-slate-300">{winner.billNumber}</span>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[#85858b]">Bill / Invoice</span>
+                              <span className="font-mono tabular-nums text-[#a1a1a6]">{winner.billNumber}</span>
                             </div>
                           )}
                           {winner.itemPurchased && (
-                            <div className="flex items-center justify-between">
-                              <span>🛍️ Item Purchased:</span>
-                              <span className="text-slate-300 truncate max-w-[160px] text-right">{winner.itemPurchased}</span>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[#85858b] shrink-0">Item</span>
+                              <span className="text-[#a1a1a6] truncate max-w-[170px] text-right">{winner.itemPurchased}</span>
                             </div>
                           )}
                         </div>
                       </div>
 
                       {/* Bottom Action Footer */}
-                      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-1.5">
+                      <div className="pt-2.5 border-t border-[#ededed]/8 flex items-center justify-between gap-1.5">
                         <button
                           type="button"
                           onClick={() => handleSendIndividualWinnerWhatsApp(winner)}
-                          className={`flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer active:scale-95 ${
+                          className={`flex-1 py-2 px-2.5 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1.5 cursor-pointer ${
                             isSent
-                              ? 'bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600/30'
-                              : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/20'
+                              ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/20'
+                              : 'bg-emerald-600 hover:bg-emerald-500 text-white'
                           }`}
                           title={`Send WhatsApp message to ${winner.customerName}`}
                         >
                           {isSent ? (
                             <>
-                              <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[3]" />
+                              <Check className="w-3.5 h-3.5" strokeWidth={2} />
                               <span>Sent</span>
                             </>
                           ) : (
                             <>
-                              <Send className="w-3.5 h-3.5" />
+                              <Send className="w-3.5 h-3.5" strokeWidth={1.75} />
                               <span>WhatsApp</span>
                             </>
                           )}
@@ -2828,20 +2955,20 @@ export default function AdminLuckyDraw() {
                         <button
                           type="button"
                           onClick={() => handleOpenEditWinnerModal(winner)}
-                          className="py-2 px-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 hover:border-slate-600 rounded-xl text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+                          className="py-2 px-2.5 bg-[#141415] hover:bg-[#232325] text-[#a1a1a6] hover:text-[#ededed] border border-[#ededed]/10 rounded-lg text-xs font-medium transition flex items-center gap-1 cursor-pointer"
                           title="Edit winner details"
                         >
-                          <Edit2 className="w-3.5 h-3.5 text-slate-400" />
+                          <Edit2 className="w-3.5 h-3.5" strokeWidth={1.75} />
                           <span>Edit</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => handleOpenPhotoManager(winner)}
-                          className="py-2 px-2.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-500/40 rounded-xl text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+                          className="py-2 px-2.5 bg-[#141415] hover:bg-[#232325] text-[#f59e0b] border border-[#ededed]/10 rounded-lg text-xs font-medium transition flex items-center gap-1 cursor-pointer"
                           title="Upload or manage ceremony photos"
                         >
-                          <Camera className="w-3.5 h-3.5 text-amber-400" />
+                          <Camera className="w-3.5 h-3.5" strokeWidth={1.75} />
                           <span>Photos</span>
                         </button>
 
@@ -2849,10 +2976,10 @@ export default function AdminLuckyDraw() {
                           <button
                             type="button"
                             onClick={() => handleDeleteWinner(winner)}
-                            className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition cursor-pointer"
-                            title="Remove winner from archive and delete photos from Cloudinary"
+                            className="p-2 text-[#85858b] hover:text-red-400 hover:bg-red-500/10 rounded-lg transition cursor-pointer"
+                            title="Remove winner from archive"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
                           </button>
                         )}
                       </div>
@@ -3123,7 +3250,7 @@ export default function AdminLuckyDraw() {
       {/* ==================================================== */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-md w-full  space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold text-white uppercase font-heading flex items-center gap-2">
                 <Plus className="w-4 h-4 text-amber-400" />
@@ -3253,7 +3380,7 @@ export default function AdminLuckyDraw() {
       {/* ==================================================== */}
       {showNewContestModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-5 animate-fade-in">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 max-w-lg w-full  space-y-5 animate-fade-in">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
@@ -3366,7 +3493,7 @@ export default function AdminLuckyDraw() {
 
         return (
           <div className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in">
-            <div className="bg-slate-900 border-2 border-emerald-500/60 rounded-3xl p-5 sm:p-7 max-w-2xl w-full shadow-2xl space-y-5 relative max-h-[90vh] flex flex-col">
+            <div className="bg-slate-900 border-2 border-emerald-500/60 rounded-2xl p-5 sm:p-7 max-w-2xl w-full  space-y-5 relative max-h-[90vh] flex flex-col">
               
               {/* Modal Header */}
               <div className="flex items-center justify-between border-b border-slate-800 pb-4 shrink-0">
@@ -3375,7 +3502,7 @@ export default function AdminLuckyDraw() {
                     <Send className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-white uppercase font-heading">
+                    <h3 className="text-base font-semibold text-white uppercase font-heading">
                       Send WhatsApp Message to Winners
                     </h3>
                     <p className="text-xs text-slate-400">
@@ -3494,7 +3621,7 @@ export default function AdminLuckyDraw() {
                         <button
                           type="button"
                           onClick={() => handleSendIndividualWinnerWhatsApp(nextUnsent)}
-                          className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20 cursor-pointer active:scale-95"
+                          className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-semibold rounded-xl text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20 cursor-pointer active:scale-95"
                         >
                           <Sparkles className="w-3.5 h-3.5" />
                           <span>⚡ Send Next: {nextUnsent.customerName} ({nextUnsent.ticketNumber})</span>
@@ -3537,7 +3664,7 @@ export default function AdminLuckyDraw() {
       {/* ==================================================== */}
       {editingWinnerPhoto && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 max-w-xl w-full shadow-2xl space-y-5 relative max-h-[90vh] flex flex-col">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-7 max-w-xl w-full  space-y-5 relative max-h-[90vh] flex flex-col">
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-4 shrink-0">
               <div className="flex items-center gap-3">
@@ -3545,7 +3672,7 @@ export default function AdminLuckyDraw() {
                   <Camera className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-white uppercase font-heading">
+                  <h3 className="text-base font-semibold text-white uppercase font-heading">
                     Manage Winner Photos
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -3569,7 +3696,7 @@ export default function AdminLuckyDraw() {
                   <span className="text-lg">
                     {editingWinnerPhoto.rank === 1 ? '🥇' : editingWinnerPhoto.rank === 2 ? '🥈' : editingWinnerPhoto.rank === 3 ? '🥉' : '🎁'}
                   </span>
-                  <strong className="text-sm font-black text-white">{editingWinnerPhoto.customerName}</strong>
+                  <strong className="text-sm font-semibold text-white">{editingWinnerPhoto.customerName}</strong>
                 </div>
                 <span className="text-xs text-amber-400 font-bold block mt-0.5">
                   Prize: {editingWinnerPhoto.prizeWon}
@@ -3611,7 +3738,7 @@ export default function AdminLuckyDraw() {
                 type="button"
                 disabled={isSavingWinnerPhotos}
                 onClick={handleSaveWinnerPhotos}
-                className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-60 text-slate-950 font-black rounded-xl text-xs shadow-lg shadow-amber-500/20 flex items-center gap-2 cursor-pointer transition"
+                className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-60 text-slate-950 font-semibold rounded-xl text-xs shadow-lg shadow-amber-500/20 flex items-center gap-2 cursor-pointer transition"
               >
                 {isSavingWinnerPhotos ? (
                   <>
@@ -3635,7 +3762,7 @@ export default function AdminLuckyDraw() {
       {/* ==================================================== */}
       {showAddWinnerModal && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in overflow-y-auto">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 max-w-xl w-full shadow-2xl space-y-5 my-8 relative flex flex-col max-h-[90vh]">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-7 max-w-xl w-full  space-y-5 my-8 relative flex flex-col max-h-[90vh]">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-4 shrink-0">
               <div className="flex items-center gap-3">
@@ -3643,7 +3770,7 @@ export default function AdminLuckyDraw() {
                   <Trophy className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-white uppercase font-heading">
+                  <h3 className="text-base font-semibold text-white uppercase font-heading">
                     Add / Restore Winner
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -3668,7 +3795,7 @@ export default function AdminLuckyDraw() {
                   onClick={() => setWinnerSourceMode('from_entry')}
                   className={`py-2 px-3 rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
                     winnerSourceMode === 'from_entry'
-                      ? 'bg-amber-500 text-slate-950 shadow-md font-black'
+                      ? 'bg-amber-500 text-slate-950 shadow-md font-semibold'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -3679,7 +3806,7 @@ export default function AdminLuckyDraw() {
                   onClick={() => setWinnerSourceMode('manual')}
                   className={`py-2 px-3 rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
                     winnerSourceMode === 'manual'
-                      ? 'bg-amber-500 text-slate-950 shadow-md font-black'
+                      ? 'bg-amber-500 text-slate-950 shadow-md font-semibold'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -3882,7 +4009,7 @@ export default function AdminLuckyDraw() {
                 <button
                   type="submit"
                   disabled={isSavingWinner}
-                  className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-60 text-slate-950 font-black rounded-xl text-xs shadow-lg shadow-amber-500/20 flex items-center gap-2 cursor-pointer transition"
+                  className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-60 text-slate-950 font-semibold rounded-xl text-xs shadow-lg shadow-amber-500/20 flex items-center gap-2 cursor-pointer transition"
                 >
                   {isSavingWinner ? (
                     <>
@@ -3907,7 +4034,7 @@ export default function AdminLuckyDraw() {
       {/* ==================================================== */}
       {editingWinnerRecord && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in overflow-y-auto">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 max-w-lg w-full shadow-2xl space-y-5 my-8 relative flex flex-col max-h-[90vh]">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-7 max-w-lg w-full  space-y-5 my-8 relative flex flex-col max-h-[90vh]">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-4 shrink-0">
               <div className="flex items-center gap-3">
@@ -3915,7 +4042,7 @@ export default function AdminLuckyDraw() {
                   <Edit2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-white uppercase font-heading">
+                  <h3 className="text-base font-semibold text-white uppercase font-heading">
                     Edit Winner Details
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -4059,7 +4186,7 @@ export default function AdminLuckyDraw() {
                 <button
                   type="submit"
                   disabled={isSavingEditWinner}
-                  className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-60 text-slate-950 font-black rounded-xl text-xs shadow-lg shadow-amber-500/20 flex items-center gap-2 cursor-pointer transition"
+                  className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-60 text-slate-950 font-semibold rounded-xl text-xs shadow-lg shadow-amber-500/20 flex items-center gap-2 cursor-pointer transition"
                 >
                   {isSavingEditWinner ? (
                     <>

@@ -338,7 +338,7 @@ function ComponentRowCard({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
         {/* Row 1 on mobile: Number + Category Selector + Delete Button */}
         <div className="flex items-center gap-2 w-full sm:w-auto sm:flex-1 min-w-0">
-          <span className="text-[11px] font-black text-amber-400 uppercase tracking-wider bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 shrink-0">
+          <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 shrink-0">
             #{idx + 1}
           </span>
           <select
@@ -346,18 +346,18 @@ function ComponentRowCard({
             onChange={(e) => updateComp(idx, 'category', e.target.value)}
             className="bg-slate-800 border border-slate-700 text-amber-300 font-extrabold rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-400 flex-1 min-w-0 truncate cursor-pointer"
           >
-            <option value="Processor (CPU)">⚡ Processor (CPU)</option>
-            <option value="Motherboard">🔌 Motherboard</option>
-            <option value="RAM Memory">🧠 RAM Memory</option>
-            <option value="SSD Storage">💾 SSD Storage</option>
-            <option value="Secondary Storage">💽 Secondary Storage (HDD)</option>
-            <option value="Graphics Card">🎮 Graphics Card (GPU)</option>
-            <option value="SMPS (Power Supply)">🔋 SMPS (Power Supply)</option>
-            <option value="Cabinet / Case">🖥️ Cabinet / Case</option>
-            <option value="CPU Cooler">❄️ CPU Cooler</option>
-            <option value="Monitor">📺 Monitor Display</option>
-            <option value="Peripherals & Accessories">⌨️ Peripherals / Accessories</option>
-            <option value="Custom Part">✨ Custom Part</option>
+            <option value="Processor (CPU)">Processor (CPU)</option>
+            <option value="Motherboard">Motherboard</option>
+            <option value="RAM Memory">RAM Memory</option>
+            <option value="SSD Storage">SSD Storage</option>
+            <option value="Secondary Storage">Secondary Storage (HDD)</option>
+            <option value="Graphics Card">Graphics Card (GPU)</option>
+            <option value="SMPS (Power Supply)">SMPS (Power Supply)</option>
+            <option value="Cabinet / Case">Cabinet / Case</option>
+            <option value="CPU Cooler">CPU Cooler</option>
+            <option value="Monitor">Monitor Display</option>
+            <option value="Peripherals & Accessories">Peripherals / Accessories</option>
+            <option value="Custom Part">Custom Part</option>
           </select>
           {/* Mobile-only delete button */}
           <button
@@ -783,12 +783,12 @@ function ComponentRowCard({
             placeholder="Selected preset specs or type custom model / warranty..."
           />
           <div className="relative w-full sm:w-36 shrink-0">
-            <span className="absolute left-3.5 top-2 text-xs text-amber-400 font-black">₹</span>
+            <span className="absolute left-3.5 top-2 text-xs text-amber-400 font-semibold">₹</span>
             <input
               type="number"
               value={item.price}
               onChange={(e) => updateComp(idx, 'price', e.target.value)}
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl pl-8 pr-3.5 py-2 text-amber-400 font-black font-mono text-xs text-right focus:outline-none focus:border-amber-400 placeholder-slate-500 shadow-inner [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              className="w-full bg-slate-800 border border-slate-700 rounded-xl pl-8 pr-3.5 py-2 text-amber-400 font-semibold font-mono text-xs text-right focus:outline-none focus:border-amber-400 placeholder-slate-500 shadow-inner [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               placeholder="0"
             />
           </div>
@@ -1414,50 +1414,50 @@ export default function CustomPCRequests() {
     <div
       ref={isOffscreen ? undefined : printableRef}
       id={isOffscreen ? "printableCardOffscreen" : "printableCard"}
-      className="printable-card bg-white text-slate-900 rounded-3xl p-6 shadow-2xl border-2 border-slate-800 w-full max-w-2xl transition-all relative overflow-hidden text-slate-900"
+      className="printable-card bg-white text-slate-900 rounded-2xl p-6  border-2 border-slate-800 w-full max-w-2xl transition-all relative overflow-hidden text-slate-900"
     >
       {/* Header */}
       <header className="flex items-center justify-between border-b-2 border-red-600 pb-3 mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-gradient-to-tr from-red-600 to-red-500 text-white rounded-2xl flex items-center justify-center font-black text-2xl font-heading shadow-md shadow-red-600/30">
+          <div className="w-12 h-12 bg-gradient-to-tr from-red-600 to-red-500 text-white rounded-2xl flex items-center justify-center font-semibold text-2xl font-heading shadow-md shadow-red-600/30">
             TB
           </div>
           <div>
-            <h2 className="font-heading text-2xl font-black text-slate-900 leading-none uppercase tracking-tight">TECH BEAST</h2>
-            <p className="text-red-600 font-black text-[10px] tracking-widest uppercase mt-0.5">LAPTOPS • DESKTOPS • CUSTOM PCS • ACCESSORIES</p>
+            <h2 className="font-heading text-2xl font-semibold text-slate-900 leading-none uppercase tracking-tight">TECH BEAST</h2>
+            <p className="text-red-600 font-semibold text-[10px] tracking-widest uppercase mt-0.5">LAPTOPS • DESKTOPS • CUSTOM PCS • ACCESSORIES</p>
           </div>
         </div>
         <div className="text-right">
-          <span className="bg-gradient-to-r from-red-600 to-amber-500 text-white font-black text-[11px] uppercase px-3 py-1 rounded-md shadow-sm">
+          <span className="bg-gradient-to-r from-red-600 to-amber-500 text-white font-semibold text-[11px] uppercase px-3 py-1 rounded-md shadow-sm">
             PC QUOTATION
           </span>
         </div>
       </header>
 
       {/* Customer Info Box */}
-      <div className="grid grid-cols-2 gap-2 bg-slate-50 border-2 border-slate-200 p-3 rounded-xl mb-3 text-xs font-black">
+      <div className="grid grid-cols-2 gap-2 bg-slate-50 border-2 border-slate-200 p-3 rounded-xl mb-3 text-xs font-semibold">
         <div>
           <span className="text-[9px] font-extrabold text-slate-500 uppercase block leading-none mb-0.5">Customer Name:</span>
-          <span className="text-slate-900 font-black text-sm">{custName || 'Valued Customer'}</span>
+          <span className="text-slate-900 font-semibold text-sm">{custName || 'Valued Customer'}</span>
         </div>
         <div>
           <span className="text-[9px] font-extrabold text-slate-500 uppercase block leading-none mb-0.5">Mobile Number:</span>
-          <span className="text-red-600 font-black text-sm">{custPhone || 'N/A'}</span>
+          <span className="text-red-600 font-semibold text-sm">{custPhone || 'N/A'}</span>
         </div>
         <div>
           <span className="text-[9px] font-extrabold text-slate-500 uppercase block leading-none mb-0.5">Quotation No:</span>
-          <span className="text-slate-900 font-black font-mono">{quoteNo}</span>
+          <span className="text-slate-900 font-semibold font-mono">{quoteNo}</span>
         </div>
         <div>
           <span className="text-[9px] font-extrabold text-slate-500 uppercase block leading-none mb-0.5">Date:</span>
-          <span className="text-slate-900 font-black font-mono">{quoteDate}</span>
+          <span className="text-slate-900 font-semibold font-mono">{quoteDate}</span>
         </div>
       </div>
 
       {/* Parts Table */}
       <div className="mb-3 border-2 border-slate-200 rounded-xl overflow-hidden shadow-sm">
         <table className="w-full text-left text-xs border-collapse table-fixed">
-          <thead className="bg-slate-900 text-white font-black uppercase text-[10px] border-b-2 border-slate-900">
+          <thead className="bg-slate-900 text-white font-semibold uppercase text-[10px] border-b-2 border-slate-900">
             <tr>
               <th className="p-2 w-8 text-center">#</th>
               <th className="p-2">Component Category & Description</th>
@@ -1473,18 +1473,18 @@ export default function CustomPCRequests() {
               const itemTotal = qtyNum * priceNum;
               return (
                 <tr key={idx} className="hover:bg-slate-50">
-                  <td className="p-2 text-center font-black text-slate-500 align-middle">{idx + 1}</td>
+                  <td className="p-2 text-center font-semibold text-slate-500 align-middle">{idx + 1}</td>
                   <td className="p-2 align-middle">
                     <span className="font-extrabold uppercase text-[9px] text-red-600 block leading-none mb-0.5">{item.category}</span>
-                    <span className="font-black text-xs text-slate-900 block leading-tight">{item.desc || <span className="text-slate-400 italic font-normal">Specification Pending</span>}</span>
+                    <span className="font-semibold text-xs text-slate-900 block leading-tight">{item.desc || <span className="text-slate-400 italic font-normal">Specification Pending</span>}</span>
                   </td>
                   <td className="p-2 text-center font-bold text-slate-700 align-middle">{item.qty || 1}</td>
                   <td className="p-2 text-center align-middle">
-                    <span className="inline-block bg-slate-100 text-slate-900 border border-slate-300 px-2 py-0.5 rounded text-[10px] font-black">
+                    <span className="inline-block bg-slate-100 text-slate-900 border border-slate-300 px-2 py-0.5 rounded text-[10px] font-semibold">
                       {formatWarrantyText(item.warranty)}
                     </span>
                   </td>
-                  <td className="p-2 text-right font-black text-slate-900 align-middle font-mono">₹{itemTotal.toLocaleString('en-IN')}</td>
+                  <td className="p-2 text-right font-semibold text-slate-900 align-middle font-mono">₹{itemTotal.toLocaleString('en-IN')}</td>
                 </tr>
               );
             })}
@@ -1497,7 +1497,7 @@ export default function CustomPCRequests() {
         const resolved = resolveCombo();
         if (!resolved.name) return null;
         return (
-          <div className={`p-2.5 rounded-xl mb-3 text-center font-black text-[10px] uppercase tracking-wider shadow-sm flex items-center justify-center gap-1.5 text-white ${
+          <div className={`p-2.5 rounded-xl mb-3 text-center font-semibold text-[10px] uppercase tracking-wider shadow-sm flex items-center justify-center gap-1.5 text-white ${
             resolved.id === '8-item' || (resolved.id === 'auto' && netTotal >= 20000)
               ? 'bg-gradient-to-r from-red-600 via-amber-500 to-red-600'
               : 'bg-gradient-to-r from-blue-600 via-indigo-500 to-blue-600'
@@ -1511,7 +1511,7 @@ export default function CustomPCRequests() {
       {/* Summary & Totals */}
       <div className="flex items-stretch justify-between gap-3 bg-red-50/60 border-2 border-red-500/40 p-3.5 rounded-xl">
         <div className="text-xs space-y-1 self-center">
-          <p className="font-black text-slate-900">Note: <span className="font-bold text-slate-700">{warrantyNote}</span></p>
+          <p className="font-semibold text-slate-900">Note: <span className="font-bold text-slate-700">{warrantyNote}</span></p>
           <p className="text-[10px] text-slate-600 font-bold">• Individual warranties mentioned per component above.</p>
           <p className="text-[10px] text-slate-600 font-bold">• All parts are 100% genuine & tested by Tech Beast.</p>
         </div>
@@ -1523,8 +1523,8 @@ export default function CustomPCRequests() {
           )}
           <p className="text-xs font-bold text-red-600">Discount: <span className="font-extrabold font-mono">-₹{discount.toLocaleString('en-IN')}</span></p>
           <div className="border-t-2 border-slate-900 pt-1 mt-1">
-            <p className="text-[10px] font-black uppercase text-slate-600">Net Total Amount:</p>
-            <p className="font-heading text-2xl font-black text-slate-900 leading-none font-mono">₹{netTotal.toLocaleString('en-IN')}/-</p>
+            <p className="text-[10px] font-semibold uppercase text-slate-600">Net Total Amount:</p>
+            <p className="font-heading text-2xl font-semibold text-slate-900 leading-none font-mono">₹{netTotal.toLocaleString('en-IN')}/-</p>
           </div>
         </div>
       </div>
@@ -1536,26 +1536,26 @@ export default function CustomPCRequests() {
   );
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
-      
+    <div className="max-w-7xl mx-auto space-y-6 text-[#ededed]">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white flex items-center gap-2 font-heading">
-            <Cpu className="w-7 h-7 text-red-500" />
-            Custom PC Quotation Requests
+          <h1 className="text-[28px] font-medium tracking-tight text-[#ededed]">
+            Custom PC quotations
           </h1>
-          <p className="text-xs text-slate-400 mt-1">Manage customer builds & generate printable PDF store quotations</p>
+          <p className="text-[13px] text-[#85858b] mt-0.5">
+            Review customer build requests and create printable PDF store quotations.
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
             to="/admin/blank-quotation"
-            className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-white border border-amber-500/30 rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer uppercase tracking-wider"
-            title="Print Blank Quotations for Handwriting with pen"
+            className="flex items-center gap-2 px-3.5 h-10 bg-[#19191b] hover:bg-[#232325] text-[#ededed] border border-[#ededed]/10 rounded-lg text-[13px] font-medium transition-colors"
+            title="Print blank quotation sheets for handwriting"
           >
-            <Printer className="w-4 h-4 text-amber-400" />
-            🖨️ Blank Quotation Paper
+            <Printer className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+            <span>Blank sheets</span>
           </Link>
           <button
             onClick={() => {
@@ -1569,132 +1569,129 @@ export default function CustomPCRequests() {
               }
               setShowGenerator(!showGenerator);
             }}
-            className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-red-600/20 cursor-pointer uppercase tracking-wider"
+            className="flex items-center gap-2 px-4 h-10 bg-[#dc2626] hover:bg-[#b91c1c] text-white rounded-lg text-[13px] font-medium transition-colors cursor-pointer"
           >
-            <FileText className="w-4 h-4" />
-            {showGenerator ? 'Close Quotation Generator' : '+ Create Custom Quotation'}
+            <FileText className="w-4 h-4" strokeWidth={1.5} />
+            <span>{showGenerator ? 'Close generator' : 'Create quotation'}</span>
           </button>
           <button
             onClick={() => fetchRequests()}
-            className="flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 text-xs font-bold transition-colors"
+            className="flex items-center gap-2 px-3.5 h-10 bg-[#19191b] hover:bg-[#232325] text-[#ededed] rounded-lg border border-[#ededed]/10 text-[13px] font-medium transition-colors"
           >
-            <RotateCw className="w-4 h-4" />
-            Refresh
+            <RotateCw className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+            <span>Refresh</span>
           </button>
         </div>
       </div>
 
-      {/* --- QUOTATION & PDF GENERATOR TOOL (VIEW SWITCHER INTEGRATED) --- */}
+      {/* --- QUOTATION & PDF GENERATOR TOOL --- */}
       {showGenerator && (
-        <div className="bg-slate-900 border-2 border-red-600/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-6">
-          
+        <div className="bg-[#19191b] border border-[#ededed]/12 rounded-2xl p-4 sm:p-6 space-y-6">
           {/* Top Header & View Switcher Bar */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
-            
-            {/* Title & Brand */}
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-tr from-red-600 to-amber-500 text-white rounded-xl flex items-center justify-center font-black text-xl shadow-md shadow-red-600/20 shrink-0">
-                TB
-              </div>
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <h2 className="font-heading font-black text-base sm:text-lg text-white tracking-wide">TECH BEAST QUOTATION GENERATOR</h2>
-                  <span className="hidden sm:inline-block px-2.5 py-0.5 bg-red-600/20 border border-red-500/30 text-red-400 font-extrabold text-[10px] rounded-full uppercase tracking-wider">
-                    Official Engine
-                  </span>
-                </div>
-                <p className="text-[11px] text-amber-400 font-bold uppercase tracking-wider">Full-Spec Custom PC Builder & Quotation Generator</p>
-              </div>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#ededed]/8 pb-4">
+            <div>
+              <h2 className="text-[18px] font-medium text-[#ededed]">Quotation generator</h2>
+              <p className="text-[13px] text-[#85858b] mt-0.5">
+                Pick parts, adjust prices, and save or print an official PDF quote.
+              </p>
             </div>
 
-            {/* Middle: View Mode Tabs */}
-            <div className="flex items-center self-start lg:self-center bg-slate-950 p-1 rounded-xl border border-slate-800 shadow-inner">
+            {/* View Mode Tabs */}
+            <div className="flex items-center self-start lg:self-center bg-[#141415] p-1 rounded-lg border border-[#ededed]/10">
               <button
                 type="button"
                 onClick={() => setGeneratorViewMode('editor')}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 h-8 rounded-md text-[12px] font-medium transition-colors cursor-pointer ${
                   generatorViewMode === 'editor'
-                    ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                    ? 'bg-[#dc2626] text-white'
+                    : 'text-[#85858b] hover:text-[#ededed]'
                 }`}
               >
-                <Edit3 className="w-3.5 h-3.5" />
-                <span>Editor Mode</span>
+                <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Editor</span>
               </button>
               <button
                 type="button"
                 onClick={() => setGeneratorViewMode('preview')}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 h-8 rounded-md text-[12px] font-medium transition-colors cursor-pointer ${
                   generatorViewMode === 'preview'
-                    ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                    ? 'bg-[#dc2626] text-white'
+                    : 'text-[#85858b] hover:text-[#ededed]'
                 }`}
               >
-                <Eye className="w-3.5 h-3.5" />
-                <span>Invoice Preview</span>
+                <Eye className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Preview</span>
               </button>
               <button
                 type="button"
                 onClick={() => setGeneratorViewMode('split')}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`hidden md:flex items-center gap-1.5 px-3 h-8 rounded-md text-[12px] font-medium transition-colors cursor-pointer ${
                   generatorViewMode === 'split'
-                    ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                    ? 'bg-[#dc2626] text-white'
+                    : 'text-[#85858b] hover:text-[#ededed]'
                 }`}
               >
-                <Columns className="w-3.5 h-3.5" />
-                <span>Split View</span>
+                <Columns className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Split</span>
               </button>
             </div>
 
-            {/* Right: Quick Action Buttons & Close */}
+            {/* Quick Action Buttons */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="hidden xl:flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800 mr-1">
-                <span className="text-[10px] font-extrabold uppercase text-slate-400">Net Total:</span>
-                <span className="font-mono font-black text-amber-400 text-sm">₹{netTotal.toLocaleString('en-IN')}/-</span>
+              <div className="hidden xl:flex items-center gap-2 bg-[#141415] px-3 h-9 rounded-lg border border-[#ededed]/10 mr-1">
+                <span className="text-[12px] text-[#85858b]">Total:</span>
+                <span className="font-mono font-medium text-[#ededed] text-[14px] tabular-nums">
+                  ₹{netTotal.toLocaleString('en-IN')}
+                </span>
               </div>
               <button
                 onClick={handleSavePdf}
-                className="px-3 py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition shadow-md shadow-red-600/20 cursor-pointer"
+                className="px-3 h-9 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-medium rounded-lg text-[12px] flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Download / Print PDF"
               >
-                <FileText className="w-3.5 h-3.5" /> 📄 Save PDF
+                <FileText className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Save PDF</span>
               </button>
               <button
                 onClick={handleSendWhatsapp}
-                className="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition shadow-md shadow-emerald-600/20 cursor-pointer"
-                title="Send Quote Link to WhatsApp"
+                className="px-3 h-9 bg-[#16a34a] hover:bg-[#15803d] text-white font-medium rounded-lg text-[12px] flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Send quote link on WhatsApp"
               >
-                <Send className="w-3.5 h-3.5" /> 📲 WhatsApp
+                <Send className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>WhatsApp</span>
               </button>
               <button
                 onClick={handleCopyQuoteLink}
-                className="px-3 py-2 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-500/30 font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer"
-                title="Copy Direct Online Link"
+                className="px-3 h-9 bg-[#232325] hover:bg-[#2c2c2e] text-[#ededed] border border-[#ededed]/10 font-medium rounded-lg text-[12px] flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Copy online link"
               >
-                <ExternalLink className="w-3.5 h-3.5" /> 🔗 Link
+                <ExternalLink className="w-3.5 h-3.5 text-[#85858b]" strokeWidth={1.5} />
+                <span>Copy link</span>
               </button>
               <Link
                 to="/admin/blank-quotation"
                 target="_blank"
-                className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-white border border-amber-500/30 font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer"
-                title="Open & Print Blank Quotation Sheets for Handwriting"
+                className="px-3 h-9 bg-[#232325] hover:bg-[#2c2c2e] text-[#ededed] border border-[#ededed]/10 font-medium rounded-lg text-[12px] flex items-center gap-1.5 transition-colors"
+                title="Open blank quotation sheets"
               >
-                <Printer className="w-3.5 h-3.5 text-amber-400" /> 📝 Blank Sheets
+                <Printer className="w-3.5 h-3.5 text-[#85858b]" strokeWidth={1.5} />
+                <span>Blank sheets</span>
               </Link>
               <button
                 onClick={handlePrint}
-                className="hidden sm:flex px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold rounded-xl text-xs items-center gap-1.5 transition cursor-pointer"
-                title="Print Invoice"
+                className="hidden sm:flex px-3 h-9 bg-[#232325] hover:bg-[#2c2c2e] border border-[#ededed]/10 text-[#ededed] font-medium rounded-lg text-[12px] items-center gap-1.5 transition-colors cursor-pointer"
+                title="Print invoice"
               >
-                <Printer className="w-3.5 h-3.5" /> 🖨️ Print
+                <Printer className="w-3.5 h-3.5 text-[#85858b]" strokeWidth={1.5} />
+                <span>Print</span>
               </button>
               <button
                 onClick={() => handleSaveQuoteToDb()}
-                className="px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition shadow-md shadow-blue-600/20 cursor-pointer"
-                title="Save Quotation into Database"
+                className="px-3 h-9 bg-[#ededed] hover:bg-white text-[#141415] font-medium rounded-lg text-[12px] flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Save quotation"
               >
-                <Save className="w-3.5 h-3.5" /> 💾 Save
+                <Save className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Save</span>
               </button>
               <button
                 onClick={() => setShowGenerator(false)}
@@ -1716,7 +1713,7 @@ export default function CustomPCRequests() {
               {/* Customer & Quote Info Card */}
               <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-700/60 pb-2">
-                  <h3 className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                  <h3 className="text-xs font-semibold text-amber-400 uppercase tracking-wider flex items-center gap-2">
                     <User className="w-4 h-4 text-amber-400" /> Customer & Quotation Information
                   </h3>
                   <span className="text-[11px] text-slate-400">All fields editable</span>
@@ -1766,7 +1763,7 @@ export default function CustomPCRequests() {
               {/* Free Gift & Accessory Combo Card */}
               <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-700/60 pb-2">
-                  <label className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                  <label className="text-xs font-semibold text-amber-400 uppercase tracking-wider flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-400" /> Free Gifts / Promotional Accessories Combo
                   </label>
                   {settings?.accessoryCombos?.some(c => c.id === selectedComboId) && (
@@ -1869,7 +1866,7 @@ export default function CustomPCRequests() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-700/60 pb-3">
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-amber-400" />
-                    <h3 className="text-xs font-black text-amber-400 uppercase tracking-wider">
+                    <h3 className="text-xs font-semibold text-amber-400 uppercase tracking-wider">
                       Custom 1-Click PC Build Presets
                     </h3>
                     <span className="text-[10px] bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full font-bold">
@@ -1880,7 +1877,7 @@ export default function CustomPCRequests() {
                     <button
                       type="button"
                       onClick={handleOpenSaveBuildPresetModal}
-                      className="px-3 py-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl text-xs transition flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer active:scale-95"
+                      className="px-3 py-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-semibold rounded-xl text-xs transition flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer active:scale-95"
                     >
                       <Plus className="w-3.5 h-3.5 stroke-[3]" /> Save Current Specs as Preset
                     </button>
@@ -1940,7 +1937,7 @@ export default function CustomPCRequests() {
               <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700/60 pb-3">
                   <div>
-                    <h3 className="text-sm font-black text-red-400 uppercase tracking-wider flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-red-400 uppercase tracking-wider flex items-center gap-2">
                       <Cpu className="w-5 h-5 text-red-500" /> PC Components & Hardware Specs
                     </h3>
                     <p className="text-xs text-slate-400 mt-0.5">Pick presets from Intel (1st-14th Gen), AMD, RAM, Storage, GPUs, or type custom specs</p>
@@ -1956,7 +1953,7 @@ export default function CustomPCRequests() {
 
                 {/* Quick Add Specific Category Chips */}
                 <div className="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-2.5 rounded-xl border border-slate-700/80">
-                  <span className="text-[11px] font-black text-amber-400 uppercase tracking-wider mr-1">⚡ + Quick Add:</span>
+                  <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider mr-1">⚡ + Quick Add:</span>
                   <button type="button" onClick={() => addSpecificComponentRow('Processor (CPU)')} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold transition cursor-pointer">+ CPU</button>
                   <button type="button" onClick={() => addSpecificComponentRow('Motherboard')} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold transition cursor-pointer">+ Motherboard</button>
                   <button type="button" onClick={() => addSpecificComponentRow('RAM Memory')} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold transition cursor-pointer">+ RAM</button>
@@ -1987,7 +1984,7 @@ export default function CustomPCRequests() {
               {/* Pricing, GST & Quotation Terms Card */}
               <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
                 <div className="border-b border-slate-700/60 pb-2">
-                  <h3 className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                  <h3 className="text-xs font-semibold text-amber-400 uppercase tracking-wider flex items-center gap-2">
                     💰 Pricing, Taxes & Terms Breakdown
                   </h3>
                 </div>
@@ -2007,7 +2004,7 @@ export default function CustomPCRequests() {
                         Auto Add 18% GST Tax
                       </label>
                     </div>
-                    <span className="text-xs font-black text-white font-mono">18%: +₹{gstAmount.toLocaleString('en-IN')}</span>
+                    <span className="text-xs font-semibold text-white font-mono">18%: +₹{gstAmount.toLocaleString('en-IN')}</span>
                   </div>
 
                   {/* Discount Input */}
@@ -2037,27 +2034,27 @@ export default function CustomPCRequests() {
               </div>
 
               {/* Sticky Live Totals & Quick Action Bar (Editor Mode) */}
-              <div className="sticky bottom-4 z-20 bg-slate-950/95 backdrop-blur-md border-2 border-red-500/50 p-4 sm:p-5 rounded-2xl shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="sticky bottom-4 z-20 bg-slate-950/95 backdrop-blur-md border-2 border-red-500/50 p-4 sm:p-5 rounded-2xl  flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs">
                   <div>
                     <span className="text-[10px] text-slate-400 font-extrabold uppercase block">Subtotal</span>
-                    <span className="text-white font-black font-mono text-sm">₹{subtotal.toLocaleString('en-IN')}</span>
+                    <span className="text-white font-semibold font-mono text-sm">₹{subtotal.toLocaleString('en-IN')}</span>
                   </div>
                   {includeGst && (
                     <div>
                       <span className="text-[10px] text-amber-400 font-extrabold uppercase block">GST (18%)</span>
-                      <span className="text-amber-300 font-black font-mono text-sm">+₹{gstAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-amber-300 font-semibold font-mono text-sm">+₹{gstAmount.toLocaleString('en-IN')}</span>
                     </div>
                   )}
                   {discount > 0 && (
                     <div>
                       <span className="text-[10px] text-red-400 font-extrabold uppercase block">Discount</span>
-                      <span className="text-red-400 font-black font-mono text-sm">-₹{discount.toLocaleString('en-IN')}</span>
+                      <span className="text-red-400 font-semibold font-mono text-sm">-₹{discount.toLocaleString('en-IN')}</span>
                     </div>
                   )}
                   <div className="border-l border-slate-700 pl-4">
                     <span className="text-[10px] text-amber-400 font-extrabold uppercase tracking-wider block">Net Total Price</span>
-                    <span className="font-heading text-xl sm:text-2xl font-black text-white font-mono leading-none">₹{netTotal.toLocaleString('en-IN')}/-</span>
+                    <span className="font-heading text-xl sm:text-2xl font-semibold text-white font-mono leading-none">₹{netTotal.toLocaleString('en-IN')}/-</span>
                   </div>
                 </div>
 
@@ -2146,7 +2143,7 @@ export default function CustomPCRequests() {
               </div>
 
               {/* Centered Printable Card */}
-              <div className="flex justify-center p-2 sm:p-4 bg-slate-950/60 rounded-3xl border border-slate-800">
+              <div className="flex justify-center p-2 sm:p-4 bg-slate-950/60 rounded-2xl border border-slate-800">
                 {renderPrintableInvoiceCard(false)}
               </div>
 
@@ -2391,7 +2388,7 @@ export default function CustomPCRequests() {
                         Auto Add 18% GST Tax
                       </label>
                     </div>
-                    <span className="text-xs font-black text-white">18%: +₹{gstAmount.toLocaleString('en-IN')}</span>
+                    <span className="text-xs font-semibold text-white">18%: +₹{gstAmount.toLocaleString('en-IN')}</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 text-xs">
@@ -2438,10 +2435,10 @@ export default function CustomPCRequests() {
 
       {/* --- SAVED CUSTOMER QUOTATIONS LIST --- */}
       {requests.length === 0 ? (
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-12 text-center text-slate-400 space-y-4">
-          <p className="text-lg font-medium text-slate-300">No custom PC requests in the database yet.</p>
-          <p className="text-sm text-slate-500 max-w-md mx-auto">
-            Quotations are saved here automatically when a customer builds a PC on the storefront or when you generate one above.
+        <div className="bg-[#19191b] border border-[#ededed]/8 rounded-xl p-10 text-center text-[#85858b] space-y-4">
+          <p className="text-[16px] font-medium text-[#ededed]">No custom PC requests yet</p>
+          <p className="text-[14px] text-[#85858b] max-w-md mx-auto">
+            Quotations appear here when a customer builds a PC on the website or when you create one above.
           </p>
           <button
             onClick={() => {
@@ -2454,28 +2451,28 @@ export default function CustomPCRequests() {
               }
               setShowGenerator(!showGenerator);
             }}
-            className="flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-red-600/20"
+            className="inline-flex items-center gap-2 px-4 h-10 bg-[#dc2626] hover:bg-[#b91c1c] text-white rounded-lg text-[13px] font-medium transition-colors"
           >
-            + Create First Custom Quotation
+            Create first quotation
           </button>
         </div>
       ) : (
         <div className="space-y-4">
           {/* Top Pagination Bar & Per-Page Controls */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-2xl p-4">
-            <div className="text-xs text-slate-400 font-medium">
-              Showing <span className="text-white font-bold">{startIndex + 1}</span> to <span className="text-white font-bold">{Math.min(startIndex + itemsPerPage, requests.length)}</span> of <span className="text-white font-bold">{requests.length}</span> quotation requests
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#19191b] border border-[#ededed]/8 rounded-xl p-4">
+            <div className="text-[13px] text-[#85858b] font-mono tabular-nums">
+              Showing {startIndex + 1}–{Math.min(startIndex + itemsPerPage, requests.length)} of {requests.length} quotations
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-slate-300 font-bold">
-              <span>Items per page:</span>
+            <div className="flex items-center gap-2 text-[13px] text-[#ededed]">
+              <span className="text-[#85858b]">Per page:</span>
               <select
                 value={itemsPerPage}
                 onChange={(e) => {
                   setItemsPerPage(Number(e.target.value));
                   setCurrentPage(1);
                 }}
-                className="bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-1.5 focus:outline-none focus:border-red-500 font-bold cursor-pointer"
+                className="bg-[#141415] border border-[#ededed]/10 text-[#ededed] rounded-lg h-9 px-2.5 font-mono focus:outline-none focus:border-[#ededed]/30 cursor-pointer"
               >
                 <option value={10}>10</option>
                 <option value={20}>20</option>
@@ -2485,71 +2482,71 @@ export default function CustomPCRequests() {
             </div>
           </div>
 
-          <div className="grid gap-6">
+          <div className="grid gap-5">
             {paginatedRequests.map(request => (
-            <div key={request.id} className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col lg:flex-row gap-6">
+            <div key={request.id} className="bg-[#19191b] border border-[#ededed]/8 rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row gap-6">
               {/* Customer Info */}
               <div className="lg:w-1/3 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-                    request.status === 'Pending' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
-                    request.status === 'Contacted' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' :
-                    'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className={`px-2.5 py-0.5 rounded text-[12px] font-medium border ${
+                    request.status === 'Pending' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' :
+                    request.status === 'Contacted' ? 'bg-[#232325] text-[#ededed] border-[#ededed]/15' :
+                    'bg-[#4cc38a]/10 text-[#4cc38a] border-[#4cc38a]/20'
                   }`}>
                     {request.status || 'Pending'}
                   </span>
-                  <span className="text-xs text-slate-400 flex items-center gap-1">
-                    <Calendar className="w-3 h-3" />
-                    {request.createdAt ? format(new Date(request.createdAt), 'PP p') : 'Unknown Date'}
+                  <span className="text-[12px] font-mono text-[#85858b] flex items-center gap-1.5 tabular-nums">
+                    <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    {request.createdAt ? format(new Date(request.createdAt), 'PP') : 'Unknown date'}
                   </span>
                 </div>
                 
                 <div>
-                  <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                    <User className="w-4 h-4 text-slate-400" />
-                    {request.customerName}
+                  <h3 className="text-[17px] font-medium text-[#ededed] flex items-center gap-2">
+                    <User className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+                    <span>{request.customerName}</span>
                   </h3>
                   <a 
                     href={`https://wa.me/91${request.customerPhone.replace(/\D/g, '')}?text=${encodeURIComponent([
-                      `Hello ${request.customerName || 'Customer'}! 👋`,
+                      `Hello ${request.customerName || 'Customer'},`,
                       ``,
-                      `Thank you for reaching out to *Tech Beast Hubli*! 🚀`,
+                      `Thank you for reaching out to Tech Beast Hubli.`,
                       ``,
                       `Here is your Custom PC Quotation (#${request.quoteNo || request.id}):`,
-                      `💰 *Total Amount:* ₹${Number(request.finalPrice || 0).toLocaleString('en-IN')}/-`,
+                      `Total Amount: ₹${Number(request.finalPrice || 0).toLocaleString('en-IN')}/-`,
                       ``,
-                      `📄 *View Official Online Quotation & Full Specs:*`,
+                      `View Online Quotation & Full Specs:`,
                       `${window.location.origin}/quote/${request.id}`,
                       ``,
-                      `Please let us know if you have any questions or when you would like to proceed with your build!`
+                      `Please let us know if you have any questions or when you would like to proceed with your build.`
                     ].join('\n'))}`} 
                     target="_blank" 
                     rel="noreferrer" 
-                    className="text-emerald-400 hover:text-emerald-300 text-sm flex items-center gap-2 mt-1 font-semibold"
-                    title="Send WhatsApp Quotation with Online Link"
+                    className="text-[#4cc38a] hover:underline text-[13px] font-mono flex items-center gap-2 mt-1.5 tabular-nums"
+                    title="Send WhatsApp quotation"
                   >
-                    <Phone className="w-4 h-4 text-emerald-500" />
+                    <Phone className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
                     <span>{request.customerPhone}</span>
-                    <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">📲 WhatsApp Quote</span>
+                    <span className="text-[11px] font-sans bg-[#4cc38a]/10 text-[#4cc38a] px-2 py-0.5 rounded">WhatsApp</span>
                   </a>
                 </div>
 
-                <div className="bg-black/20 p-4 rounded-xl border border-white/5 space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-400">Platform:</span>
-                    <span className="font-bold text-white uppercase">{request.platform}</span>
+                <div className="bg-[#141415] p-4 rounded-xl border border-[#ededed]/8 space-y-2 text-[13px]">
+                  <div className="flex justify-between">
+                    <span className="text-[#85858b]">Platform</span>
+                    <span className="font-medium text-[#ededed] uppercase">{request.platform}</span>
                   </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-400">Subtotal:</span>
-                    <span className="text-white">{formatPrice(request.subTotal)}</span>
+                  <div className="flex justify-between">
+                    <span className="text-[#85858b]">Subtotal</span>
+                    <span className="font-mono text-[#ededed] tabular-nums">{formatPrice(request.subTotal)}</span>
                   </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-slate-400">Discount:</span>
-                    <span className="text-emerald-400">-{formatPrice(request.discountAmount)}</span>
+                  <div className="flex justify-between">
+                    <span className="text-[#85858b]">Discount</span>
+                    <span className="font-mono text-[#4cc38a] tabular-nums">-{formatPrice(request.discountAmount)}</span>
                   </div>
-                  <div className="flex justify-between text-lg font-bold pt-2 border-t border-white/10">
-                    <span className="text-slate-300">Total:</span>
-                    <span className="text-white">{formatPrice(request.finalPrice)}</span>
+                  <div className="flex justify-between text-[16px] font-medium pt-2 border-t border-[#ededed]/8">
+                    <span className="text-[#a1a1a6]">Total</span>
+                    <span className="font-mono text-[#ededed] tabular-nums">{formatPrice(request.finalPrice)}</span>
                   </div>
                 </div>
 
@@ -2558,42 +2555,44 @@ export default function CustomPCRequests() {
                     href={`/quote/${request.id}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full py-2 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-500/30 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 uppercase tracking-wider"
+                    className="w-full h-9 bg-[#232325] hover:bg-[#2c2c2e] text-[#ededed] border border-[#ededed]/10 rounded-lg text-[13px] font-medium transition-colors flex items-center justify-center gap-1.5"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" /> Open Online Quotation
+                    <ExternalLink className="w-3.5 h-3.5 text-[#85858b]" strokeWidth={1.5} />
+                    <span>Open online quotation</span>
                   </a>
 
                   <button
                     onClick={() => handleLoadRequestIntoGenerator(request)}
-                    className="w-full py-2 bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white rounded-lg text-xs font-bold transition-all shadow-md shadow-red-600/20 flex items-center justify-center gap-1.5 uppercase tracking-wider"
+                    className="w-full h-9 bg-[#dc2626] hover:bg-[#b91c1c] text-white rounded-lg text-[13px] font-medium transition-colors flex items-center justify-center gap-1.5"
                   >
-                    <FileText className="w-4 h-4" /> Load into Printable PDF Generator
+                    <FileText className="w-4 h-4" strokeWidth={1.5} />
+                    <span>Load into PDF generator</span>
                   </button>
 
                   <div className="flex gap-2">
                     <select 
                       value={request.status || 'Pending'}
                       onChange={(e) => handleUpdateStatus(request.id, e.target.value)}
-                      className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                      className="flex-1 bg-[#141415] border border-[#ededed]/10 rounded-lg px-3 h-9 text-[13px] text-[#ededed] focus:outline-none focus:border-[#ededed]/30"
                     >
-                      <option value="Pending" className="bg-[#0d0d0e]">Pending</option>
-                      <option value="Contacted" className="bg-[#0d0d0e]">Contacted</option>
-                      <option value="Completed" className="bg-[#0d0d0e]">Completed</option>
+                      <option value="Pending" className="bg-[#19191b]">Pending</option>
+                      <option value="Contacted" className="bg-[#19191b]">Contacted</option>
+                      <option value="Completed" className="bg-[#19191b]">Completed</option>
                     </select>
                     <button 
                       onClick={() => handleDelete(request.id)}
-                      className="p-2 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-lg transition-colors border border-red-500/20"
-                      title="Delete Request"
+                      className="px-3 h-9 bg-[#e5484d]/10 text-[#e5484d] hover:bg-[#e5484d]/20 rounded-lg transition-colors border border-[#e5484d]/20"
+                      title="Delete request"
                     >
-                      <Trash2 className="w-5 h-5" />
+                      <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                     </button>
                   </div>
                 </div>
               </div>
 
               {/* Components List */}
-              <div className="lg:w-2/3 bg-black/20 rounded-xl border border-white/5 p-4">
-                <h4 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Requested Build Configuration</h4>
+              <div className="lg:w-2/3 bg-[#141415] rounded-xl border border-[#ededed]/8 p-5">
+                <h4 className="text-[14px] font-medium text-[#ededed] mb-4">Requested build configuration</h4>
                 <div className="space-y-3">
                   {request.components?.cpu && (
                     <div className="flex justify-between text-sm">
@@ -2644,7 +2643,7 @@ export default function CustomPCRequests() {
                     </div>
                   )}
                   {request.components?.cabinet && (
-                    <div className="flex justify-between text-sm border-b border-white/5 pb-3">
+                    <div className="flex justify-between text-sm border-b border-[#ededed]/8 pb-3">
                       <span className="text-slate-300">Cabinet: <span className="text-white font-medium">{request.components.cabinet.name}</span></span>
                       <span className="text-slate-400">{formatPrice(request.components.cabinet.price)}</span>
                     </div>
@@ -2657,7 +2656,7 @@ export default function CustomPCRequests() {
 
           {/* Bottom Pagination Controls */}
           {totalPages > 1 && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/5 border border-white/10 rounded-2xl p-4 mt-6 text-xs font-bold text-slate-300">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/5 border border-[#ededed]/10 rounded-2xl p-4 mt-6 text-xs font-bold text-slate-300">
               <div>
                 Page <span className="text-white font-extrabold">{currentPage}</span> of <span className="text-white font-extrabold">{totalPages}</span>
               </div>
@@ -2666,7 +2665,7 @@ export default function CustomPCRequests() {
                 <button
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                  className="px-3.5 py-2 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed border border-white/10 rounded-xl transition text-white flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed border border-[#ededed]/10 rounded-xl transition text-white flex items-center gap-1.5 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" /> Previous
                 </button>
@@ -2678,7 +2677,7 @@ export default function CustomPCRequests() {
                     className={`w-8 h-8 rounded-xl border transition cursor-pointer font-bold ${
                       currentPage === pageNum
                         ? 'bg-red-600 border-red-500 text-white font-extrabold shadow-lg shadow-red-600/30'
-                        : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                        : 'bg-white/5 border-[#ededed]/10 text-slate-300 hover:bg-white/10'
                     }`}
                   >
                     {pageNum}
@@ -2688,7 +2687,7 @@ export default function CustomPCRequests() {
                 <button
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                  className="px-3.5 py-2 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed border border-white/10 rounded-xl transition text-white flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed border border-[#ededed]/10 rounded-xl transition text-white flex items-center gap-1.5 cursor-pointer"
                 >
                   Next <ChevronRight className="w-4 h-4" />
                 </button>
@@ -2701,7 +2700,7 @@ export default function CustomPCRequests() {
       {/* --- SAVE BUILD PRESET MODAL --- */}
       {showSaveBuildPresetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-slate-900 border-2 border-amber-500/60 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl relative space-y-4">
+          <div className="bg-slate-900 border-2 border-amber-500/60 rounded-2xl w-full max-w-md p-5 sm:p-6  relative space-y-4">
             <button
               onClick={() => setShowSaveBuildPresetModal(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition cursor-pointer"
@@ -2714,7 +2713,7 @@ export default function CustomPCRequests() {
                 <Save className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-black text-white">Save Custom Build Preset</h3>
+                <h3 className="text-base font-semibold text-white">Save Custom Build Preset</h3>
                 <p className="text-xs text-slate-400">Save current specs for instant 1-click loading</p>
               </div>
             </div>
@@ -2792,7 +2791,7 @@ export default function CustomPCRequests() {
                 type="button"
                 disabled={isSavingBuildPreset || !newBuildPresetName.trim()}
                 onClick={handleSaveCurrentBuildPreset}
-                className="px-5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl text-xs transition flex items-center gap-1.5 shadow-md shadow-amber-500/20 disabled:opacity-50 cursor-pointer"
+                className="px-5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-semibold rounded-xl text-xs transition flex items-center gap-1.5 shadow-md shadow-amber-500/20 disabled:opacity-50 cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 {isSavingBuildPreset ? 'Saving Preset...' : 'Save Preset'}
@@ -2804,7 +2803,7 @@ export default function CustomPCRequests() {
 
       {/* --- BOTTOM-RIGHT TOAST NOTIFICATION --- */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 border-2 border-emerald-500/80 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 animate-bounce-short backdrop-blur-lg">
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 border-2 border-emerald-500/80 text-white px-5 py-3.5 rounded-2xl  flex items-center gap-3 animate-bounce-short backdrop-blur-lg">
           <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
           <span className="text-xs font-bold font-sans tracking-wide">{toastMessage}</span>
           <button onClick={() => setToastMessage(null)} className="text-slate-400 hover:text-white ml-3 p-1">

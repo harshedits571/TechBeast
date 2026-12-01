@@ -66,53 +66,48 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] flex items-center justify-center p-4 relative overflow-hidden font-sans text-slate-300">
-      {/* Background Elements */}
-      <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-purple-600/10 blur-[120px] rounded-full pointer-events-none"></div>
-
-      <div className="w-full max-w-md bg-[#141415]/80 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl relative z-10">
+    <div className="min-h-screen bg-[#141415] flex items-center justify-center p-4 font-sans text-[#ededed]">
+      <div className="w-full max-w-md bg-[#19191b] border border-[#ededed]/8 p-8 rounded-2xl">
         <div className="flex flex-col items-center mb-8">
-          <div className="w-16 h-16 bg-blue-500/10 border border-blue-500/20 rounded-2xl flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(59,130,246,0.15)]">
-            <Shield className="w-8 h-8 text-blue-400" />
+          <div className="w-12 h-12 bg-[#232325] border border-[#ededed]/10 rounded-xl flex items-center justify-center mb-4">
+            <Shield className="w-5 h-5 text-[#dc2626]" strokeWidth={1.5} />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Admin Portal</h1>
-          <p className="text-sm text-slate-500 mt-2">Sign in to access the Tech Beast ecosystem.</p>
+          <h1 className="text-[22px] font-medium tracking-tight text-[#ededed]">Admin portal</h1>
+          <p className="text-[13px] text-[#85858b] mt-1">Sign in to manage Tech Beast Hubli</p>
         </div>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-xl text-sm mb-6 flex items-start gap-3">
-            <div className="mt-0.5">⚠️</div>
-            <div>{error}</div>
+          <div className="bg-[#e5484d]/10 border border-[#e5484d]/20 text-[#e5484d] p-3.5 rounded-lg text-[13px] mb-5">
+            {error}
           </div>
         )}
 
-        <form onSubmit={handleEmailLogin} className="space-y-5">
+        <form onSubmit={handleEmailLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Email Address</label>
+            <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Email</label>
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-black/30 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg h-10 pl-10 pr-3.5 text-[14px] text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25 transition-colors"
                 placeholder="admin@techbeast.com"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Password</label>
+            <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Password</label>
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-black/30 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg h-10 pl-10 pr-3.5 text-[14px] text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25 transition-colors"
                 placeholder="••••••••"
               />
             </div>
@@ -121,18 +116,19 @@ export default function Login() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-900/20 mt-6"
+            className="w-full bg-[#dc2626] hover:bg-[#b91c1c] disabled:opacity-50 disabled:cursor-not-allowed text-white h-10 rounded-lg font-medium text-[14px] flex items-center justify-center gap-2 transition-colors mt-2"
           >
-            {loading ? 'Authenticating...' : 'Sign In'} <ArrowRight className="w-5 h-5" />
+            <span>{loading ? 'Signing in...' : 'Sign in'}</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </form>
 
-        <div className="mt-8 relative">
+        <div className="my-6 relative">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-white/10"></div>
+            <div className="w-full border-t border-[#ededed]/8" />
           </div>
-          <div className="relative flex justify-center text-xs uppercase font-bold tracking-widest">
-            <span className="bg-[#141415] px-4 text-slate-500">Or continue with</span>
+          <div className="relative flex justify-center text-[12px]">
+            <span className="bg-[#19191b] px-3 text-[#85858b]">or</span>
           </div>
         </div>
 
@@ -140,14 +136,14 @@ export default function Login() {
           type="button"
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="w-full mt-6 bg-white/5 hover:bg-white/10 border border-white/10 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-3 transition-all"
+          className="w-full bg-[#232325] hover:bg-[#2c2c2e] border border-[#ededed]/10 text-[#ededed] h-10 rounded-lg font-medium text-[14px] flex items-center justify-center gap-2.5 transition-colors"
         >
-          <Chrome className="w-5 h-5 text-slate-300" />
-          Google Account
+          <Chrome className="w-4 h-4 text-[#a1a1a6]" strokeWidth={1.5} />
+          <span>Continue with Google</span>
         </button>
-        
-        <div className="mt-8 text-center text-xs text-slate-600">
-          Tech Beast Ecosystem v1.0.0 &copy; 2026
+
+        <div className="mt-6 text-center text-[12px] text-[#85858b]">
+          Tech Beast Hubli · &copy; {new Date().getFullYear()}
         </div>
       </div>
     </div>

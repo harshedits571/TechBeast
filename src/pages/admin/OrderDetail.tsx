@@ -126,7 +126,7 @@ export default function OrderDetail() {
   return (
     <div className="space-y-8 max-w-6xl mx-auto pb-20">
       {/* Top Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#0d0d0e] p-6 rounded-2xl border border-white/10 shadow-xl">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#19191b] p-6 rounded-2xl border border-[#ededed]/10 ">
         <div className="flex items-center gap-4">
           <Link to="/admin/orders" className="text-slate-400 hover:text-white transition-colors">
             <ArrowLeft className="w-6 h-6" />
@@ -147,14 +147,14 @@ export default function OrderDetail() {
             onClick={handleWhatsApp}
             disabled={isSharing}
             title="Share PDF via WhatsApp"
-            className="bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors shadow-lg shadow-[#25D366]/20 flex-1 sm:flex-none justify-center"
+            className="bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors  flex-1 sm:flex-none justify-center"
           >
             <MessageCircle className="w-4 h-4 shrink-0" /> <span className="whitespace-nowrap">{isSharing ? 'Sharing...' : 'WhatsApp'}</span>
           </button>
           <button 
             onClick={() => setIsEmailModalOpen(true)}
             title="Send Invoice via Email"
-            className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors shadow-lg shadow-purple-600/20 flex-1 sm:flex-none justify-center"
+            className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors  flex-1 sm:flex-none justify-center"
           >
             <Mail className="w-4 h-4 shrink-0" /> <span className="whitespace-nowrap">Email Invoice</span>
           </button>
@@ -162,7 +162,7 @@ export default function OrderDetail() {
             <Link 
               to={`/admin/offline-sale/edit/${order.id}`}
               title="Edit Invoice"
-              className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-lg shadow-blue-500/20 flex-1 sm:flex-none"
+              className="flex items-center justify-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-lg shadow-blue-500/20 flex-1 sm:flex-none"
             >
               <Edit className="w-4 h-4 shrink-0" /> <span className="whitespace-nowrap">Edit</span>
             </Link>
@@ -192,8 +192,8 @@ export default function OrderDetail() {
         
         {/* Left Column: Items */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-[#141415] rounded-2xl border border-white/5 shadow-2xl overflow-hidden">
-            <div className="p-6 border-b border-white/5">
+          <div className="bg-[#141415] rounded-2xl border border-[#ededed]/8  overflow-hidden">
+            <div className="p-6 border-b border-[#ededed]/8">
               <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400 flex items-center gap-2">
                 <Package className="w-4 h-4" /> Order Items
               </h2>
@@ -234,7 +234,7 @@ export default function OrderDetail() {
               )}
             </div>
 
-            <div className="p-6 bg-[#0d0d0e] border-t border-white/5">
+            <div className="p-6 bg-[#19191b] border-t border-[#ededed]/8">
               <div className="w-64 ml-auto space-y-3">
                 <div className="flex justify-between text-sm text-slate-400">
                   <span>Subtotal</span>
@@ -246,7 +246,7 @@ export default function OrderDetail() {
                     <span className="font-bold">- ₹{discount.toLocaleString()}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-lg font-bold text-white pt-3 border-t border-white/10">
+                <div className="flex justify-between text-lg font-bold text-white pt-3 border-t border-[#ededed]/10">
                   <span>Total</span>
                   <span>₹{Number(order.totalAmount || 0).toLocaleString()}</span>
                 </div>
@@ -258,7 +258,7 @@ export default function OrderDetail() {
         {/* Right Column: Customer & Delivery Info */}
         <div className="space-y-6">
           
-          <div className="bg-[#141415] rounded-2xl border border-white/5 shadow-2xl p-6">
+          <div className="bg-[#141415] rounded-2xl border border-[#ededed]/8  p-6">
             <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
               <User className="w-4 h-4" /> Customer Details
             </h2>
@@ -277,14 +277,14 @@ export default function OrderDetail() {
             </div>
           </div>
 
-          <div className="bg-[#141415] rounded-2xl border border-white/5 shadow-2xl p-6">
+          <div className="bg-[#141415] rounded-2xl border border-[#ededed]/8  p-6">
             <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
               <Truck className="w-4 h-4" /> Delivery Details
             </h2>
             <div className="space-y-4">
               <div>
                 <p className="text-xs text-slate-500 uppercase tracking-widest font-bold mb-1">Method</p>
-                <div className="inline-block px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-sm font-bold text-white mt-1">
+                <div className="inline-block px-3 py-1 bg-white/5 border border-[#ededed]/10 rounded-lg text-sm font-bold text-white mt-1">
                   {order.deliveryType || 'Standard Shipping'}
                 </div>
               </div>

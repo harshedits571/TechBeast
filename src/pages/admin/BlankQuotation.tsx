@@ -96,7 +96,7 @@ export default function BlankQuotation() {
       {/* =========================================================================
           TOP TOOLBAR & CONTROLS (STRICTLY HIDDEN ON PRINT)
          ========================================================================= */}
-      <div className="print:hidden border-b border-slate-800 bg-slate-900/95 sticky top-0 z-40 backdrop-blur-md px-4 py-3.5 shadow-xl">
+      <div className="print:hidden border-b border-slate-800 bg-slate-900/95 sticky top-0 z-40 backdrop-blur-md px-4 py-3.5 ">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           
           <div className="flex items-center gap-3">
@@ -319,7 +319,7 @@ export default function BlankQuotation() {
         
         <div 
           id="printable-blank-quotation"
-          className={`bg-white text-slate-900 w-full max-w-[210mm] shadow-2xl rounded-2xl print:rounded-none print:shadow-none p-5 sm:p-6 print:p-0 print:m-0 border border-slate-300 print:border-none transition-all print:overflow-visible ${
+          className={`bg-white text-slate-900 w-full max-w-[210mm]  rounded-2xl print:rounded-none print:shadow-none p-5 sm:p-6 print:p-0 print:m-0 border border-slate-300 print:border-none transition-all print:overflow-visible ${
             printMode === 'mono' ? 'print-mono' : 'print-color'
           }`}
           style={{
@@ -343,16 +343,16 @@ export default function BlankQuotation() {
               )}
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="font-heading text-xl font-black text-slate-900 tracking-tight leading-none uppercase">
+                  <h1 className="font-heading text-xl font-semibold text-slate-900 tracking-tight leading-none uppercase">
                     {storeName}
                   </h1>
                   {coBrand && (
-                    <span className="text-base font-black text-red-600 tracking-tight leading-none uppercase flex items-center gap-1.5">
+                    <span className="text-base font-semibold text-red-600 tracking-tight leading-none uppercase flex items-center gap-1.5">
                       <span className="text-slate-300 font-normal">|</span>
                       {coBrand}
                     </span>
                   )}
-                  <span className={`text-[8.5px] font-black uppercase px-2 py-0.5 rounded tracking-wider ${
+                  <span className={`text-[8.5px] font-semibold uppercase px-2 py-0.5 rounded tracking-wider ${
                     printMode === 'color' ? 'bg-red-600 text-white' : 'bg-slate-900 text-white'
                   }`}>
                     OFFICIAL QUOTATION
@@ -375,15 +375,15 @@ export default function BlankQuotation() {
               <div className={`border-2 py-1.5 px-3 rounded-lg text-center min-w-[130px] ${
                 printMode === 'color' ? 'border-red-600 bg-red-50/50' : 'border-slate-800 bg-slate-50'
               }`}>
-                <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest block leading-none mb-0.5">
+                <span className="text-[8px] font-semibold text-slate-500 uppercase tracking-widest block leading-none mb-0.5">
                   Estimate / Quote No.
                 </span>
-                <span className="text-xs font-mono font-black text-slate-900 block border-b border-dashed border-slate-400 pb-0.5">
+                <span className="text-xs font-mono font-semibold text-slate-900 block border-b border-dashed border-slate-400 pb-0.5">
                   {quotePrefix}-2026-______
                 </span>
                 <div className="mt-1 flex items-center justify-between text-[8px] font-bold text-slate-600 leading-none">
                   <span>VALIDITY:</span>
-                  <span className="font-black text-slate-900">{validityDays} DAYS</span>
+                  <span className="font-semibold text-slate-900">{validityDays} DAYS</span>
                 </div>
               </div>
             </div>
@@ -470,7 +470,7 @@ export default function BlankQuotation() {
               <thead>
                 <tr className={`${
                   printMode === 'color' ? 'bg-slate-900 text-white' : 'bg-slate-900 text-white'
-                } font-black uppercase text-[9.5px] border-b border-slate-900`}>
+                } font-semibold uppercase text-[9.5px] border-b border-slate-900`}>
                   <th className="py-1.5 px-2 w-8 text-center border-r border-slate-700">#</th>
                   <th className="py-1.5 px-2.5 w-44 border-r border-slate-700">Component Category</th>
                   <th className="py-1.5 px-3 border-r border-slate-700">Exact Model / Specification (Write Below)</th>
@@ -490,7 +490,7 @@ export default function BlankQuotation() {
 
                     {/* Pre-printed Category */}
                     <td className="py-1.5 px-2.5 border-r border-slate-200 align-middle">
-                      <span className={`font-black text-[11px] block leading-tight ${
+                      <span className={`font-semibold text-[11px] block leading-tight ${
                         printMode === 'color' ? 'text-slate-900' : 'text-black'
                       }`}>
                         {item.category}
@@ -558,7 +558,7 @@ export default function BlankQuotation() {
                   </p>
                 </div>
               </div>
-              <span className={`text-[9px] font-black uppercase px-2.5 py-1 rounded shrink-0 tracking-wider ${
+              <span className={`text-[9px] font-semibold uppercase px-2.5 py-1 rounded shrink-0 tracking-wider ${
                 printMode === 'color' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'
               }`}>
                 FREE INCLUDED
@@ -659,13 +659,13 @@ export default function BlankQuotation() {
                 <div className={`border-t-2 pt-1.5 pb-0.5 flex justify-between items-baseline ${
                   printMode === 'color' ? 'border-red-600' : 'border-slate-900'
                 }`}>
-                  <span className="text-xs font-black uppercase text-slate-900">
+                  <span className="text-xs font-semibold uppercase text-slate-900">
                     Grand Net Total:
                   </span>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-sm font-black text-slate-900 font-sans">₹</span>
-                    <span className="w-28 border-b-2 border-solid border-slate-900 h-5 inline-block font-mono font-black text-base text-right pr-0.5"></span>
-                    <span className="text-xs font-black font-sans">/-</span>
+                    <span className="text-sm font-semibold text-slate-900 font-sans">₹</span>
+                    <span className="w-28 border-b-2 border-solid border-slate-900 h-5 inline-block font-mono font-semibold text-base text-right pr-0.5"></span>
+                    <span className="text-xs font-semibold font-sans">/-</span>
                   </div>
                 </div>
 
@@ -709,7 +709,7 @@ export default function BlankQuotation() {
               <div className="h-10 border border-dashed border-slate-300 rounded mb-1 w-48 flex items-center justify-center bg-slate-50/50">
                 <span className="text-[8.5px] text-slate-400 uppercase tracking-widest font-mono">[ OFFICIAL STORE STAMP ]</span>
               </div>
-              <p className="text-[9.5px] font-black text-slate-900 uppercase leading-none">Authorized Signatory</p>
+              <p className="text-[9.5px] font-semibold text-slate-900 uppercase leading-none">Authorized Signatory</p>
               <p className="text-[8.5px] font-bold text-red-600 uppercase leading-none mt-0.5">
                 {storeName} {coBrand ? `(${coBrand} Hubballi)` : ''}
               </p>

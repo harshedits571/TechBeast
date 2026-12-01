@@ -71,44 +71,42 @@ export default function SitemapPage() {
 
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Header */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm space-y-3">
-          <div className="inline-flex items-center gap-2 bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" /> Website Directory
-          </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+        <div className="bg-white border border-[#171717]/8 rounded-2xl p-8 space-y-2">
+          <div className="text-[13px] font-medium text-[#737373]">Directory</div>
+          <h1 className="text-[28px] font-medium text-[#171717] tracking-tight">
             Tech Beast Site Map
           </h1>
-          <p className="text-sm text-slate-500 max-w-2xl leading-relaxed">
-            Easily navigate and explore all sections of Tech Beast Hubli — including custom PC builders, prebuilt gaming desktops, repair services, and legal documentation.
+          <p className="text-[14px] text-[#525252] max-w-2xl leading-relaxed">
+            Browse all sections of Tech Beast Hubli, including custom PC builders, prebuilt desktops, repair services, and store policies.
           </p>
         </div>
 
         {/* Directory Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {sitemapSections.map((section, idx) => {
             const Icon = section.icon;
             return (
-              <div key={idx} className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-5">
-                <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                  <div className="bg-purple-600 text-white p-2.5 rounded-2xl shadow-sm">
-                    <Icon className="w-5 h-5" />
+              <div key={idx} className="bg-white border border-[#171717]/8 rounded-2xl p-6 space-y-4">
+                <div className="flex items-center gap-3 border-b border-[#171717]/8 pb-4">
+                  <div className="bg-[#f4f4f5] text-[#171717] p-2 rounded-lg">
+                    <Icon className="w-4 h-4" strokeWidth={1.5} />
                   </div>
-                  <h2 className="text-lg font-extrabold text-slate-900">{section.title}</h2>
+                  <h2 className="text-[16px] font-medium text-[#171717]">{section.title}</h2>
                 </div>
 
-                <ul className="space-y-3">
+                <ul className="space-y-1.5">
                   {section.links.map((link, lIdx) => (
                     <li key={lIdx}>
                       <Link
                         to={link.path}
-                        className="group flex items-start justify-between p-3 rounded-2xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all"
+                        className="group flex items-start justify-between p-3 rounded-xl hover:bg-[#fafafa] border border-transparent hover:border-[#171717]/8 transition-colors"
                       >
                         <div>
-                          <div className="text-sm font-bold text-slate-900 group-hover:text-purple-700 transition-colors flex items-center gap-1.5">
+                          <div className="text-[14px] font-medium text-[#171717] group-hover:text-[#dc2626] transition-colors flex items-center gap-1.5">
                             {link.name}
-                            <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                            <ChevronRight className="w-3.5 h-3.5 text-[#737373]" strokeWidth={1.5} />
                           </div>
-                          <p className="text-xs text-slate-400 mt-0.5">{link.desc}</p>
+                          <p className="text-[12px] text-[#737373] mt-0.5">{link.desc}</p>
                         </div>
                       </Link>
                     </li>
@@ -120,23 +118,23 @@ export default function SitemapPage() {
         </div>
 
         {/* Store Location Banner */}
-        <div className="bg-slate-900 text-white rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="space-y-2">
-            <h3 className="text-lg font-bold flex items-center gap-2">
-              <MapPin className="w-5 h-5 text-purple-400" /> Visit Tech Beast Store in Hubli
+        <div className="bg-[#141415] text-[#ededed] border border-[#ededed]/10 rounded-2xl p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <h3 className="text-[16px] font-medium flex items-center gap-2 text-white">
+              <MapPin className="w-4 h-4 text-[#dc2626]" strokeWidth={1.5} />
+              <span>Visit Tech Beast in Hubli</span>
             </h3>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Ground Floor, Shinde Complex, No.183 C Block, Hubballi, Karnataka 580029 • Phone: +91 95352 25266
+            <p className="text-[13px] text-[#a1a1a6] leading-relaxed">
+              Ground Floor, Shinde Complex, No.183 C Block, Hubballi, Karnataka 580029 · +91 95352 25266
             </p>
           </div>
           <Link
             to="/services"
-            className="shrink-0 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-6 py-3 rounded-xl uppercase tracking-wider transition-all shadow-md"
+            className="shrink-0 bg-[#dc2626] hover:bg-[#b91c1c] text-white text-[13px] font-medium px-5 h-10 rounded-lg inline-flex items-center transition-colors"
           >
-            Contact & Location
+            Contact & location
           </Link>
         </div>
-
       </div>
     </div>
   );

@@ -278,147 +278,347 @@ export default function CustomerDetail() {
 
   if (!customer) {
     return (
-      <div className="p-8 text-center text-white bg-[#0d0d0e] rounded-2xl border border-white/10 max-w-xl mx-auto mt-12 space-y-4">
-        <h2 className="text-xl font-bold">Customer Profile Not Found</h2>
-        <p className="text-sm text-slate-400">Could not find record for this customer.</p>
-        <button onClick={() => navigate('/admin/orders')} className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl text-sm font-bold">
-          Back to Orders
+      <div className="p-8 text-center text-[#ededed] bg-[#19191b] rounded-xl border border-[#ededed]/8 max-w-xl mx-auto mt-12 space-y-4">
+        <h2 className="text-[20px] font-medium">Customer profile not found</h2>
+        <p className="text-[14px] text-[#85858b]">Could not find a record for this customer.</p>
+        <button
+          onClick={() => navigate('/admin/customers')}
+          className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-5 h-10 rounded-lg text-[13px] font-medium transition-colors"
+        >
+          Back to customers
         </button>
       </div>
     );
   }
 
+  const totalSpent = orders.reduce((sum, o) => sum + Number(o.totalAmount || o.total || 0), 0);
+  const cleanPhoneForWa = customer.phone ? customer.phone.replace(/\D/g, '').slice(-10) : '';
+
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="max-w-7xl mx-auto space-y-6 text-[#ededed] pb-16">
       {/* Header */}
-      <div className="flex items-center justify-between print:hidden">
-        <div className="flex items-center gap-4">
-          <button onClick={() => navigate('/admin/customers')} className="text-slate-500 hover:text-white transition-colors">
-            <ArrowLeft className="h-6 w-6" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
+        <div className="space-y-1">
+          <button
+            onClick={() => navigate('/admin/customers')}
+            className="text-[#a1a1a6] hover:text-[#ededed] inline-flex items-center gap-1.5 text-[13px] font-medium transition-colors mb-1"
+          >
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+            <span>Back to customers</span>
           </button>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-3">
-              Customer Details
-            </h1>
-          </div>
+          <h1 className="text-[28px] font-medium tracking-tight text-[#ededed]">
+            {customer.name || 'Customer'}
+          </h1>
+          <p className="text-[13px] text-[#85858b]">
+            Customer since {customer.createdAt ? safeFormatDate(customer.createdAt) : '—'}
+          </p>
         </div>
-        <div className="flex gap-3">
-          <button className="px-5 py-2 text-xs font-bold text-red-400 bg-red-500/10 border border-red-500/20 rounded-full hover:bg-red-500/20 transition-all uppercase tracking-wider flex items-center gap-2">
-            <Trash2 className="h-4 w-4" />
-            Delete Customer
-          </button>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {customer.phone && (
+            <a
+              href={`tel:${customer.phone}`}
+              className="px-4 h-10 text-[13px] font-medium text-[#ededed] bg-[#19191b] border border-[#ededed]/10 rounded-lg hover:bg-[#232325] transition-colors inline-flex items-center gap-2"
+            >
+              <Phone className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+              <span>Call</span>
+            </a>
+          )}
+          {cleanPhoneForWa && (
+            <a
+              href={`https://wa.me/91${cleanPhoneForWa}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 h-10 text-[13px] font-medium text-white bg-[#16a34a] hover:bg-[#15803d] rounded-lg transition-colors inline-flex items-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+              <span>WhatsApp</span>
+            </a>
+          )}
+          <Link
+            to="/admin/repairs/new"
+            className="px-4 h-10 text-[13px] font-medium text-white bg-[#dc2626] hover:bg-[#b91c1c] rounded-lg transition-colors inline-flex items-center gap-2"
+          >
+            <Wrench className="w-4 h-4" strokeWidth={1.5} />
+            <span>New repair</span>
+          </Link>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 print:hidden">
-        
-        {/* LEFT COLUMN: Profile & Notes */}
-        <div className="space-y-8">
-          
-          {/* Profile Card */}
-          <div className="bg-[#0d0d0e] rounded-3xl border border-white/10 p-8 shadow-2xl flex flex-col items-center text-center">
-            <div className="w-24 h-24 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-3xl uppercase border-4 border-[#0a0a0b] shadow-[0_0_20px_rgba(59,130,246,0.3)] mb-4">
-              {customer.name?.substring(0,2)}
-            </div>
-            <h2 className="text-xl font-bold text-white mb-1">{customer.name}</h2>
-            <p className="text-xs text-slate-500 uppercase tracking-widest font-bold mb-6">
-              Joined {customer.createdAt ? format(new Date(customer.createdAt), 'MMM d, yyyy') : 'N/A'}
-            </p>
-            
-            <div className="w-full grid grid-cols-3 gap-2 px-3 py-4 bg-white/5 rounded-2xl border border-white/5 text-center">
-              <div>
-                <div className="text-xl font-bold text-white">{orders.length}</div>
-                <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-1">Orders</div>
-              </div>
-              <div className="border-x border-white/10">
-                <div className="text-xl font-bold text-white">{repairs.length}</div>
-                <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-1">Repairs</div>
-              </div>
-              <div>
-                <div className="text-xl font-bold text-emerald-400">{viewedProducts.length}</div>
-                <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-1">Views</div>
-              </div>
-            </div>
+      {/* Quick Summary Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 print:hidden">
+        <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 p-5">
+          <div className="text-[13px] text-[#85858b]">Total orders</div>
+          <div className="text-[26px] font-mono font-medium text-[#ededed] mt-1 tabular-nums">{orders.length}</div>
+        </div>
+        <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 p-5">
+          <div className="text-[13px] text-[#85858b]">Repair tickets</div>
+          <div className="text-[26px] font-mono font-medium text-[#ededed] mt-1 tabular-nums">{repairs.length}</div>
+        </div>
+        <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 p-5">
+          <div className="text-[13px] text-[#85858b]">Total spent</div>
+          <div className="text-[26px] font-mono font-medium text-[#4cc38a] mt-1 tabular-nums">
+            ₹{totalSpent.toLocaleString('en-IN')}
           </div>
+        </div>
+        <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 p-5">
+          <div className="text-[13px] text-[#85858b]">Products viewed</div>
+          <div className="text-[26px] font-mono font-medium text-[#ededed] mt-1 tabular-nums">
+            {viewedProducts.length}
+          </div>
+        </div>
+      </div>
 
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 print:hidden">
+        {/* LEFT COLUMN: Contact & Staff Notes */}
+        <div className="space-y-6">
           {/* Contact & Address */}
-          <div className="bg-[#0d0d0e] rounded-3xl border border-white/10 p-8 shadow-2xl space-y-6">
-            <h3 className="text-sm font-bold text-white uppercase tracking-widest border-b border-white/5 pb-4">Contact Info</h3>
-            <div className="space-y-4">
-              <div className="flex items-start gap-4 text-sm">
-                <Mail className="h-5 w-5 text-slate-500 shrink-0" />
+          <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 p-6 space-y-5">
+            <h2 className="text-[16px] font-medium text-[#ededed] border-b border-[#ededed]/8 pb-3">
+              Contact details
+            </h2>
+            <div className="space-y-4 text-[14px]">
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 text-[#85858b] shrink-0 mt-1" strokeWidth={1.5} />
                 <div>
-                  <div className="font-bold text-slate-300">Email Address</div>
-                  <div className="text-blue-400 mt-1">{customer.email || 'Not provided'}</div>
+                  <div className="text-[12px] text-[#85858b]">Phone number</div>
+                  {customer.phone ? (
+                    <a href={`tel:${customer.phone}`} className="text-[#ededed] font-mono tabular-nums hover:text-[#dc2626] mt-0.5 block">
+                      {customer.phone}
+                    </a>
+                  ) : (
+                    <div className="text-[#85858b] mt-0.5">Not provided</div>
+                  )}
                 </div>
               </div>
-              <div className="flex items-start gap-4 text-sm">
-                <Phone className="h-5 w-5 text-slate-500 shrink-0" />
+
+              <div className="flex items-start gap-3">
+                <Mail className="w-4 h-4 text-[#85858b] shrink-0 mt-1" strokeWidth={1.5} />
                 <div>
-                  <div className="font-bold text-slate-300">Phone Number</div>
-                  <div className="text-slate-400 mt-1">{customer.phone || 'Not provided'}</div>
+                  <div className="text-[12px] text-[#85858b]">Email address</div>
+                  {customer.email ? (
+                    <a href={`mailto:${customer.email}`} className="text-[#ededed] hover:text-[#dc2626] mt-0.5 block break-all">
+                      {customer.email}
+                    </a>
+                  ) : (
+                    <div className="text-[#85858b] mt-0.5">Not provided</div>
+                  )}
                 </div>
               </div>
-              <div className="flex items-start gap-4 text-sm">
-                <MapPin className="h-5 w-5 text-slate-500 shrink-0" />
+
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[#85858b] shrink-0 mt-1" strokeWidth={1.5} />
                 <div>
-                  <div className="font-bold text-slate-300">Default Address</div>
-                  <div className="text-slate-400 mt-1 leading-relaxed">
-                    {customer.address ? customer.address : 'No address provided'}
-                    <br />
-                    {customer.city ? customer.city : ''}
+                  <div className="text-[12px] text-[#85858b]">Address</div>
+                  <div className="text-[#a1a1a6] mt-0.5 leading-relaxed">
+                    {customer.address || 'No address saved'}
+                    {customer.city ? `, ${customer.city}` : ''}
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Notes on Customer */}
-          <div className="bg-[#0d0d0e] rounded-3xl border border-white/10 p-8 shadow-2xl flex flex-col h-[500px]">
-            <h3 className="text-sm font-bold text-white uppercase tracking-widest border-b border-white/5 pb-4 mb-4">Notes on Customer</h3>
-            
-            <form onSubmit={handleAddNote} className="mb-6">
-              <textarea 
+          {/* Staff Notes */}
+          <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 p-6 flex flex-col">
+            <h2 className="text-[16px] font-medium text-[#ededed] border-b border-[#ededed]/8 pb-3 mb-4">
+              Staff notes
+            </h2>
+
+            <form onSubmit={handleAddNote} className="mb-5">
+              <textarea
                 value={newNote}
                 onChange={(e) => setNewNote(e.target.value)}
-                rows={3} 
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all resize-none" 
-                placeholder="Type an internal note about this customer..."
-              ></textarea>
-              <button type="submit" disabled={!newNote.trim()} className="mt-3 w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white py-2 rounded-xl text-xs font-bold transition-all uppercase tracking-wider">
-                Add Note
+                rows={3}
+                className="w-full bg-[#141415] border border-[#ededed]/12 rounded-lg p-3.5 text-[14px] text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/30 resize-none"
+                placeholder="Write a note about this customer (e.g. prefers Dell laptops)..."
+              />
+              <button
+                type="submit"
+                disabled={!newNote.trim()}
+                className="mt-2.5 w-full bg-[#232325] hover:bg-[#2c2c2e] border border-[#ededed]/10 disabled:opacity-40 text-[#ededed] h-10 rounded-lg text-[13px] font-medium transition-colors"
+              >
+                Save note
               </button>
             </form>
 
-            <div className="flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-2">
-              {(!customer.notes || customer.notes.length === 0) ? (
-                <div className="text-center text-sm text-slate-500 mt-10">No notes found for this customer.</div>
+            <div className="space-y-3 max-h-[320px] overflow-y-auto pr-1">
+              {!customer.notes || customer.notes.length === 0 ? (
+                <div className="text-center text-[13px] text-[#85858b] py-6">
+                  No notes saved yet
+                </div>
               ) : (
                 [...customer.notes].reverse().map((note: any, idx: number) => (
-                  <div key={idx} className="bg-white/5 p-4 rounded-2xl border border-white/5">
-                    <p className="text-sm text-slate-300 leading-relaxed mb-3">{note.text}</p>
-                    <div className="flex justify-between items-center text-[10px] text-slate-500 uppercase tracking-widest font-bold">
+                  <div key={idx} className="bg-[#141415] p-3.5 rounded-lg border border-[#ededed]/8">
+                    <p className="text-[13px] text-[#ededed] leading-relaxed mb-2">{note.text}</p>
+                    <div className="flex justify-between items-center text-[11px] text-[#85858b] font-mono">
                       <span>{note.author}</span>
-                      <span>{format(new Date(note.date), 'MMM d, yyyy h:mm a')}</span>
+                      <span>{format(new Date(note.date), 'MMM d, yyyy')}</span>
                     </div>
                   </div>
                 ))
               )}
             </div>
           </div>
-
         </div>
 
-        {/* RIGHT COLUMN: History (Viewed Products, Orders & Repairs) */}
-        <div className="lg:col-span-2 space-y-8">
-          
-          {/* Products Viewed & Browsing Lead History */}
-          <div className="bg-[#0d0d0e] rounded-3xl border border-white/10 shadow-2xl overflow-hidden flex flex-col">
-            <div className="p-6 border-b border-white/5 flex justify-between items-center bg-white/5">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Eye className="h-5 w-5 text-emerald-400" />
-                Products Viewed & Online Interest ({viewedProducts.length})
+        {/* RIGHT COLUMN: Orders, Repairs, Viewed Products */}
+        <div className="lg:col-span-2 space-y-6">
+          {/* 1. Orders & Invoices */}
+          <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-[#ededed]/8 flex justify-between items-center">
+              <h2 className="text-[16px] font-medium text-[#ededed] flex items-center gap-2">
+                <ShoppingCart className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+                <span>Orders & invoices ({orders.length})</span>
               </h2>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="text-left text-[13px] text-[#85858b] border-b border-[#ededed]/8">
+                    <th className="px-5 py-3.5 font-medium">Order</th>
+                    <th className="px-5 py-3.5 font-medium">Amount</th>
+                    <th className="px-5 py-3.5 font-medium">Payment</th>
+                    <th className="px-5 py-3.5 font-medium">Status</th>
+                    <th className="px-5 py-3.5 font-medium text-right">Date</th>
+                    <th className="px-5 py-3.5 font-medium text-right">Invoice</th>
+                  </tr>
+                </thead>
+                <tbody className="text-[14px]">
+                  {orders.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="px-5 py-8 text-center text-[#85858b] text-[13px]">
+                        No orders found for this customer
+                      </td>
+                    </tr>
+                  ) : (
+                    orders.map((order) => (
+                      <tr key={order.id} className="border-t border-[#ededed]/6 hover:bg-[#232325]/60 transition-colors">
+                        <td className="px-5 py-3.5 whitespace-nowrap font-mono text-[13px] text-[#ededed] tabular-nums">
+                          {order.orderNumber || `ORD-${order.id.slice(0, 4).toUpperCase()}`}
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap font-mono font-medium text-[#ededed] tabular-nums">
+                          ₹{Number(order.totalAmount || order.total || 0).toLocaleString('en-IN')}
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <span className="px-2 py-0.5 text-[12px] rounded bg-[#4cc38a]/10 text-[#4cc38a] border border-[#4cc38a]/20">
+                            {order.paymentStatus || 'Paid'}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <span className="px-2 py-0.5 text-[12px] rounded bg-[#232325] text-[#ededed] border border-[#ededed]/10">
+                            {order.fulfillmentStatus || 'Fulfilled'}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap text-right text-[13px] font-mono text-[#85858b] tabular-nums">
+                          {safeFormatDate(order.createdAt)}
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap text-right">
+                          <button
+                            onClick={() => setSelectedInvoice(order)}
+                            className="px-3 h-8 bg-[#232325] hover:bg-[#2c2c2e] border border-[#ededed]/10 text-[#ededed] rounded-lg text-[12px] font-medium inline-flex items-center gap-1.5 transition-colors"
+                          >
+                            <FileText className="w-3.5 h-3.5 text-[#85858b]" strokeWidth={1.5} />
+                            <span>Invoice</span>
+                          </button>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 2. Repair History */}
+          <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-[#ededed]/8 flex justify-between items-center">
+              <h2 className="text-[16px] font-medium text-[#ededed] flex items-center gap-2">
+                <Wrench className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+                <span>Repair history ({repairs.length})</span>
+              </h2>
+              <Link
+                to="/admin/repairs/new"
+                className="px-3.5 h-8 text-[12px] font-medium text-white bg-[#dc2626] hover:bg-[#b91c1c] rounded-lg transition-colors inline-flex items-center"
+              >
+                New repair
+              </Link>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="text-left text-[13px] text-[#85858b] border-b border-[#ededed]/8">
+                    <th className="px-5 py-3.5 font-medium">Ticket</th>
+                    <th className="px-5 py-3.5 font-medium">Device & issue</th>
+                    <th className="px-5 py-3.5 font-medium">Status</th>
+                    <th className="px-5 py-3.5 font-medium text-right">Estimate</th>
+                    <th className="px-5 py-3.5 font-medium text-right">Date</th>
+                  </tr>
+                </thead>
+                <tbody className="text-[14px]">
+                  {repairs.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="px-5 py-8 text-center text-[#85858b] text-[13px]">
+                        No repair tickets found for this customer
+                      </td>
+                    </tr>
+                  ) : (
+                    repairs.map((repair) => (
+                      <tr
+                        key={repair.id}
+                        onClick={() => navigate(`/admin/repairs/${repair.id}`)}
+                        className="border-t border-[#ededed]/6 hover:bg-[#232325] transition-colors cursor-pointer"
+                      >
+                        <td className="px-5 py-3.5 whitespace-nowrap font-mono text-[13px] text-[#ededed] tabular-nums">
+                          {repair.ticketNumber || `REP-${repair.id.slice(0, 4).toUpperCase()}`}
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <div className="font-medium text-[#ededed]">
+                            {repair.deviceType} {repair.brand}
+                          </div>
+                          <div className="text-[12px] text-[#85858b] truncate max-w-[240px] mt-0.5">
+                            {repair.issue}
+                          </div>
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <span
+                            className={`px-2 py-0.5 text-[12px] rounded border ${
+                              repair.status === 'Completed' || repair.status === 'Ready for Delivery'
+                                ? 'bg-[#4cc38a]/10 text-[#4cc38a] border-[#4cc38a]/20'
+                                : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                            }`}
+                          >
+                            {repair.status || 'Pending'}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap text-right font-mono font-medium text-[#ededed] tabular-nums">
+                          ₹{Number(repair.estimatedCost || 0).toLocaleString('en-IN')}
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap text-right text-[13px] font-mono text-[#85858b] tabular-nums">
+                          {safeFormatDate(repair.createdAt)}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 3. Products Viewed Online */}
+          <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-[#ededed]/8 flex flex-wrap justify-between items-center gap-3">
+              <div>
+                <h2 className="text-[16px] font-medium text-[#ededed] flex items-center gap-2">
+                  <Eye className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+                  <span>Products viewed on website ({viewedProducts.length})</span>
+                </h2>
+                <p className="text-[12px] text-[#85858b] mt-0.5">
+                  Items this customer looked at while signed in.
+                </p>
+              </div>
               {customer.phone && viewedProducts.length > 0 && (
                 <a
                   href={generateWhatsAppInquiryUrl(
@@ -430,81 +630,66 @@ export default function CustomerDetail() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-1.5 text-xs font-bold text-white bg-[#25D366] hover:bg-[#128C7E] rounded-full transition-all uppercase tracking-wider flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 h-9 text-[13px] font-medium text-white bg-[#16a34a] hover:bg-[#15803d] rounded-lg transition-colors inline-flex items-center gap-1.5"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  Inquire on WhatsApp
+                  <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Follow up on WhatsApp</span>
                 </a>
               )}
             </div>
 
-            <div className="p-6">
+            <div className="p-5">
               {viewedProducts.length === 0 ? (
-                <div className="text-center py-8 text-slate-500 text-sm">
-                  No browsing history or product views recorded for this customer yet.
+                <div className="text-center py-6 text-[#85858b] text-[13px]">
+                  No website product views recorded yet
                 </div>
               ) : (
-                <div className="overflow-x-auto border border-white/10 rounded-2xl bg-white/[0.02]">
-                  <table className="w-full text-left border-collapse text-xs">
+                <div className="overflow-x-auto border border-[#ededed]/8 rounded-xl bg-[#141415]">
+                  <table className="w-full text-left border-collapse text-[13px]">
                     <thead>
-                      <tr className="border-b border-white/5 bg-white/5 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
-                        <th className="p-3 pl-4">Product Details</th>
-                        <th className="p-3">Category</th>
-                        <th className="p-3">Price</th>
-                        <th className="p-3 text-center">View Count</th>
-                        <th className="p-3">Last Viewed</th>
-                        <th className="p-3 pr-4 text-right">Inquiry</th>
+                      <tr className="border-b border-[#ededed]/8 text-[#85858b] font-medium">
+                        <th className="p-3.5">Product</th>
+                        <th className="p-3.5">Category</th>
+                        <th className="p-3.5">Price</th>
+                        <th className="p-3.5 text-center">Views</th>
+                        <th className="p-3.5">Last viewed</th>
+                        <th className="p-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-[#ededed]/6">
                       {viewedProducts.map((prod, idx) => (
-                        <tr key={idx} className="hover:bg-white/5 transition-colors group">
-                          {/* Product */}
-                          <td className="p-3 pl-4">
+                        <tr key={idx} className="hover:bg-[#19191b] transition-colors">
+                          <td className="p-3.5">
                             <div className="flex items-center gap-3">
                               {prod.imageUrl ? (
-                                <img 
-                                  src={prod.imageUrl} 
-                                  alt={prod.title} 
-                                  className="w-8 h-8 object-contain rounded bg-white/10 p-0.5 shrink-0" 
+                                <img
+                                  src={prod.imageUrl}
+                                  alt={prod.title}
+                                  className="w-9 h-9 object-contain rounded-lg bg-white p-0.5 shrink-0"
                                 />
                               ) : (
-                                <div className="w-8 h-8 rounded bg-slate-800 flex items-center justify-center shrink-0 text-slate-500">
-                                  <Laptop className="w-4 h-4" />
+                                <div className="w-9 h-9 rounded-lg bg-[#232325] flex items-center justify-center shrink-0 text-[#85858b]">
+                                  <Laptop className="w-4 h-4" strokeWidth={1.5} />
                                 </div>
                               )}
-                              <div className="font-bold text-slate-200 group-hover:text-blue-400 transition-colors line-clamp-1 max-w-[200px]">
+                              <div className="font-medium text-[#ededed] line-clamp-1 max-w-[200px]">
                                 {prod.title}
                               </div>
                             </div>
                           </td>
-
-                          {/* Category */}
-                          <td className="p-3 whitespace-nowrap">
-                            <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 uppercase tracking-widest">
-                              {prod.category || 'Product'}
-                            </span>
+                          <td className="p-3.5 whitespace-nowrap text-[#a1a1a6]">
+                            {prod.category || 'Product'}
                           </td>
-
-                          {/* Price */}
-                          <td className="p-3 whitespace-nowrap font-extrabold text-emerald-400">
+                          <td className="p-3.5 whitespace-nowrap font-mono font-medium text-[#ededed] tabular-nums">
                             ₹{Number(prod.price || 0).toLocaleString('en-IN')}
                           </td>
-
-                          {/* View count */}
-                          <td className="p-3 text-center whitespace-nowrap">
-                            <span className="font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/20 text-[10px]">
-                              {prod.viewCount || 1}x Views
-                            </span>
+                          <td className="p-3.5 text-center whitespace-nowrap font-mono text-[#a1a1a6] tabular-nums">
+                            {prod.viewCount || 1}
                           </td>
-
-                          {/* Last Viewed */}
-                          <td className="p-3 whitespace-nowrap text-slate-400 text-[11px]">
+                          <td className="p-3.5 whitespace-nowrap text-[#85858b] font-mono text-[12px] tabular-nums">
                             {safeFormatDate(prod.viewedAt)}
                           </td>
-
-                          {/* Actions */}
-                          <td className="p-3 pr-4 text-right whitespace-nowrap">
+                          <td className="p-3.5 text-right whitespace-nowrap">
                             <div className="flex items-center justify-end gap-2">
                               {customer.phone && (
                                 <a
@@ -517,21 +702,24 @@ export default function CustomerDetail() {
                                   )}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="px-3 py-1.5 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-lg text-[11px] font-bold transition-all flex items-center gap-1 uppercase tracking-wider shadow-sm"
-                                  title="Inquire on WhatsApp"
+                                  className="px-3 h-8 bg-[#16a34a] hover:bg-[#15803d] text-white rounded-lg text-[12px] font-medium inline-flex items-center gap-1 transition-colors"
                                 >
-                                  <MessageCircle className="w-3.5 h-3.5" />
-                                  Inquire
+                                  <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
+                                  <span>WhatsApp</span>
                                 </a>
                               )}
                               <a
-                                href={prod.category?.includes('Prebuilt') ? `/prebuilt-pc/${prod.productId}` : `/products/${prod.productId}`}
+                                href={
+                                  prod.category?.includes('Prebuilt')
+                                    ? `/prebuilt-pc/${prod.productId}`
+                                    : `/products/${prod.productId}`
+                                }
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-1.5 bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg transition-all border border-white/10"
-                                title="Open product page on website"
+                                className="p-2 bg-[#232325] hover:bg-[#2c2c2e] text-[#a1a1a6] hover:text-[#ededed] rounded-lg transition-colors border border-[#ededed]/10"
+                                title="Open product page"
                               >
-                                <ExternalLink className="w-3.5 h-3.5" />
+                                <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
                               </a>
                             </div>
                           </td>
@@ -543,124 +731,9 @@ export default function CustomerDetail() {
               )}
             </div>
           </div>
-
-          {/* Repairs Ticket History */}
-          <div className="bg-[#0d0d0e] rounded-3xl border border-white/10 shadow-2xl overflow-hidden flex flex-col">
-            <div className="p-6 border-b border-white/5 flex justify-between items-center bg-white/5">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Wrench className="h-5 w-5 text-blue-500" />
-                Repair History ({repairs.length})
-              </h2>
-              <Link to="/admin/repairs/new" className="px-4 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-full transition-all uppercase tracking-wider">
-                New Repair
-              </Link>
-            </div>
-            
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="text-left text-[10px] text-slate-500 uppercase tracking-tighter border-b border-white/5 bg-black/20">
-                    <th className="px-6 py-4">Ticket</th>
-                    <th className="px-6 py-4">Device</th>
-                    <th className="px-6 py-4">Status</th>
-                    <th className="px-6 py-4 text-right">Cost</th>
-                    <th className="px-6 py-4 text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="text-sm">
-                  {repairs.length === 0 ? (
-                    <tr><td colSpan={5} className="px-6 py-8 text-center text-slate-500">No repair history found.</td></tr>
-                  ) : (
-                    repairs.map(repair => (
-                      <tr key={repair.id} onClick={() => navigate(`/admin/repairs/${repair.id}`)} className="border-t border-white/5 hover:bg-white/5 transition-colors cursor-pointer">
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="font-mono text-xs font-bold text-blue-400">{repair.ticketNumber || `REP-${repair.id.slice(0,4).toUpperCase()}`}</span>
-                        </td>
-                        <td className="px-6 py-4">
-                          <div className="font-bold text-slate-200">{repair.deviceType} {repair.brand}</div>
-                          <div className="text-xs text-slate-500 truncate max-w-[200px] mt-0.5">{repair.issue}</div>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span className={`px-2 py-1 text-[10px] font-bold rounded-md border ${
-                            repair.status === 'Completed' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' :
-                            repair.status === 'Ready for Delivery' ? 'bg-purple-500/10 text-purple-500 border-purple-500/20' :
-                            'bg-amber-500/10 text-amber-500 border-amber-500/20'
-                          }`}>
-                            {(repair.status || 'Pending').toUpperCase()}
-                          </span>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-right font-bold text-slate-300">
-                          ₹{Number(repair.estimatedCost || 0).toLocaleString('en-IN')}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-right text-xs text-slate-500">
-                          {safeFormatDate(repair.createdAt)}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* E-Commerce Orders History */}
-          <div className="bg-[#0d0d0e] rounded-3xl border border-white/10 shadow-2xl overflow-hidden flex flex-col">
-            <div className="p-6 border-b border-white/5 flex justify-between items-center bg-white/5">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <ShoppingCart className="h-5 w-5 text-emerald-500" />
-                Orders & Invoices ({orders.length})
-              </h2>
-            </div>
-            
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="text-left text-[10px] text-slate-500 uppercase tracking-tighter border-b border-white/5 bg-black/20">
-                    <th className="px-6 py-4">Order ID</th>
-                    <th className="px-6 py-4">Total</th>
-                    <th className="px-6 py-4">Payment</th>
-                    <th className="px-6 py-4">Fulfillment</th>
-                    <th className="px-6 py-4 text-right">Date</th>
-                    <th className="px-6 py-4 text-right">Invoice</th>
-                  </tr>
-                </thead>
-                <tbody className="text-sm">
-                  {orders.length === 0 ? (
-                    <tr><td colSpan={6} className="px-6 py-8 text-center text-slate-500">No product orders found for this customer.</td></tr>
-                  ) : (
-                    orders.map(order => (
-                      <tr key={order.id} className="border-t border-white/5 hover:bg-white/5 transition-colors">
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="font-mono text-xs font-bold text-emerald-400">{order.orderNumber || `ORD-${order.id.slice(0,4).toUpperCase()}`}</span>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap font-bold text-slate-300">
-                          ₹{Number(order.totalAmount || order.total || 0).toLocaleString('en-IN')}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="px-2 py-1 text-[10px] font-bold rounded-md border bg-emerald-500/10 text-emerald-500 border-emerald-500/20">{order.paymentStatus || 'PAID'}</span>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="px-2 py-1 text-[10px] font-bold rounded-md border bg-blue-500/10 text-blue-500 border-blue-500/20">{order.fulfillmentStatus || 'FULFILLED'}</span>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-right text-xs text-slate-500">
-                          {safeFormatDate(order.createdAt)}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-right">
-                          <button onClick={() => setSelectedInvoice(order)} className="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors inline-block">
-                            <FileText className="h-4 w-4" />
-                          </button>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
         </div>
       </div>
-      
+
       {selectedInvoice && (
         <InvoiceModal order={selectedInvoice} onClose={() => setSelectedInvoice(null)} />
       )}

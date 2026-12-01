@@ -150,18 +150,26 @@ export default function RepairForm() {
 
   return (
     <form onSubmit={handleSubmit} className="max-w-5xl mx-auto space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">New Service Ticket</h1>
-          <p className="text-sm text-slate-500 mt-1">Create a new repair order and generate a service receipt.</p>
+          <h1 className="text-[28px] font-medium tracking-tight text-[#ededed]">New service ticket</h1>
+          <p className="text-[13px] text-[#85858b] mt-0.5">Log a repair order and generate a service receipt</p>
         </div>
-        <div className="flex items-center gap-3">
-          <button type="button" onClick={() => navigate('/admin/repairs')} className="px-5 py-2 text-xs font-bold text-slate-300 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-all uppercase tracking-wider">
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => navigate('/admin/repairs')}
+            className="px-4 h-9 text-[13px] font-medium text-[#a1a1a6] hover:text-[#ededed] bg-[#19191b] border border-[#ededed]/10 rounded-lg hover:bg-[#232325] transition-colors"
+          >
             Cancel
           </button>
-          <button type="submit" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg shadow-blue-900/20 uppercase tracking-wider flex items-center gap-2">
-            <Save className="h-4 w-4" />
-            {isSubmitting ? "Saving..." : "Save & Generate Ticket"}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="bg-[#dc2626] hover:bg-[#b91c1c] disabled:opacity-50 text-white px-4 h-9 rounded-lg text-[13px] font-medium transition-colors flex items-center gap-1.5"
+          >
+            <Save className="w-4 h-4" strokeWidth={1.5} />
+            <span>{isSubmitting ? 'Saving...' : 'Save ticket'}</span>
           </button>
         </div>
       </div>
@@ -169,83 +177,164 @@ export default function RepairForm() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="md:col-span-2 space-y-6">
           {/* Customer Information */}
-          <div className="bg-[#0d0d0e] p-8 rounded-3xl border border-white/10 shadow-2xl">
-            <h2 className="text-sm font-bold text-white flex items-center justify-between mb-6">
+          <div className="bg-[#19191b] p-6 rounded-xl border border-[#ededed]/8">
+            <h2 className="text-[15px] font-medium text-[#ededed] flex items-center justify-between mb-5">
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                Customer Information
+                <span className="w-1.5 h-1.5 rounded-full bg-[#dc2626]" />
+                <span>Customer details</span>
               </div>
-              {customerFound && <span className="text-[10px] text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-1 rounded-full border border-emerald-500/20">Existing Customer Found</span>}
+              {customerFound && (
+                <span className="text-[12px] text-[#4cc38a] bg-[#4cc38a]/10 px-2.5 py-0.5 rounded-md border border-[#4cc38a]/20">
+                  Existing customer
+                </span>
+              )}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Phone Number *</label>
-                <input required type="tel" name="customerPhone" value={formData.customerPhone} onChange={handlePhoneChange} placeholder="Enter customer phone" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors" />
-                <p className="text-[10px] text-slate-500 mt-1">Type phone to auto-fetch details</p>
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Phone number *</label>
+                <input
+                  required
+                  type="tel"
+                  name="customerPhone"
+                  value={formData.customerPhone}
+                  onChange={handlePhoneChange}
+                  placeholder="Enter phone number"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] font-mono tabular-nums text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                />
+                <p className="text-[12px] text-[#85858b] mt-1">Auto-fills existing customer details</p>
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Full Name *</label>
-                <input name="customerName" value={formData.customerName} onChange={handleChange} type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" placeholder="e.g. John Doe" />
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Full name *</label>
+                <input
+                  name="customerName"
+                  value={formData.customerName}
+                  onChange={handleChange}
+                  type="text"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                  placeholder="Customer name"
+                />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Email Address</label>
-                <input name="customerEmail" value={formData.customerEmail} onChange={handleChange} type="email" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" placeholder="john@example.com" />
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Email</label>
+                <input
+                  name="customerEmail"
+                  value={formData.customerEmail}
+                  onChange={handleChange}
+                  type="email"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                  placeholder="customer@example.com"
+                />
               </div>
             </div>
           </div>
 
           {/* Device Information */}
-          <div className="bg-[#0d0d0e] p-8 rounded-3xl border border-white/10 shadow-2xl">
-            <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-              Device Details
+          <div className="bg-[#19191b] p-6 rounded-xl border border-[#ededed]/8">
+            <h2 className="text-[15px] font-medium text-[#ededed] flex items-center gap-2 mb-5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#dc2626]" />
+              <span>Device details</span>
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Device Type *</label>
-                <select name="deviceType" value={formData.deviceType} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all">
-                  <option className="bg-[#0d0d0e] text-white" value="Laptop">Laptop</option>
-                  <option className="bg-[#0d0d0e] text-white" value="Desktop">Desktop</option>
-                  <option className="bg-[#0d0d0e] text-white" value="MacBook">MacBook</option>
-                  <option className="bg-[#0d0d0e] text-white" value="iMac">iMac</option>
-                  <option className="bg-[#0d0d0e] text-white" value="Tablet">Tablet</option>
-                  <option className="bg-[#0d0d0e] text-white" value="Other">Other</option>
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Device type *</label>
+                <select
+                  name="deviceType"
+                  value={formData.deviceType}
+                  onChange={handleChange}
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                >
+                  <option className="bg-[#19191b]" value="Laptop">Laptop</option>
+                  <option className="bg-[#19191b]" value="Desktop">Desktop</option>
+                  <option className="bg-[#19191b]" value="MacBook">MacBook</option>
+                  <option className="bg-[#19191b]" value="iMac">iMac</option>
+                  <option className="bg-[#19191b]" value="Tablet">Tablet</option>
+                  <option className="bg-[#19191b]" value="Other">Other</option>
                 </select>
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Brand *</label>
-                <input name="brand" value={formData.brand} onChange={handleChange} type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" placeholder="e.g. Dell, Apple, HP" />
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Brand *</label>
+                <input
+                  name="brand"
+                  value={formData.brand}
+                  onChange={handleChange}
+                  type="text"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                  placeholder="Dell, Apple, HP"
+                />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Model *</label>
-                <input name="model" value={formData.model} onChange={handleChange} type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" placeholder="e.g. XPS 13, MacBook Pro" />
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Model *</label>
+                <input
+                  name="model"
+                  value={formData.model}
+                  onChange={handleChange}
+                  type="text"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                  placeholder="XPS 13, MacBook Pro"
+                />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Serial Number *</label>
-                <input name="serialNumber" value={formData.serialNumber} onChange={handleChange} type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" placeholder="S/N or Service Tag" />
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Serial number *</label>
+                <input
+                  name="serialNumber"
+                  value={formData.serialNumber}
+                  onChange={handleChange}
+                  type="text"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] font-mono text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                  placeholder="S/N or service tag"
+                />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Device Password / PIN</label>
-                <input name="devicePassword" value={formData.devicePassword} onChange={handleChange} type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" placeholder="Leave blank if none or removed" />
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Device password / PIN</label>
+                <input
+                  name="devicePassword"
+                  value={formData.devicePassword}
+                  onChange={handleChange}
+                  type="text"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                  placeholder="Leave blank if none"
+                />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Cosmetic Condition</label>
-                <input name="cosmeticCondition" value={formData.cosmeticCondition} onChange={handleChange} type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" placeholder="e.g. Minor scratches on top cover, clean screen" />
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Cosmetic condition</label>
+                <input
+                  name="cosmeticCondition"
+                  value={formData.cosmeticCondition}
+                  onChange={handleChange}
+                  type="text"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                  placeholder="Scratches on lid, clean screen"
+                />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Accessories Submitted</label>
-                <div className="flex flex-wrap gap-4 mt-2">
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-2">Accessories submitted</label>
+                <div className="flex flex-wrap gap-4">
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" value="Charger" onChange={handleCheckboxChange} className="rounded text-blue-600 focus:ring-blue-500 border-white/20 bg-white/5" />
-                    <span className="text-sm text-slate-300 font-bold">Charger / Adapter</span>
+                    <input
+                      type="checkbox"
+                      value="Charger"
+                      onChange={handleCheckboxChange}
+                      className="rounded border-[#ededed]/20 bg-[#141415] accent-[#dc2626]"
+                    />
+                    <span className="text-[13px] text-[#ededed]">Charger / adapter</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" value="Bag" onChange={handleCheckboxChange} className="rounded text-blue-600 focus:ring-blue-500 border-white/20 bg-white/5" />
-                    <span className="text-sm text-slate-300 font-bold">Laptop Bag</span>
+                    <input
+                      type="checkbox"
+                      value="Bag"
+                      onChange={handleCheckboxChange}
+                      className="rounded border-[#ededed]/20 bg-[#141415] accent-[#dc2626]"
+                    />
+                    <span className="text-[13px] text-[#ededed]">Laptop bag</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" value="Mouse" onChange={handleCheckboxChange} className="rounded text-blue-600 focus:ring-blue-500 border-white/20 bg-white/5" />
-                    <span className="text-sm text-slate-300 font-bold">Mouse</span>
+                    <input
+                      type="checkbox"
+                      value="Mouse"
+                      onChange={handleCheckboxChange}
+                      className="rounded border-[#ededed]/20 bg-[#141415] accent-[#dc2626]"
+                    />
+                    <span className="text-[13px] text-[#ededed]">Mouse</span>
                   </label>
                 </div>
               </div>
@@ -255,30 +344,50 @@ export default function RepairForm() {
 
         <div className="space-y-6">
           {/* Issue Description */}
-          <div className="bg-[#0d0d0e] p-8 rounded-3xl border border-white/10 shadow-2xl">
-            <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-              Service Details
+          <div className="bg-[#19191b] p-6 rounded-xl border border-[#ededed]/8">
+            <h2 className="text-[15px] font-medium text-[#ededed] flex items-center gap-2 mb-5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#dc2626]" />
+              <span>Service details</span>
             </h2>
-            <div className="space-y-6">
+            <div className="space-y-4">
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Reported Issue *</label>
-                <textarea name="issue" value={formData.issue} onChange={handleChange} rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all resize-none" placeholder="Describe the problem in detail..."></textarea>
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Reported issue *</label>
+                <textarea
+                  name="issue"
+                  value={formData.issue}
+                  onChange={handleChange}
+                  rows={4}
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg p-3 text-[14px] text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors resize-none"
+                  placeholder="Describe the problem"
+                />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Estimated Cost (₹)</label>
-                <input name="estimatedCost" value={formData.estimatedCost} onChange={handleChange} type="number" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" placeholder="0" />
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Estimated cost (₹)</label>
+                <input
+                  name="estimatedCost"
+                  value={formData.estimatedCost}
+                  onChange={handleChange}
+                  type="number"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] font-mono tabular-nums text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                  placeholder="0"
+                />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2">Expected Delivery Date</label>
-                <input name="deliveryDate" value={formData.deliveryDate} onChange={handleChange} type="date" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" />
+                <label className="block text-[13px] font-medium text-[#a1a1a6] mb-1.5">Expected delivery</label>
+                <input
+                  name="deliveryDate"
+                  value={formData.deliveryDate}
+                  onChange={handleChange}
+                  type="date"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[14px] font-mono text-[#ededed] focus:outline-none focus:border-[#ededed]/30 transition-colors"
+                />
               </div>
             </div>
           </div>
 
-          <div className="bg-[#141415] p-6 rounded-3xl border border-blue-500/20 text-sm text-slate-400">
-            <p className="font-bold text-blue-400 mb-2 uppercase tracking-widest text-[10px]">Internal Note</p>
-            Generating this ticket will instantly create a unique QR code. Print the labels immediately to tag the device and accessories to prevent mix-ups.
+          <div className="bg-[#19191b] p-5 rounded-xl border border-[#ededed]/8 text-[13px] text-[#a1a1a6] leading-relaxed">
+            <p className="font-medium text-[#ededed] mb-1">Ticket QR tagging</p>
+            Saving this ticket generates a unique QR code. Print the label to tag the device and accessories.
           </div>
         </div>
       </div>

@@ -184,20 +184,20 @@ export default function Checkout() {
 
   if (!user) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 min-h-[60vh] flex flex-col items-center justify-center">
-        <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center border border-slate-100">
-          <div className="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
-            <User className="w-8 h-8" />
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 min-h-[60vh] flex flex-col items-center justify-center">
+        <div className="bg-white p-8 rounded-2xl max-w-md w-full text-center border border-[#171717]/8">
+          <div className="w-12 h-12 bg-[#f4f4f5] text-[#171717] rounded-xl flex items-center justify-center mx-auto mb-5">
+            <User className="w-5 h-5" strokeWidth={1.5} />
           </div>
-          <h2 className="text-2xl font-bold text-slate-800 mb-2">Sign in to Checkout</h2>
-          <p className="text-slate-500 mb-8">
-            You need an account to place an order. This helps you track your orders easily.
+          <h2 className="text-[20px] font-medium text-[#171717] mb-1.5">Sign in to checkout</h2>
+          <p className="text-[14px] text-[#525252] mb-6">
+            Sign in so we can link your inquiry and order history to your account.
           </p>
-          <button 
+          <button
             onClick={openAuthModal}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-blue-500/20"
+            className="w-full bg-[#dc2626] hover:bg-[#b91c1c] text-white font-medium h-11 px-5 rounded-lg text-[14px] transition-colors"
           >
-            Sign In / Create Account
+            Sign in or register
           </button>
         </div>
       </div>
@@ -205,108 +205,156 @@ export default function Checkout() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 lg:py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Checkout</h1>
+    <div className="min-h-screen bg-[#fafafa] py-8 lg:py-12 text-[#171717]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-6">
+          <h1 className="text-[28px] font-medium text-[#171717] tracking-tight">Checkout</h1>
         </div>
 
         {error && (
-          <div className="bg-red-50 text-red-600 p-4 rounded-xl flex items-center gap-3 mb-8 border border-red-100">
-            <AlertCircle className="h-5 w-5" />
-            <p className="font-medium text-sm">{error}</p>
+          <div className="bg-[#dc2626]/8 text-[#dc2626] p-4 rounded-xl flex items-center gap-3 mb-6 border border-[#dc2626]/15">
+            <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+            <p className="font-medium text-[13px]">{error}</p>
           </div>
         )}
 
-        <form id="checkout-form" onSubmit={handleCheckout} className="flex flex-col lg:flex-row gap-12">
+        <form id="checkout-form" onSubmit={handleCheckout} className="flex flex-col lg:flex-row gap-8">
           {/* Left Column: Form */}
-          <div className="flex-1 space-y-8">
-            <div className="space-y-8">
-              
-              {/* Contact Details */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="h-8 w-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">1</div>
-                  <h2 className="text-xl font-bold text-slate-900">Contact Details</h2>
+          <div className="flex-1 space-y-6">
+            {/* Contact Details */}
+            <div className="bg-white rounded-2xl border border-[#171717]/8 p-6 sm:p-8">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="h-7 w-7 rounded-lg bg-[#f4f4f5] text-[#171717] font-mono text-[13px] font-medium flex items-center justify-center">
+                  1
                 </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Full Name</label>
-                    <input required type="text" name="name" value={formData.name} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors" placeholder="John Doe" />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Email Address (Optional)</label>
-                    <input type="email" name="email" value={formData.email} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors" placeholder="john@example.com" />
-                  </div>
-                  <div className="space-y-2 sm:col-span-2">
-                    <label className="text-sm font-semibold text-slate-700">Phone Number</label>
-                    <input required type="tel" name="phone" value={formData.phone} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors" placeholder="+91 98765 43210" />
-                  </div>
-                </div>
+                <h2 className="text-[18px] font-medium text-[#171717]">Contact details</h2>
               </div>
 
-              {/* Shipping Address */}
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="h-8 w-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold"><MapPin className="h-4 w-4" /></div>
-                  <h2 className="text-xl font-bold text-slate-900">Delivery Address</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-[13px] font-medium text-[#171717] block">Full name</label>
+                  <input
+                    required
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-3.5 h-10 text-[14px] focus:outline-none focus:border-[#171717]/30 transition-colors"
+                    placeholder="Full name"
+                  />
                 </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-2 sm:col-span-2">
-                    <label className="text-sm font-semibold text-slate-700">Street Address</label>
-                    <input required type="text" name="address" value={formData.address} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors" placeholder="123 Main St, Apt 4B" />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">City</label>
-                    <input required type="text" name="city" value={formData.city} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors" placeholder="Mumbai" />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">PIN Code</label>
-                    <input required type="text" name="pincode" value={formData.pincode} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors" placeholder="400001" />
-                  </div>
+                <div className="space-y-1.5">
+                  <label className="text-[13px] font-medium text-[#171717] block">Email (optional)</label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-3.5 h-10 text-[14px] focus:outline-none focus:border-[#171717]/30 transition-colors"
+                    placeholder="name@example.com"
+                  />
+                </div>
+                <div className="space-y-1.5 sm:col-span-2">
+                  <label className="text-[13px] font-medium text-[#171717] block">Phone number</label>
+                  <input
+                    required
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-3.5 h-10 text-[14px] font-mono tabular-nums focus:outline-none focus:border-[#171717]/30 transition-colors"
+                    placeholder="+91 98765 43210"
+                  />
                 </div>
               </div>
+            </div>
 
+            {/* Delivery Address */}
+            <div className="bg-white rounded-2xl border border-[#171717]/8 p-6 sm:p-8">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="h-7 w-7 rounded-lg bg-[#f4f4f5] text-[#171717] flex items-center justify-center">
+                  <MapPin className="w-4 h-4" strokeWidth={1.5} />
+                </div>
+                <h2 className="text-[18px] font-medium text-[#171717]">Delivery address</h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5 sm:col-span-2">
+                  <label className="text-[13px] font-medium text-[#171717] block">Street address</label>
+                  <input
+                    required
+                    type="text"
+                    name="address"
+                    value={formData.address}
+                    onChange={handleChange}
+                    className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-3.5 h-10 text-[14px] focus:outline-none focus:border-[#171717]/30 transition-colors"
+                    placeholder="House/Flat no., street, area"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-[13px] font-medium text-[#171717] block">City</label>
+                  <input
+                    required
+                    type="text"
+                    name="city"
+                    value={formData.city}
+                    onChange={handleChange}
+                    className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-3.5 h-10 text-[14px] focus:outline-none focus:border-[#171717]/30 transition-colors"
+                    placeholder="Hubballi"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-[13px] font-medium text-[#171717] block">PIN code</label>
+                  <input
+                    required
+                    type="text"
+                    name="pincode"
+                    value={formData.pincode}
+                    onChange={handleChange}
+                    className="w-full bg-[#fafafa] border border-[#171717]/10 rounded-lg px-3.5 h-10 text-[14px] font-mono tabular-nums focus:outline-none focus:border-[#171717]/30 transition-colors"
+                    placeholder="580029"
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Right Column: Order Summary */}
           <div className="w-full lg:w-[400px]">
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 sticky top-24">
-              <div className="flex items-center gap-2 mb-6">
-                <ShoppingBag className="h-5 w-5 text-blue-600" />
-                <h2 className="text-xl font-bold text-slate-900">Order Summary</h2>
+            <div className="bg-white rounded-2xl border border-[#171717]/8 p-6 sticky top-24">
+              <div className="flex items-center gap-2 mb-5">
+                <ShoppingBag className="w-4 h-4 text-[#dc2626]" strokeWidth={1.5} />
+                <h2 className="text-[16px] font-medium text-[#171717]">Order summary</h2>
               </div>
-              
-              <div className="space-y-4 max-h-[300px] overflow-y-auto mb-6 pr-2">
+
+              <div className="space-y-3 max-h-[300px] overflow-y-auto mb-5 pr-1">
                 {cart.map((item) => (
-                  <div key={item.id} className="flex gap-4 border-b border-slate-100 pb-4 last:border-0 last:pb-0">
-                    <div className="flex-1">
-                      <h4 className="text-sm font-bold text-slate-900 line-clamp-2 leading-snug">{item.title}</h4>
-                      <p className="text-xs text-slate-500 mt-1">Qty: {item.quantity}</p>
+                  <div key={item.id} className="flex gap-3 border-b border-[#171717]/6 pb-3 last:border-0 last:pb-0">
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-[13px] font-medium text-[#171717] line-clamp-2 leading-snug">{item.title}</h4>
+                      <p className="text-[12px] font-mono text-[#737373] mt-0.5 tabular-nums">Qty: {item.quantity}</p>
                     </div>
-                    <div className="font-semibold text-slate-900 text-sm">
-                      ₹{(item.price * item.quantity).toLocaleString()}
+                    <div className="font-mono font-medium text-[#171717] text-[13px] tabular-nums shrink-0">
+                      ₹{(item.price * item.quantity).toLocaleString('en-IN')}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-slate-200 pt-6 space-y-4">
-                <div className="flex justify-between text-slate-600 text-sm">
+              <div className="border-t border-[#171717]/8 pt-4 space-y-2.5">
+                <div className="flex justify-between text-[#525252] text-[13px]">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-slate-900">₹{totalPrice.toLocaleString()}</span>
+                  <span className="font-mono font-medium text-[#171717] tabular-nums">₹{totalPrice.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-slate-600 text-sm">
+                <div className="flex justify-between text-[#525252] text-[13px]">
                   <span>Shipping</span>
-                  <span className="font-semibold text-emerald-600">FREE</span>
+                  <span className="font-medium text-[#16a34a]">Free</span>
                 </div>
-                <div className="flex justify-between items-center pt-4 border-t border-slate-100">
-                  <span className="text-base font-bold text-slate-900">Total</span>
-                  <span className="text-2xl font-black text-slate-900">₹{totalPrice.toLocaleString()}</span>
+                <div className="flex justify-between items-center pt-3 border-t border-[#171717]/8">
+                  <span className="text-[14px] font-medium text-[#171717]">Total</span>
+                  <span className="text-[22px] font-mono font-semibold text-[#171717] tabular-nums">
+                    ₹{totalPrice.toLocaleString('en-IN')}
+                  </span>
                 </div>
               </div>
 
@@ -314,26 +362,24 @@ export default function Checkout() {
                 type="submit"
                 form="checkout-form"
                 disabled={loading}
-                className="w-full mt-8 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg hover:shadow-blue-500/25 flex items-center justify-center gap-2 uppercase tracking-wide disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full mt-6 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-medium h-11 px-5 rounded-lg text-[14px] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
-                    <Loader2 className="h-5 w-5 animate-spin" /> Processing...
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Submitting...</span>
                   </>
                 ) : (
-                  <>
-                    Submit Inquiry
-                  </>
+                  <span>Submit inquiry</span>
                 )}
               </button>
-              
-              <p className="text-center text-xs text-slate-500 mt-4">
-                By submitting this inquiry, you agree to our Terms of Service and Privacy Policy.
+
+              <p className="text-center text-[12px] text-[#737373] mt-3">
+                By submitting, you agree to our Terms & Conditions and Privacy Policy.
               </p>
             </div>
           </div>
         </form>
-
       </div>
     </div>
   );

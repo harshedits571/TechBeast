@@ -132,38 +132,36 @@ export default function ProductsList() {
           <h1 className="text-2xl font-bold tracking-tight text-white">Products</h1>
           <p className="text-sm text-slate-500 mt-1">Manage your inventory, pricing, and product details.</p>
         </div>
-        <Link to="/admin/products/new" className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg shadow-blue-900/20 uppercase tracking-wider flex items-center gap-2">
-          <Plus className="h-4 w-4" />
-          Add Product
+        <Link to="/admin/products/new" className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-4 h-9 rounded-lg text-[13px] font-medium transition-colors flex items-center gap-1.5">
+          <Plus className="w-4 h-4" strokeWidth={1.5} />
+          <span>Add product</span>
         </Link>
       </div>
 
-      <div className="bg-[#0d0d0e] rounded-3xl border border-white/10 flex flex-col overflow-hidden shadow-2xl">
+      <div className="bg-[#19191b] rounded-xl border border-[#ededed]/8 flex flex-col overflow-hidden">
         {/* Toolbar */}
-        <div className="p-6 border-b border-white/5 space-y-4">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div className="p-4 border-b border-[#ededed]/8 space-y-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Search className="h-4 w-4 text-slate-500" />
-              </div>
+              <Search className="w-4 h-4 text-[#85858b] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.5} />
               <input
                 type="text"
-                placeholder="Search products by title, SKU..."
+                placeholder="Search products by title or SKU"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="bg-white/5 border border-white/10 rounded-full py-2 pl-10 pr-4 text-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500"
+                className="bg-[#141415] border border-[#ededed]/10 rounded-lg h-9 pl-9 pr-3 text-[13px] w-full focus:outline-none focus:border-[#ededed]/25 text-[#ededed] placeholder-[#85858b]"
               />
             </div>
             <div className="flex gap-2">
-              <button onClick={() => exportToCsv('products.csv', products)} className="flex items-center gap-2 px-4 py-2 border border-white/10 rounded-full text-xs font-bold text-slate-300 hover:bg-white/5 hover:text-white transition-colors uppercase tracking-widest">
-                <Download className="h-4 w-4" />
-                Export
+              <button onClick={() => exportToCsv('products.csv', products)} className="flex items-center gap-1.5 px-3.5 h-9 border border-[#ededed]/10 rounded-lg text-[13px] font-medium text-[#a1a1a6] hover:bg-[#232325] hover:text-[#ededed] transition-colors">
+                <Download className="w-4 h-4" strokeWidth={1.5} />
+                <span>Export</span>
               </button>
             </div>
           </div>
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-2 scrollbar-none border-t border-white/5">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-2 scrollbar-none border-t border-[#ededed]/8">
             {categories.map(cat => {
               let count = 0;
               if (cat === 'All') count = products.length;
@@ -178,22 +176,22 @@ export default function ProductsList() {
                 return isL && (pCat === 'Used Laptops' || (p.condition && p.condition !== 'New'));
               }).length;
               else count = products.filter(p => p.category === cat).length;
-              
+
               const isActive = selectedCategory === cat;
 
               return (
                 <button
                   key={cat}
                   onClick={() => handleTabClick(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 uppercase tracking-wider ${
-                    isActive 
-                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30' 
-                      : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white border border-white/5'
+                  className={`px-3 h-8 rounded-lg text-[12px] font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                    isActive
+                      ? 'bg-[#dc2626] text-white'
+                      : 'bg-[#141415] text-[#a1a1a6] hover:bg-[#232325] hover:text-[#ededed] border border-[#ededed]/8'
                   }`}
                 >
                   <span>{cat}</span>
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-extrabold ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-slate-400'
+                  <span className={`text-[11px] font-mono tabular-nums ${
+                    isActive ? 'text-white/80' : 'text-[#85858b]'
                   }`}>
                     {count}
                   </span>
@@ -207,7 +205,7 @@ export default function ProductsList() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="text-left text-[10px] text-slate-500 uppercase tracking-tighter border-b border-white/5">
+              <tr className="text-left text-[10px] text-slate-500 uppercase tracking-tighter border-b border-[#ededed]/8">
                 <th className="px-6 py-4">Product</th>
                 <th className="px-6 py-4">SKU</th>
                 <th className="px-6 py-4">Category</th>
@@ -231,10 +229,10 @@ export default function ProductsList() {
                   const isUpdating = updatingStatusId === product.id;
 
                   return (
-                    <tr key={product.id} className="border-t border-white/5 hover:bg-white/5 transition-colors">
+                    <tr key={product.id} className="border-t border-[#ededed]/8 hover:bg-white/5 transition-colors">
                       <td className="px-6 py-4">
                         <div className="flex items-center w-full max-w-[200px] sm:max-w-xs lg:max-w-sm">
-                          <div className="h-10 w-10 flex-shrink-0 bg-slate-800 rounded-xl border border-white/5 flex items-center justify-center overflow-hidden">
+                          <div className="h-10 w-10 flex-shrink-0 bg-slate-800 rounded-xl border border-[#ededed]/8 flex items-center justify-center overflow-hidden">
                             {product.imageUrls && product.imageUrls.length > 0 ? (
                               <img src={product.imageUrls[0]} alt={product.title} className="w-full h-full object-cover" />
                             ) : (
@@ -295,8 +293,8 @@ export default function ProductsList() {
                               <MoreVertical className="h-4 w-4" />
                             </button>
                             {openDropdownId === product.id && (
-                              <div className="absolute right-0 mt-2 w-52 bg-[#1a1a1c] border border-white/10 rounded-xl shadow-2xl z-20 py-1.5 flex flex-col text-xs text-left">
-                                <div className="px-3 py-1.5 text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-white/5">
+                              <div className="absolute right-0 mt-2 w-52 bg-[#1a1a1c] border border-[#ededed]/10 rounded-xl  z-20 py-1.5 flex flex-col text-xs text-left">
+                                <div className="px-3 py-1.5 text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-[#ededed]/8">
                                   Quick Status Change
                                 </div>
                                 <button 
@@ -346,7 +344,7 @@ export default function ProductsList() {
           </table>
         </div>
 
-        <div className="p-6 border-t border-white/5 flex items-center justify-between text-xs text-slate-500 uppercase tracking-widest font-bold">
+        <div className="p-6 border-t border-[#ededed]/8 flex items-center justify-between text-xs text-slate-500 uppercase tracking-widest font-bold">
           <div className="flex items-center gap-4">
             <span className="whitespace-nowrap">Rows per page:</span>
             <select
@@ -356,7 +354,7 @@ export default function ProductsList() {
                 setCurrentPage(0);
                 setCursors([null]);
               }}
-              className="bg-[#1a1a1c] border border-white/10 rounded-md py-1 px-2 text-white outline-none cursor-pointer"
+              className="bg-[#1a1a1c] border border-[#ededed]/10 rounded-md py-1 px-2 text-white outline-none cursor-pointer"
             >
               <option value={25}>25</option>
               <option value={50}>50</option>
@@ -369,14 +367,14 @@ export default function ProductsList() {
             <button
               onClick={() => setCurrentPage(p => p - 1)}
               disabled={currentPage === 0 || loading}
-              className="px-4 py-2 border border-white/10 rounded-full hover:bg-white/5 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 border border-[#ededed]/10 rounded-full hover:bg-white/5 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Previous
             </button>
             <button
               onClick={() => setCurrentPage(p => p + 1)}
               disabled={!hasNextPage || loading}
-              className="px-4 py-2 border border-white/10 rounded-full hover:bg-white/5 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 border border-[#ededed]/10 rounded-full hover:bg-white/5 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Next
             </button>

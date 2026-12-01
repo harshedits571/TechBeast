@@ -145,210 +145,248 @@ export default function OrderList() {
   });
 
   return (
-    <div className="text-slate-300 min-h-screen pb-20">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+    <div className="text-[#ededed] pb-16 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold mb-1">Page 1 &gt; Page 2 &gt; Default</div>
-          <h1 className="text-3xl font-bold text-white">Orders</h1>
+          <h1 className="text-[28px] font-medium text-[#ededed] tracking-tight">Orders</h1>
+          <p className="text-[13px] text-[#85858b] mt-0.5">Online inquiries and in-store POS invoices</p>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={() => exportToCsv('orders.csv', orders)}
+            className="flex items-center gap-1.5 text-[13px] font-medium text-[#a1a1a6] hover:text-[#ededed] bg-[#19191b] border border-[#ededed]/10 px-3.5 h-9 rounded-lg transition-colors whitespace-nowrap"
+          >
+            <Download className="w-4 h-4" strokeWidth={1.5} />
+            <span>Export CSV</span>
+          </button>
+          <Link
+            to="/admin/offline-sale"
+            className="flex items-center gap-1.5 bg-[#dc2626] hover:bg-[#b91c1c] text-white px-3.5 h-9 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap"
+          >
+            <Plus className="w-4 h-4" strokeWidth={1.5} />
+            <span>New POS order</span>
+          </Link>
         </div>
       </div>
 
-      <div className="bg-[#141415] border border-white/5 shadow-2xl rounded-xl overflow-hidden flex flex-col">
-        
+      <div className="bg-[#19191b] border border-[#ededed]/8 rounded-2xl overflow-hidden flex flex-col">
         {/* Tabs */}
-        <div className="flex border-b border-white/5 overflow-x-auto custom-scrollbar">
+        <div className="flex border-b border-[#ededed]/8 overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.name}
               onClick={() => setActiveTab(tab.name)}
-              className={`flex items-center px-6 py-4 text-sm font-bold whitespace-nowrap transition-colors relative
-                ${activeTab === tab.name ? 'text-white' : 'text-slate-400 hover:text-slate-200'}`}
+              className={`flex items-center px-5 h-11 text-[13px] font-medium whitespace-nowrap transition-colors relative ${
+                activeTab === tab.name ? 'text-[#ededed]' : 'text-[#85858b] hover:text-[#ededed]'
+              }`}
             >
-              {tab.name} <span className="ml-2 text-[10px] opacity-60">({tab.count})</span>
+              <span>{tab.name}</span>
+              <span className="ml-1.5 text-[12px] font-mono text-[#85858b] tabular-nums">{tab.count}</span>
               {activeTab === tab.name && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500"></div>
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#dc2626]" />
               )}
             </button>
           ))}
         </div>
 
         {/* Toolbar */}
-        <div className="p-4 border-b border-white/5 flex flex-wrap items-center justify-between gap-4 bg-[#0d0d0e]">
-          <div className="flex flex-wrap items-center gap-4 flex-1">
-            <div className="relative flex-1 min-w-[200px] max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+        <div className="p-4 border-b border-[#ededed]/8 flex flex-wrap items-center justify-between gap-3 bg-[#141415]">
+          <div className="flex flex-wrap items-center gap-2.5 flex-1">
+            <div className="relative flex-1 min-w-[200px] max-w-xs">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
               <input
                 type="text"
                 placeholder="Search orders"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-lg py-2 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-600"
+                className="w-full bg-[#19191b] border border-[#ededed]/10 rounded-lg h-9 pl-9 pr-3 text-[13px] text-[#ededed] focus:outline-none focus:border-[#ededed]/25 placeholder:text-[#85858b]"
               />
             </div>
-            
+
             <div className="relative">
-              <select 
-                className="appearance-none bg-white/5 border border-white/10 rounded-lg py-2 pl-4 pr-10 text-sm text-slate-300 focus:outline-none focus:border-blue-500 transition-colors font-bold cursor-pointer"
+              <select
+                className="appearance-none bg-[#19191b] border border-[#ededed]/10 rounded-lg h-9 pl-3 pr-8 text-[13px] text-[#ededed] focus:outline-none focus:border-[#ededed]/25 cursor-pointer"
                 value={paymentFilter}
                 onChange={(e) => setPaymentFilter(e.target.value)}
               >
-                <option value="" className="bg-[#0d0d0e]">Payment status</option>
-                <option value="PAID" className="bg-[#0d0d0e]">Paid</option>
-                <option value="PENDING" className="bg-[#0d0d0e]">Pending</option>
-                <option value="FAILED" className="bg-[#0d0d0e]">Failed</option>
+                <option value="" className="bg-[#19191b]">Payment: All</option>
+                <option value="PAID" className="bg-[#19191b]">Paid</option>
+                <option value="PENDING" className="bg-[#19191b]">Pending</option>
+                <option value="FAILED" className="bg-[#19191b]">Failed</option>
               </select>
-              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
+              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#85858b] pointer-events-none" strokeWidth={1.5} />
             </div>
 
             <div className="relative">
-              <select 
-                className="appearance-none bg-white/5 border border-white/10 rounded-lg py-2 pl-4 pr-10 text-sm text-slate-300 focus:outline-none focus:border-blue-500 transition-colors font-bold cursor-pointer"
+              <select
+                className="appearance-none bg-[#19191b] border border-[#ededed]/10 rounded-lg h-9 pl-3 pr-8 text-[13px] text-[#ededed] focus:outline-none focus:border-[#ededed]/25 cursor-pointer"
                 value={fulfillmentFilter}
                 onChange={(e) => setFulfillmentFilter(e.target.value)}
               >
-                <option value="" className="bg-[#0d0d0e]">Fulfilment status</option>
-                <option value="FULFILLED" className="bg-[#0d0d0e]">Fulfilled</option>
-                <option value="UNFULFILLED" className="bg-[#0d0d0e]">Unfulfilled</option>
-                <option value="CANCELLED" className="bg-[#0d0d0e]">Cancelled</option>
+                <option value="" className="bg-[#19191b]">Fulfillment: All</option>
+                <option value="FULFILLED" className="bg-[#19191b]">Fulfilled</option>
+                <option value="UNFULFILLED" className="bg-[#19191b]">Unfulfilled</option>
+                <option value="CANCELLED" className="bg-[#19191b]">Cancelled</option>
               </select>
-              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
+              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#85858b] pointer-events-none" strokeWidth={1.5} />
             </div>
 
             <div className="relative">
-              <select 
-                className="appearance-none bg-white/5 border border-white/10 rounded-lg py-2 pl-4 pr-10 text-sm text-slate-300 focus:outline-none focus:border-blue-500 transition-colors font-bold cursor-pointer"
+              <select
+                className="appearance-none bg-[#19191b] border border-[#ededed]/10 rounded-lg h-9 pl-3 pr-8 text-[13px] text-[#ededed] focus:outline-none focus:border-[#ededed]/25 cursor-pointer"
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
               >
-                <option value="" className="bg-[#0d0d0e]">Order Type</option>
-                <option value="ONLINE" className="bg-[#0d0d0e]">Online Orders</option>
-                <option value="OFFLINE" className="bg-[#0d0d0e]">Offline (POS)</option>
+                <option value="" className="bg-[#19191b]">Channel: All</option>
+                <option value="ONLINE" className="bg-[#19191b]">Online</option>
+                <option value="OFFLINE" className="bg-[#19191b]">In-store POS</option>
               </select>
-              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
+              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#85858b] pointer-events-none" strokeWidth={1.5} />
             </div>
 
-            <button className="px-4 py-2 border border-white/10 rounded-lg text-sm text-slate-300 hover:bg-white/5 transition-colors font-bold whitespace-nowrap">
-              More filters
-            </button>
-
-            <div className="flex flex-wrap items-center gap-2 lg:border-l lg:border-white/10 lg:pl-4">
-              <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="bg-white/5 border border-white/10 rounded-lg py-2 px-3 text-sm text-slate-300 focus:outline-none focus:border-blue-500" title="Start Date" />
-              <span className="text-slate-500 text-sm">to</span>
-              <input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} className="bg-white/5 border border-white/10 rounded-lg py-2 px-3 text-sm text-slate-300 focus:outline-none focus:border-blue-500" title="End Date" />
-              
-              <button 
+            <div className="flex flex-wrap items-center gap-2 lg:border-l lg:border-[#ededed]/10 lg:pl-3">
+              <input
+                type="date"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+                className="bg-[#19191b] border border-[#ededed]/10 rounded-lg h-9 px-2.5 text-[12px] font-mono text-[#ededed] focus:outline-none focus:border-[#ededed]/25"
+                title="Start date"
+              />
+              <span className="text-[#85858b] text-[12px]">to</span>
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                className="bg-[#19191b] border border-[#ededed]/10 rounded-lg h-9 px-2.5 text-[12px] font-mono text-[#ededed] focus:outline-none focus:border-[#ededed]/25"
+                title="End date"
+              />
+              <button
                 onClick={() => {
-                  if(!startDate || !endDate) { alert('Please select start and end dates'); return; }
+                  if (!startDate || !endDate) {
+                    alert('Please select start and end dates');
+                    return;
+                  }
                   generateBulkInvoices(
-                    startDate, 
-                    endDate, 
+                    startDate,
+                    endDate,
                     { paymentFilter, fulfillmentFilter, typeFilter, searchTerm, activeTab },
                     setBulkProgress
                   );
                 }}
                 disabled={!!bulkProgress}
-                className="bg-purple-600/20 text-purple-400 border border-purple-500/30 hover:bg-purple-600/30 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 rounded-lg text-sm font-bold transition-colors whitespace-nowrap"
+                className="bg-[#232325] text-[#ededed] border border-[#ededed]/10 hover:bg-[#2c2c2e] disabled:opacity-50 disabled:cursor-not-allowed px-3 h-9 rounded-lg text-[12px] font-medium transition-colors whitespace-nowrap"
               >
-                {bulkProgress ? 'Processing...' : 'Bulk Download PDFs'}
+                {bulkProgress ? 'Processing...' : 'Download PDFs'}
               </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 mt-4 lg:mt-0 w-full lg:w-auto justify-end">
-            {bulkProgress && <span className="text-xs text-purple-400 font-bold animate-pulse mr-2">{bulkProgress}</span>}
-            <button onClick={() => exportToCsv('orders.csv', orders)} className="flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors font-bold whitespace-nowrap">
-              <Download className="w-4 h-4" /> Export
+          {bulkProgress && (
+            <span className="text-[12px] font-mono text-[#a1a1a6]">{bulkProgress}</span>
+          )}
+          {orders.length === 0 && !loading && (
+            <button
+              onClick={generateMockOrders}
+              className="bg-[#232325] hover:bg-[#2c2c2e] text-[#ededed] border border-[#ededed]/10 px-3 h-9 rounded-lg text-[12px] font-medium transition-colors"
+            >
+              Generate sample orders
             </button>
-            <Link to="/admin/offline-sale" className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors">
-              <Plus className="w-4 h-4" /> Add order
-            </Link>
-            {orders.length === 0 && !loading && (
-              <button onClick={generateMockOrders} className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors">
-                (Generate Mock Data)
-              </button>
-            )}
-          </div>
+          )}
         </div>
 
         {/* Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/5 text-[10px] text-slate-500 uppercase tracking-widest">
-                <th className="p-4 w-12 text-center">
-                  <input type="checkbox" className="w-4 h-4 rounded bg-white/5 border-white/10 text-blue-600 focus:ring-blue-500 cursor-pointer" />
+              <tr className="border-b border-[#ededed]/8 text-[12px] text-[#85858b]">
+                <th className="p-4 w-10 text-center">
+                  <input type="checkbox" className="w-4 h-4 rounded bg-[#141415] border-[#ededed]/20 accent-[#dc2626] cursor-pointer" />
                 </th>
-                <th className="p-4 font-bold">Order ⇅</th>
-                <th className="p-4 font-bold">Total ⇅</th>
-                <th className="p-4 font-bold">Customer ⇅</th>
-                <th className="p-4 font-bold">Payment Status ⇅</th>
-                <th className="p-4 font-bold">Fulfilment Status ⇅</th>
-                <th className="p-4 font-bold">Delivery Type ⇅</th>
-                <th className="p-4 font-bold">Date ⇅</th>
-                <th className="p-4 font-bold text-center">Actions</th>
+                <th className="p-4 font-medium">Order</th>
+                <th className="p-4 font-medium text-right">Total</th>
+                <th className="p-4 font-medium">Customer</th>
+                <th className="p-4 font-medium">Payment</th>
+                <th className="p-4 font-medium">Fulfillment</th>
+                <th className="p-4 font-medium">Channel</th>
+                <th className="p-4 font-medium">Date</th>
+                <th className="p-4 font-medium text-center">Actions</th>
               </tr>
             </thead>
-            <tbody className="text-sm">
+            <tbody className="text-[13px] divide-y divide-[#ededed]/6">
               {loading ? (
                 <TableBodySkeleton columns={9} rows={5} />
               ) : filteredOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="p-8 text-center text-slate-500">No orders found. Click (Generate Mock Data) to generate samples.</td>
+                  <td colSpan={9} className="p-10 text-center text-[#85858b]">
+                    No orders match the current filters
+                  </td>
                 </tr>
               ) : (
                 filteredOrders.map((order, i) => (
-                  <tr 
-                    key={order.id || i} 
+                  <tr
+                    key={order.id || i}
                     onClick={() => order.id && navigate(`/admin/orders/${order.id}`)}
-                    className="border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer"
+                    className="hover:bg-[#232325] transition-colors cursor-pointer"
                   >
-                    <td className="p-4 text-center">
-                      <input type="checkbox" className="w-4 h-4 rounded bg-white/5 border-white/10 text-blue-600 focus:ring-blue-500 cursor-pointer" />
+                    <td className="p-4 text-center" onClick={(e) => e.stopPropagation()}>
+                      <input type="checkbox" className="w-4 h-4 rounded bg-[#141415] border-[#ededed]/20 accent-[#dc2626] cursor-pointer" />
                     </td>
-                    <td className="p-4 font-mono text-blue-400 text-xs font-bold">{order.orderNumber}</td>
-                    <td className="p-4 font-bold text-white">₹{Number(order.totalAmount).toLocaleString()}</td>
+                    <td className="p-4 font-mono text-[#ededed] text-[12px] tabular-nums">
+                      {order.orderNumber}
+                    </td>
+                    <td className="p-4 font-mono font-medium text-[#ededed] text-right tabular-nums">
+                      ₹{Number(order.totalAmount).toLocaleString('en-IN')}
+                    </td>
                     <td className="p-4">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold text-white shrink-0
-                          ${['bg-emerald-600', 'bg-blue-600', 'bg-purple-600', 'bg-amber-600', 'bg-rose-600'][i % 5]}`}>
-                          {order.customerAvatar || (order.customerName ? order.customerName.substring(0,2).toUpperCase() : 'CU')}
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-7 h-7 rounded-lg bg-[#232325] border border-[#ededed]/8 flex items-center justify-center text-[11px] font-medium text-[#ededed] shrink-0">
+                          {order.customerAvatar || (order.customerName ? order.customerName.substring(0, 2).toUpperCase() : 'CU')}
                         </div>
-                        <div className="flex flex-col items-start">
-                          <span 
-                            onClick={(e) => { 
-                              e.stopPropagation(); 
+                        <div className="flex flex-col items-start min-w-0">
+                          <span
+                            onClick={(e) => {
+                              e.stopPropagation();
                               const targetId = order.customerId || order.customerPhone || order.customerEmail || order.customerName || '';
                               if (targetId) {
                                 navigate(`/admin/customers/${encodeURIComponent(targetId)}`);
                               }
                             }}
-                            title="View Customer Profile"
-                            className="font-bold text-slate-300 hover:text-blue-400 hover:underline cursor-pointer"
+                            title="View customer profile"
+                            className="font-medium text-[#ededed] hover:text-[#dc2626] cursor-pointer truncate"
                           >
                             {order.customerName || 'Customer'}
                           </span>
-                          <button 
-                            onClick={(e) => { e.stopPropagation(); handleWhatsApp(order); }}
-                            className="text-[10px] text-[#25D366] hover:text-[#128C7E] flex items-center gap-1 font-bold mt-1 px-2 py-0.5 rounded-full bg-[#25D366]/10 border border-[#25D366]/20 transition-colors"
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleWhatsApp(order);
+                            }}
+                            className="text-[11px] text-[#4cc38a] hover:underline flex items-center gap-1 mt-0.5"
                           >
-                            <MessageCircle className="w-3 h-3" /> WhatsApp
+                            <MessageCircle className="w-3 h-3" strokeWidth={1.5} />
+                            <span>WhatsApp</span>
                           </button>
                         </div>
                       </div>
                     </td>
                     <td className="p-4">{getPaymentBadge(order.paymentStatus)}</td>
                     <td className="p-4">{getFulfillmentBadge(order.fulfillmentStatus)}</td>
-                    <td className="p-4 text-slate-400 text-xs font-bold">{order.deliveryType}</td>
-                    <td className="p-4 text-slate-500 text-xs font-bold whitespace-nowrap">
-                      {new Date(order.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, {new Date(order.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+                    <td className="p-4 text-[#a1a1a6] text-[12px]">{order.deliveryType}</td>
+                    <td className="p-4 text-[#85858b] text-[12px] font-mono whitespace-nowrap tabular-nums">
+                      {new Date(order.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })},{' '}
+                      {new Date(order.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
                     </td>
                     <td className="p-4 text-center">
-                      <button 
-                        onClick={(e) => { e.stopPropagation(); handleDeleteOrder(order.id); }}
-                        className="text-slate-500 hover:text-red-400 p-2 rounded-lg hover:bg-red-500/10 transition-colors"
-                        title="Delete Invoice"
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDeleteOrder(order.id);
+                        }}
+                        className="text-[#85858b] hover:text-[#e5484d] p-1.5 rounded-lg hover:bg-[#e5484d]/10 transition-colors"
+                        title="Delete invoice"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                       </button>
                     </td>
                   </tr>
@@ -359,17 +397,17 @@ export default function OrderList() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="p-6 border-t border-white/5 flex items-center justify-between text-xs text-slate-500 uppercase tracking-widest font-bold">
-          <div className="flex items-center gap-4">
-            <span className="whitespace-nowrap">Rows per page:</span>
-            <select 
-              value={pageSize} 
-              onChange={(e) => { 
-                setPageSize(Number(e.target.value)); 
-                setCurrentPage(0); 
-                setCursors([null]); 
-              }} 
-              className="bg-[#1a1a1c] border border-white/10 rounded-md py-1 px-2 text-white outline-none cursor-pointer"
+        <div className="px-6 py-4 border-t border-[#ededed]/8 flex items-center justify-between text-[12px] text-[#85858b]">
+          <div className="flex items-center gap-3">
+            <span className="whitespace-nowrap">Rows per page</span>
+            <select
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setCurrentPage(0);
+                setCursors([null]);
+              }}
+              className="bg-[#141415] border border-[#ededed]/10 rounded-lg h-8 px-2 text-[#ededed] font-mono outline-none cursor-pointer"
             >
               <option value={25}>25</option>
               <option value={50}>50</option>
@@ -378,24 +416,23 @@ export default function OrderList() {
             </select>
           </div>
           <div className="flex gap-2 items-center">
-            <span className="mr-4">Page {currentPage + 1}</span>
-            <button 
-              onClick={() => setCurrentPage(p => p - 1)}
+            <span className="mr-2 font-mono tabular-nums">Page {currentPage + 1}</span>
+            <button
+              onClick={() => setCurrentPage((p) => p - 1)}
               disabled={currentPage === 0 || loading}
-              className="px-4 py-2 border border-white/10 rounded-full hover:bg-white/5 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-3 h-8 border border-[#ededed]/10 rounded-lg hover:bg-[#232325] hover:text-[#ededed] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Previous
             </button>
-            <button 
-              onClick={() => setCurrentPage(p => p + 1)}
+            <button
+              onClick={() => setCurrentPage((p) => p + 1)}
               disabled={!hasNextPage || loading}
-              className="px-4 py-2 border border-white/10 rounded-full hover:bg-white/5 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-3 h-8 border border-[#ededed]/10 rounded-lg hover:bg-[#232325] hover:text-[#ededed] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Next
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );

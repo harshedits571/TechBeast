@@ -1,168 +1,144 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Cpu, Zap, ShieldCheck, ArrowRight, Heart } from 'lucide-react';
+import { Cpu, Zap, ShieldCheck, ArrowRight } from 'lucide-react';
 import SEO from '../../components/ui/SEO';
 
 export default function CustomPC() {
   const [sortBy, setSortBy] = useState('lowToHigh');
 
+  const platforms = [
+    {
+      id: 'intel',
+      badge: 'Intel platform',
+      title: 'Intel Custom PC Build',
+      desc: 'Configure Intel Core and Core Ultra processors with compatible motherboards, DDR4/DDR5 memory, and GPUs from our active inventory.',
+      image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80',
+      href: '/custom-pc/builder?platform=intel',
+      buttonClass: 'bg-[#171717] hover:bg-[#262626] text-white',
+    },
+    {
+      id: 'amd',
+      badge: 'AMD Ryzen platform',
+      title: 'AMD Custom PC Build',
+      desc: 'Configure AMD Ryzen 5000 and 7000 series processors with AM4/AM5 socket motherboards and high-speed memory.',
+      image: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80',
+      href: '/custom-pc/builder?platform=amd',
+      buttonClass: 'bg-[#dc2626] hover:bg-[#b91c1c] text-white',
+    },
+  ];
+
   return (
-    <div className="bg-slate-50 text-slate-800 min-h-screen py-10 px-4 sm:px-6 lg:px-8">
-      <SEO 
+    <div className="bg-[#fafafa] text-[#171717] min-h-screen py-10 px-4 sm:px-6 lg:px-8">
+      <SEO
         title="Custom PC Builder - Tech Beast Hubli"
         description="Build your custom PC with store inventory items, live price estimates, and official PC quotations."
       />
 
-      <div className="max-w-7xl mx-auto space-y-8">
-        
+      <div className="max-w-[1440px] mx-auto space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6 bg-white p-6 rounded-2xl shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#171717]/8">
           <div>
-            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Custom PC Builder</h1>
-            <p className="text-sm text-slate-500 mt-1">Select your platform and configure a custom PC using store inventory items.</p>
+            <h1 className="text-[28px] sm:text-[32px] font-medium text-[#171717] tracking-tight">
+              Custom PC Builder
+            </h1>
+            <p className="text-[14px] text-[#525252] mt-1">
+              Select a processor platform and configure a custom build from live store inventory.
+            </p>
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-4">
-            <select 
-              value={sortBy} 
+          <div className="flex items-center gap-3">
+            <select
+              value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-slate-100 text-sm text-slate-800 border border-slate-300 rounded-xl px-4 py-2.5 focus:outline-none focus:border-red-600 transition-colors font-medium"
+              className="bg-[#fafafa] text-[13px] text-[#171717] border border-[#171717]/10 rounded-lg px-3 h-9 focus:outline-none focus:border-[#171717]/30 font-medium"
             >
-              <option value="lowToHigh">Sort by price: Low To High</option>
-              <option value="highToLow">Sort by price: High To Low</option>
+              <option value="lowToHigh">Price: Low to high</option>
+              <option value="highToLow">Price: High to low</option>
             </select>
-            <span className="text-xs text-slate-500 uppercase tracking-widest font-bold">2 Platforms</span>
+            <span className="text-[12px] font-mono text-[#737373] tabular-nums">2 platforms</span>
           </div>
         </div>
 
-        {/* Platform Selection Cards - Clean Light Theme */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto pt-2">
-          
-          {/* Intel Custom PC Build */}
-          <div className="group bg-white border border-slate-200 hover:border-blue-500 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-            <div className="p-6 relative bg-slate-50 flex items-center justify-center min-h-[260px] border-b border-slate-100">
-              <button className="absolute top-4 left-4 p-2 text-slate-400 hover:text-red-600 transition-colors">
-                <Heart className="w-5 h-5 text-slate-400 hover:fill-red-500" />
-              </button>
-              
-              <div className="relative w-full max-w-[240px] aspect-square flex items-center justify-center">
-                <img 
-                  src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80" 
-                  alt="Intel Custom PC" 
-                  className="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute -bottom-3 -left-3 bg-blue-600 text-white px-3 py-1.5 rounded-xl shadow-md flex items-center gap-2 border border-blue-400/30">
-                  <span className="font-bold text-xs tracking-wider uppercase">Intel Platform</span>
+        {/* Platform Selection Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          {platforms.map((platform) => (
+            <div
+              key={platform.id}
+              className="bg-white border border-[#171717]/8 hover:border-[#171717]/20 rounded-2xl overflow-hidden transition-colors flex flex-col justify-between"
+            >
+              <div className="p-6 bg-[#fafafa] flex items-center justify-center min-h-[240px] border-b border-[#171717]/8 relative">
+                <div className="w-full max-w-[220px] aspect-square flex items-center justify-center">
+                  <img
+                    src={platform.image}
+                    alt={platform.title}
+                    className="w-full h-full object-cover rounded-xl"
+                  />
                 </div>
-              </div>
-            </div>
-
-            <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
-              <div>
-                <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Intel Custom PC Build
-                </h3>
-                <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                  Configure Intel Core & Core Ultra processors with supported motherboards, DDR4/DDR5 memory, and GPUs from our store inventory.
-                </p>
+                <span className="absolute bottom-4 left-4 bg-[#171717] text-white px-2.5 py-1 rounded-md text-[12px] font-medium">
+                  {platform.badge}
+                </span>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div className="p-6 flex flex-col justify-between flex-1 space-y-5">
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-widest block font-bold">Estimated Starting Price</span>
-                  <span className="text-lg font-bold text-slate-900">From ₹50,000</span>
+                  <h3 className="text-[20px] font-medium text-[#171717]">{platform.title}</h3>
+                  <p className="text-[14px] text-[#525252] mt-1.5 leading-relaxed">{platform.desc}</p>
                 </div>
 
-                <Link 
-                  to="/custom-pc/builder?platform=intel" 
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-md shadow-blue-500/20"
-                >
-                  Configure Build <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
+                <div className="pt-4 border-t border-[#171717]/8 flex items-center justify-between gap-4">
+                  <div>
+                    <span className="text-[12px] text-[#737373] block">Starting from</span>
+                    <span className="text-[18px] font-mono font-semibold text-[#171717] tabular-nums">
+                      ₹50,000
+                    </span>
+                  </div>
 
-          {/* AMD Custom PC Build */}
-          <div className="group bg-white border border-slate-200 hover:border-red-500 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-            <div className="p-6 relative bg-slate-50 flex items-center justify-center min-h-[260px] border-b border-slate-100">
-              <button className="absolute top-4 left-4 p-2 text-slate-400 hover:text-red-600 transition-colors">
-                <Heart className="w-5 h-5 text-slate-400 hover:fill-red-500" />
-              </button>
-              
-              <div className="relative w-full max-w-[240px] aspect-square flex items-center justify-center">
-                <img 
-                  src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80" 
-                  alt="AMD Custom PC" 
-                  className="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute -bottom-3 -left-3 bg-red-600 text-white px-3 py-1.5 rounded-xl shadow-md flex items-center gap-2 border border-red-400/30">
-                  <span className="font-bold text-xs tracking-wider uppercase">AMD Ryzen Platform</span>
+                  <Link
+                    to={platform.href}
+                    className={`${platform.buttonClass} px-4 h-10 rounded-lg font-medium text-[13px] inline-flex items-center gap-2 transition-colors`}
+                  >
+                    <span>Configure build</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  </Link>
                 </div>
               </div>
             </div>
+          ))}
+        </div>
 
-            <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
-              <div>
-                <h3 className="text-xl font-bold text-slate-900 group-hover:text-red-600 transition-colors">
-                  AMD Custom PC Build
-                </h3>
-                <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                  Configure AMD Ryzen 5000/7000 series processors with AM4/AM5 socket motherboards and high-speed memory.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+        {/* Feature Highlights */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
+          {[
+            {
+              icon: Cpu,
+              title: 'Live store inventory',
+              desc: 'Components are pulled directly from our active Hubli stock and catalog.',
+            },
+            {
+              icon: Zap,
+              title: 'Itemized pricing',
+              desc: 'See the exact price for every part in real time as you configure.',
+            },
+            {
+              icon: ShieldCheck,
+              title: 'Quotation & assembly',
+              desc: 'Generate an official PDF/shareable quotation for in-store assembly and testing.',
+            },
+          ].map((feat) => {
+            const Icon = feat.icon;
+            return (
+              <div key={feat.title} className="bg-white border border-[#171717]/8 p-6 rounded-xl flex items-start gap-4">
+                <div className="p-2.5 bg-[#f4f4f5] text-[#171717] rounded-lg shrink-0">
+                  <Icon className="w-5 h-5" strokeWidth={1.5} />
+                </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-widest block font-bold">Estimated Starting Price</span>
-                  <span className="text-lg font-bold text-slate-900">From ₹50,000</span>
+                  <h4 className="text-[15px] font-medium text-[#171717]">{feat.title}</h4>
+                  <p className="text-[13px] text-[#525252] mt-1 leading-relaxed">{feat.desc}</p>
                 </div>
-
-                <Link 
-                  to="/custom-pc/builder?platform=amd" 
-                  className="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-md shadow-red-500/20"
-                >
-                  Configure Build <ArrowRight className="w-4 h-4" />
-                </Link>
               </div>
-            </div>
-          </div>
-
+            );
+          })}
         </div>
-
-        {/* Feature Highlights - Clean White */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
-          <div className="bg-white border border-slate-200 p-6 rounded-2xl flex items-start gap-4 shadow-sm">
-            <div className="p-3 bg-blue-50 text-blue-600 rounded-xl border border-blue-100 shrink-0">
-              <Cpu className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900">Store Inventory Sourced</h4>
-              <p className="text-xs text-slate-500 mt-1">Components are fetched directly from our store's active inventory and catalog.</p>
-            </div>
-          </div>
-
-          <div className="bg-white border border-slate-200 p-6 rounded-2xl flex items-start gap-4 shadow-sm">
-            <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100 shrink-0">
-              <Zap className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900">Live Itemized Pricing</h4>
-              <p className="text-xs text-slate-500 mt-1">Clear price for each component shown in real-time as you customize your PC.</p>
-            </div>
-          </div>
-
-          <div className="bg-white border border-slate-200 p-6 rounded-2xl flex items-start gap-4 shadow-sm">
-            <div className="p-3 bg-purple-50 text-purple-600 rounded-xl border border-purple-100 shrink-0">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900">Store Quotation & Assembly</h4>
-              <p className="text-xs text-slate-500 mt-1">Get an instant official PC quotation to bring to our store for assembly and testing.</p>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   );

@@ -396,7 +396,7 @@ export default function OfflineSale() {
   // --- INVOICE VIEW (PRINTABLE) ---
   if (invoiceGenerated) {
     return (
-      <div className="bg-white min-h-screen print:min-h-[95vh] print:flex print:flex-col text-black p-8 max-w-4xl mx-auto shadow-2xl relative print:shadow-none print:p-0 print:m-0">
+      <div className="bg-white min-h-screen print:min-h-[95vh] print:flex print:flex-col text-black p-8 max-w-4xl mx-auto  relative print:shadow-none print:p-0 print:m-0">
         
         {/* Preview Mode Banner */}
         {isPreview && (
@@ -431,7 +431,7 @@ export default function OfflineSale() {
           {customerEmail && (
             <button 
               onClick={() => setShowSendEmailModal(true)} 
-              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2 shadow-md transition-colors"
+              className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2 shadow-md transition-colors"
             >
               <Mail className="h-4 w-4" /> Email Invoice
             </button>
@@ -442,7 +442,7 @@ export default function OfflineSale() {
           >
             <MessageCircle className="h-4 w-4" /> WhatsApp
           </button>
-          <button onClick={handlePrint} className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full font-bold text-sm flex items-center gap-2 shadow-md transition-colors">
+          <button onClick={handlePrint} className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-5 py-2 rounded-full font-bold text-sm flex items-center gap-2 shadow-md transition-colors">
             <Printer className="h-4 w-4" /> Print Invoice
           </button>
         </div>
@@ -562,7 +562,7 @@ export default function OfflineSale() {
         {/* Automatic Confirmation Prompt when Customer Email exists */}
         {showEmailConfirmPrompt && (
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 print:hidden">
-            <div className="bg-[#0d0d0e] border border-white/10 rounded-2xl w-full max-w-md p-6 text-white shadow-2xl space-y-5 animate-fade-in text-center">
+            <div className="bg-[#19191b] border border-[#ededed]/10 rounded-2xl w-full max-w-md p-6 text-white  space-y-5 animate-fade-in text-center">
               <div className="w-14 h-14 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-full flex items-center justify-center mx-auto">
                 <Mail className="w-7 h-7" />
               </div>
@@ -577,7 +577,7 @@ export default function OfflineSale() {
                 <button
                   type="button"
                   onClick={() => setShowEmailConfirmPrompt(false)}
-                  className="flex-1 px-4 py-2.5 rounded-xl border border-white/10 text-slate-300 hover:bg-white/5 font-bold text-sm transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-[#ededed]/10 text-slate-300 hover:bg-white/5 font-bold text-sm transition-colors"
                 >
                   No, Skip
                 </button>
@@ -587,7 +587,7 @@ export default function OfflineSale() {
                     setShowEmailConfirmPrompt(false);
                     setShowSendEmailModal(true);
                   }}
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-900/30 transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-[#dc2626] hover:bg-[#b91c1c] text-white font-bold text-sm  transition-colors flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" /> Yes, Send Email
                 </button>
@@ -619,82 +619,129 @@ export default function OfflineSale() {
 
   // --- POS VIEW ---
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-20">
-      <div className="flex items-center gap-4">
-        <Link to="/admin/orders" className="text-slate-500 hover:text-white transition-colors">
-          <ArrowLeft className="h-6 w-6" />
+    <div className="space-y-6 max-w-6xl mx-auto pb-20 text-[#ededed]">
+      <div className="flex items-center gap-3">
+        <Link
+          to="/admin/orders"
+          className="text-[#85858b] hover:text-[#ededed] p-2 rounded-lg hover:bg-[#19191b] transition-colors"
+          aria-label="Back to orders"
+        >
+          <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-3">
-            <ShoppingBag className="h-6 w-6 text-emerald-500" />
-            {isEditing ? `Edit Invoice: ${orderId}` : 'New Offline Sale (POS)'}
+          <h1 className="text-[28px] font-medium tracking-tight text-[#ededed]">
+            {isEditing ? `Edit invoice ${orderId}` : 'New POS sale'}
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
-            {isEditing ? 'Update the details and save to automatically adjust inventory.' : 'Generate an invoice and automatically deduct stock.'}
+          <p className="text-[13px] text-[#85858b] mt-0.5">
+            {isEditing
+              ? 'Update details and save to adjust inventory automatically'
+              : 'Create an in-store invoice and deduct stock'}
           </p>
         </div>
       </div>
 
-      <form onSubmit={handleCheckout} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
+      <form onSubmit={handleCheckout} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column - Details */}
         <div className="lg:col-span-2 space-y-6">
-
           {/* Customer Details */}
-          <div className="bg-[#0d0d0e] p-6 rounded-2xl border border-white/10 shadow-xl">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
-              <User className="h-4 w-4" /> Customer Details
+          <div className="bg-[#19191b] p-6 rounded-xl border border-[#ededed]/8">
+            <h2 className="text-[15px] font-medium text-[#ededed] mb-4 flex items-center gap-2">
+              <User className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+              <span>Customer details</span>
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <input required type="text" placeholder="Customer Name *" value={customerName} onChange={e => setCustomerName(e.target.value)} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500" />
-              <input required type="tel" placeholder="Phone Number *" value={customerPhone} onChange={handlePhoneChange} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500" />
-              <input type="email" placeholder="Email Address (Optional)" value={customerEmail} onChange={e => setCustomerEmail(e.target.value)} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500" />
-              <select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value)} className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 [&>option]:bg-[#1a1a1c]">
-                <option value="Cash">Paid via Cash</option>
-                <option value="UPI">Paid via UPI (PhonePe, GPay, etc.)</option>
-                <option value="Credit/Debit Card">Paid via Credit/Debit Card</option>
-                <option value="Bank Transfer">Paid via Bank Transfer</option>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <input
+                required
+                type="text"
+                placeholder="Customer name *"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                className="bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[13px] text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25"
+              />
+              <input
+                required
+                type="tel"
+                placeholder="Phone number *"
+                value={customerPhone}
+                onChange={handlePhoneChange}
+                className="bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[13px] font-mono tabular-nums text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25"
+              />
+              <input
+                type="email"
+                placeholder="Email (optional)"
+                value={customerEmail}
+                onChange={(e) => setCustomerEmail(e.target.value)}
+                className="bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[13px] text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25"
+              />
+              <select
+                value={paymentMethod}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+                className="bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[13px] text-[#ededed] focus:outline-none focus:border-[#ededed]/25 [&>option]:bg-[#19191b]"
+              >
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI (PhonePe, GPay)</option>
+                <option value="Credit/Debit Card">Credit / Debit Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
               </select>
-              <input type="text" placeholder="Customer Address (Optional)" value={customerAddress} onChange={e => setCustomerAddress(e.target.value)} className="md:col-span-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500" />
+              <input
+                type="text"
+                placeholder="Address (optional)"
+                value={customerAddress}
+                onChange={(e) => setCustomerAddress(e.target.value)}
+                className="md:col-span-2 bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[13px] text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25"
+              />
             </div>
           </div>
 
           {/* Product Selection */}
-          <div className="bg-[#0d0d0e] p-6 rounded-2xl border border-white/10 shadow-xl relative z-20">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
-              <Package className="h-4 w-4" /> Add Laptops / Products
+          <div className="bg-[#19191b] p-6 rounded-xl border border-[#ededed]/8 relative z-20">
+            <h2 className="text-[15px] font-medium text-[#ededed] mb-4 flex items-center gap-2">
+              <Package className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+              <span>Products</span>
             </h2>
 
-            <div className="flex flex-col sm:flex-row gap-4 items-start mb-4 relative">
+            <div className="flex flex-col sm:flex-row gap-3 items-start mb-4 relative">
               <div className="w-full relative">
                 <input
                   type="text"
-                  placeholder="Type product name or custom item..."
+                  placeholder="Search inventory or enter custom item"
                   value={searchQuery}
-                  onChange={e => { setSearchQuery(e.target.value); setShowSuggestions(true); }}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setShowSuggestions(true);
+                  }}
                   onFocus={() => setShowSuggestions(true)}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[13px] text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25"
                 />
 
-                {/* Autocomplete Dropdown */}
                 {showSuggestions && searchQuery.trim().length > 0 && (
                   <>
-                    <div className="fixed inset-0 z-40" onClick={() => setShowSuggestions(false)}></div>
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-[#1a1a1c] border border-white/10 rounded-xl shadow-2xl max-h-60 overflow-y-auto z-50">
-                      {products.filter(p => p.title.toLowerCase().includes(searchQuery.toLowerCase())).length > 0 ? (
-                        products.filter(p => p.title.toLowerCase().includes(searchQuery.toLowerCase())).map(p => (
-                          <div key={p.id} onClick={() => handleAddProduct(p)} className="p-3 hover:bg-white/10 cursor-pointer border-b border-white/5 last:border-0 flex justify-between items-center">
-                            <div>
-                              <p className="text-sm font-bold text-white">{p.title}</p>
-                              <p className="text-xs text-slate-500">
-                                Stock: {p.stock ?? 0} {Number(p.stock) <= 0 ? <span className="text-amber-400 font-medium">(0 in system)</span> : ''} | SKU: {p.sku || 'N/A'}
-                              </p>
+                    <div className="fixed inset-0 z-40" onClick={() => setShowSuggestions(false)} />
+                    <div className="absolute top-full left-0 right-0 mt-1.5 bg-[#19191b] border border-[#ededed]/12 rounded-xl  max-h-60 overflow-y-auto z-50">
+                      {products.filter((p) => p.title.toLowerCase().includes(searchQuery.toLowerCase())).length > 0 ? (
+                        products
+                          .filter((p) => p.title.toLowerCase().includes(searchQuery.toLowerCase()))
+                          .map((p) => (
+                            <div
+                              key={p.id}
+                              onClick={() => handleAddProduct(p)}
+                              className="p-3 hover:bg-[#232325] cursor-pointer border-b border-[#ededed]/6 last:border-0 flex justify-between items-center gap-3"
+                            >
+                              <div className="min-w-0">
+                                <p className="text-[13px] font-medium text-[#ededed] truncate">{p.title}</p>
+                                <p className="text-[12px] font-mono text-[#85858b] tabular-nums">
+                                  Stock: {p.stock ?? 0} · SKU: {p.sku || 'N/A'}
+                                </p>
+                              </div>
+                              <span className="text-[#4cc38a] font-mono font-medium text-[13px] tabular-nums shrink-0">
+                                ₹{Number(p.price).toLocaleString('en-IN')}
+                              </span>
                             </div>
-                            <span className="text-emerald-400 font-bold text-sm">₹{Number(p.price).toLocaleString()}</span>
-                          </div>
-                        ))
+                          ))
                       ) : (
-                        <div className="p-4 text-sm text-slate-400 italic">No matching products in inventory. Add as custom item.</div>
+                        <div className="p-4 text-[13px] text-[#85858b]">
+                          No matching inventory items. Enter a price and click Add for a custom item.
+                        </div>
                       )}
                     </div>
                   </>
@@ -702,72 +749,72 @@ export default function OfflineSale() {
               </div>
 
               <div className="w-full sm:w-32 relative shrink-0">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">₹</span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#85858b] text-[13px] font-mono">₹</span>
                 <input
                   type="number"
                   min="0"
                   placeholder="Price"
                   value={customPrice}
-                  onChange={e => setCustomPrice(e.target.value === '' ? '' : Number(e.target.value))}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl pl-7 pr-3 py-3 text-sm text-white focus:outline-none focus:border-blue-500"
+                  onChange={(e) => setCustomPrice(e.target.value === '' ? '' : Number(e.target.value))}
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg pl-7 pr-3 h-10 text-[13px] font-mono tabular-nums text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => handleAddProduct()}
-                className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shrink-0"
+                className="w-full sm:w-auto bg-[#232325] hover:bg-[#2c2c2e] border border-[#ededed]/10 text-[#ededed] px-5 h-10 rounded-lg text-[13px] font-medium transition-colors shrink-0"
               >
                 Add
               </button>
             </div>
 
-            {/* Selected Products List */}
             {selectedProducts.length > 0 && (
-              <div className="space-y-3 mt-6">
-                <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Added Items</h3>
+              <div className="space-y-3 mt-5">
+                <h3 className="text-[12px] text-[#85858b]">Added items</h3>
                 {selectedProducts.map((p, idx) => (
-                  <div key={idx} className="flex flex-col bg-white/5 border border-white/10 p-4 rounded-xl gap-3">
-                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0">
+                  <div key={idx} className="flex flex-col bg-[#141415] border border-[#ededed]/8 p-4 rounded-xl gap-3">
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                       <div>
-                        <p className="text-sm font-bold text-white">{p.title}</p>
-                        <p className="text-xs text-slate-400">
-                          {p.id ? `Inventory Item | SKU: ${p.sku || 'N/A'}` : 'Custom Item (No stock deduction)'}
+                        <p className="text-[14px] font-medium text-[#ededed]">{p.title}</p>
+                        <p className="text-[12px] font-mono text-[#85858b]">
+                          {p.id ? `Inventory · SKU: ${p.sku || 'N/A'}` : 'Custom item'}
                         </p>
                       </div>
                       <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
-                        <span className="text-sm font-bold text-white">₹{Number(p.price).toLocaleString()}</span>
+                        <span className="text-[14px] font-mono font-medium text-[#ededed] tabular-nums">
+                          ₹{Number(p.price).toLocaleString('en-IN')}
+                        </span>
                         <button
                           type="button"
                           onClick={() => setSelectedProducts(selectedProducts.filter((_, i) => i !== idx))}
-                          className="text-red-400 hover:text-red-300 text-sm p-1 font-bold"
+                          className="text-[#e5484d] hover:underline text-[12px] font-medium"
                         >
                           Remove
                         </button>
                       </div>
                     </div>
-                    {/* Device Details Inputs */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <input
                         type="text"
-                        placeholder="Serial Number / IMEI"
+                        placeholder="Serial number / IMEI"
                         value={p.serialNumber || ''}
                         onChange={(e) => {
                           const newProds = [...selectedProducts];
                           newProds[idx].serialNumber = e.target.value;
                           setSelectedProducts(newProds);
                         }}
-                        className="bg-[#0d0d0e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                        className="bg-[#19191b] border border-[#ededed]/10 rounded-lg px-3 h-9 text-[12px] font-mono text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25"
                       />
                       <input
                         type="text"
-                        placeholder="Condition Notes (e.g. Minor scratch)"
+                        placeholder="Condition notes"
                         value={p.conditionNote || ''}
                         onChange={(e) => {
                           const newProds = [...selectedProducts];
                           newProds[idx].conditionNote = e.target.value;
                           setSelectedProducts(newProds);
                         }}
-                        className="bg-[#0d0d0e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                        className="bg-[#19191b] border border-[#ededed]/10 rounded-lg px-3 h-9 text-[12px] text-[#ededed] placeholder-[#85858b] focus:outline-none focus:border-[#ededed]/25"
                       />
                     </div>
                   </div>
@@ -777,33 +824,47 @@ export default function OfflineSale() {
           </div>
 
           {/* Extended Warranty */}
-          <div className="bg-[#0d0d0e] p-6 rounded-2xl border border-white/10 shadow-xl">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-blue-500" /> Extended Warranty
+          <div className="bg-[#19191b] p-6 rounded-xl border border-[#ededed]/8">
+            <h2 className="text-[15px] font-medium text-[#ededed] mb-4 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+              <span>Extended warranty</span>
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <select value={warrantyType} onChange={handleWarrantyTypeChange} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 cursor-pointer">
-                <option value="none" className="bg-[#0d0d0e]">None (Standard 3 Months)</option>
-                <option value="6_months" className="bg-[#0d0d0e]">6 Months</option>
-                <option value="1_year" className="bg-[#0d0d0e]">1 Year</option>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <select
+                value={warrantyType}
+                onChange={handleWarrantyTypeChange}
+                className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[13px] text-[#ededed] focus:outline-none focus:border-[#ededed]/25 cursor-pointer"
+              >
+                <option value="none" className="bg-[#19191b]">None (Standard 3 months)</option>
+                <option value="6_months" className="bg-[#19191b]">6 Months</option>
+                <option value="1_year" className="bg-[#19191b]">1 Year</option>
               </select>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">₹</span>
-                <input type="number" min="0" value={warrantyPrice} onChange={e => setWarrantyPrice(Number(e.target.value))} disabled={warrantyType === 'none'} className="w-full bg-white/5 border border-white/10 rounded-xl pl-8 pr-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 disabled:opacity-50" placeholder="Price" />
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#85858b] font-mono text-[13px]">₹</span>
+                <input
+                  type="number"
+                  min="0"
+                  value={warrantyPrice}
+                  onChange={(e) => setWarrantyPrice(Number(e.target.value))}
+                  disabled={warrantyType === 'none'}
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg pl-8 pr-3.5 h-10 text-[13px] font-mono tabular-nums text-[#ededed] focus:outline-none focus:border-[#ededed]/25 disabled:opacity-40"
+                  placeholder="Price"
+                />
               </div>
             </div>
           </div>
 
           {/* Free Accessories Selection */}
-          <div className="bg-[#0d0d0e] p-6 rounded-2xl border border-white/10 shadow-xl">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
-              <Gift className="h-4 w-4 text-amber-500" /> Included Free Accessories
+          <div className="bg-[#19191b] p-6 rounded-xl border border-[#ededed]/8">
+            <h2 className="text-[15px] font-medium text-[#ededed] mb-4 flex items-center gap-2">
+              <Gift className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+              <span>Included accessories</span>
             </h2>
 
             {accessoryCombos.length > 0 && (
-              <div className="mb-6">
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Apply Accessory Combo</label>
-                <select 
+              <div className="mb-4">
+                <label className="block text-[12px] text-[#85858b] mb-1.5">Apply accessory combo</label>
+                <select
                   onChange={(e) => {
                     const val = e.target.value;
                     if (!val) return;
@@ -813,15 +874,15 @@ export default function OfflineSale() {
                         .filter((invItem: any) => combo.items.includes(invItem.id) || combo.items.includes(invItem.name))
                         .map((invItem: any) => invItem.id);
 
-                      setSelectedAccessories(prev => Array.from(new Set([...prev, ...matchingIds])));
+                      setSelectedAccessories((prev) => Array.from(new Set([...prev, ...matchingIds])));
                     }
-                    e.target.value = "";
+                    e.target.value = '';
                   }}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 cursor-pointer"
+                  className="w-full bg-[#141415] border border-[#ededed]/10 rounded-lg px-3.5 h-10 text-[13px] text-[#ededed] focus:outline-none focus:border-[#ededed]/25 cursor-pointer"
                 >
-                  <option value="" className="bg-[#0d0d0e]">-- Select a Combo to apply --</option>
+                  <option value="" className="bg-[#19191b]">Select a combo</option>
                   {accessoryCombos.map((combo: any) => (
-                    <option key={combo.id} value={combo.id} className="bg-[#0d0d0e]">
+                    <option key={combo.id} value={combo.id} className="bg-[#19191b]">
                       {combo.name} ({combo.items?.length || 0} items)
                     </option>
                   ))}
@@ -829,97 +890,125 @@ export default function OfflineSale() {
               </div>
             )}
 
-            <p className="text-xs text-slate-500 mb-4">Select items to give for free. They will be deducted from inventory.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-64 overflow-y-auto custom-scrollbar pr-2">
-              {inventory.map(item => (
-                <label key={item.id} className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${selectedAccessories.includes(item.id) ? 'border-emerald-500 bg-emerald-500/10' : 'border-white/10 bg-white/5 hover:bg-white/10'}`}>
-                  <input type="checkbox" checked={selectedAccessories.includes(item.id)} onChange={() => toggleAccessory(item.id)} className="w-4 h-4 rounded bg-black/50 border-white/20 text-emerald-500 focus:ring-emerald-500" />
-                  <div>
-                    <p className="text-sm font-bold text-white leading-tight">{item.name}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      {item.quantity ?? 0} in stock {Number(item.quantity) <= 0 ? <span className="text-amber-400 font-medium">(0 in system)</span> : ''}
+            <p className="text-[12px] text-[#85858b] mb-3">
+              Selected accessories are deducted from stock automatically.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1">
+              {inventory.map((item) => (
+                <label
+                  key={item.id}
+                  className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
+                    selectedAccessories.includes(item.id)
+                      ? 'border-[#4cc38a]/40 bg-[#4cc38a]/10'
+                      : 'border-[#ededed]/8 bg-[#141415] hover:bg-[#232325]'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedAccessories.includes(item.id)}
+                    onChange={() => toggleAccessory(item.id)}
+                    className="w-4 h-4 rounded border-[#ededed]/20 accent-[#4cc38a]"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-medium text-[#ededed] leading-tight truncate">{item.name}</p>
+                    <p className="text-[12px] font-mono text-[#85858b] mt-0.5 tabular-nums">
+                      {item.quantity ?? 0} in stock
                     </p>
                   </div>
                 </label>
               ))}
             </div>
           </div>
-
         </div>
 
         {/* Right Column - Summary */}
         <div>
-          <div className="bg-[#0d0d0e] p-6 rounded-2xl border border-white/10 shadow-xl sticky top-24">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">Order Summary</h2>
+          <div className="bg-[#19191b] p-6 rounded-xl border border-[#ededed]/8 sticky top-24">
+            <h2 className="text-[15px] font-medium text-[#ededed] mb-4">Order summary</h2>
 
-            <div className="space-y-4 mb-6">
+            <div className="space-y-3 mb-5">
               {selectedProducts.length > 0 ? (
                 selectedProducts.map((p, i) => (
-                  <div key={i} className="flex justify-between text-sm">
-                    <span className="text-slate-300 line-clamp-1 flex-1 pr-4">{p.title}</span>
-                    <span className="text-white font-bold whitespace-nowrap">₹{Number(p.price).toLocaleString()}</span>
+                  <div key={i} className="flex justify-between text-[13px] gap-3">
+                    <span className="text-[#a1a1a6] line-clamp-1 flex-1">{p.title}</span>
+                    <span className="text-[#ededed] font-mono font-medium tabular-nums whitespace-nowrap">
+                      ₹{Number(p.price).toLocaleString('en-IN')}
+                    </span>
                   </div>
                 ))
               ) : (
-                <div className="text-sm text-slate-600 italic">No products added</div>
+                <div className="text-[13px] text-[#85858b]">No items added</div>
               )}
 
               {warrantyType !== 'none' && (
-                <div className="flex justify-between text-sm">
-                  <span className="text-slate-300 line-clamp-1 flex-1 pr-4">Warranty ({warrantyType === '6_months' ? '6 Months' : '1 Year'})</span>
-                  <span className="text-white font-bold whitespace-nowrap">₹{warrantyPrice.toLocaleString()}</span>
+                <div className="flex justify-between text-[13px] gap-3">
+                  <span className="text-[#a1a1a6] line-clamp-1 flex-1">
+                    Warranty ({warrantyType === '6_months' ? '6 months' : '1 year'})
+                  </span>
+                  <span className="text-[#ededed] font-mono font-medium tabular-nums whitespace-nowrap">
+                    ₹{warrantyPrice.toLocaleString('en-IN')}
+                  </span>
                 </div>
               )}
 
-              {selectedAccessoriesData.map(acc => (
-                <div key={acc.id} className="flex justify-between text-sm">
-                  <span className="text-slate-400 line-clamp-1 flex-1 pr-4 text-xs">+ {acc.name}</span>
-                  <span className="text-emerald-500 font-bold text-xs whitespace-nowrap">FREE</span>
+              {selectedAccessoriesData.map((acc) => (
+                <div key={acc.id} className="flex justify-between text-[12px] gap-3">
+                  <span className="text-[#85858b] line-clamp-1 flex-1">+ {acc.name}</span>
+                  <span className="text-[#4cc38a] font-medium whitespace-nowrap">Included</span>
                 </div>
               ))}
             </div>
 
-            <div className="border-t border-white/10 pt-4 mb-6 space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-xs text-slate-400 font-bold uppercase">Subtotal</span>
-                <span className="text-sm text-slate-300">₹{subTotal.toLocaleString()}</span>
+            <div className="border-t border-[#ededed]/8 pt-4 mb-5 space-y-3">
+              <div className="flex justify-between items-center text-[13px]">
+                <span className="text-[#85858b]">Subtotal</span>
+                <span className="font-mono text-[#ededed] tabular-nums">₹{subTotal.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-xs text-slate-400 font-bold uppercase">Extra Discount</span>
-                <input type="number" min="0" value={discountAmount} onChange={e => setDiscountAmount(Number(e.target.value))} className="w-24 bg-white/5 border border-white/10 rounded px-2 py-1 text-right text-sm text-white focus:outline-none focus:border-blue-500" />
+              <div className="flex justify-between items-center text-[13px]">
+                <span className="text-[#85858b]">Discount</span>
+                <input
+                  type="number"
+                  min="0"
+                  value={discountAmount}
+                  onChange={(e) => setDiscountAmount(Number(e.target.value))}
+                  className="w-24 bg-[#141415] border border-[#ededed]/10 rounded-lg px-2.5 h-8 text-right text-[13px] font-mono tabular-nums text-[#ededed] focus:outline-none focus:border-[#ededed]/25"
+                />
               </div>
             </div>
 
-            <div className="border-t border-white/10 pt-4 mb-8">
-              <div className="flex justify-between items-end">
-                <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">Total Pay</span>
-                <span className="text-3xl font-bold text-white tracking-tight">₹{total.toLocaleString()}</span>
+            <div className="border-t border-[#ededed]/8 pt-4 mb-6">
+              <div className="flex justify-between items-baseline">
+                <span className="text-[13px] text-[#a1a1a6]">Total</span>
+                <span className="text-[28px] font-mono font-medium text-[#ededed] tabular-nums">
+                  ₹{total.toLocaleString('en-IN')}
+                </span>
               </div>
             </div>
 
-            <div className="space-y-3 mt-6">
+            <div className="space-y-2.5">
               <button
                 type="button"
                 onClick={handlePreview}
                 disabled={selectedProducts.length === 0}
-                className="w-full bg-white/10 hover:bg-white/15 border border-white/10 disabled:opacity-50 text-white p-3.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors text-sm"
+                className="w-full bg-[#232325] hover:bg-[#2c2c2e] border border-[#ededed]/10 disabled:opacity-40 text-[#ededed] h-10 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-[13px]"
               >
-                <Eye className="w-4 h-4 text-blue-400" />
-                Live Preview Invoice (No Save)
+                <Eye className="w-4 h-4 text-[#85858b]" strokeWidth={1.5} />
+                <span>Preview invoice</span>
               </button>
 
               <button
                 type="submit"
-                disabled={isSubmitting || (selectedProducts.length === 0)}
-                className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white p-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors shadow-xl shadow-emerald-900/20 text-base"
+                disabled={isSubmitting || selectedProducts.length === 0}
+                className="w-full bg-[#dc2626] hover:bg-[#b91c1c] disabled:opacity-40 text-white h-11 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-[14px]"
               >
-                <Printer className="w-5 h-5" />
-                {isSubmitting ? 'Processing...' : isEditing ? 'Update & Complete Sale' : 'Generate & Complete Sale'}
+                <Printer className="w-4 h-4" strokeWidth={1.5} />
+                <span>
+                  {isSubmitting ? 'Processing...' : isEditing ? 'Update & complete sale' : 'Complete sale & print'}
+                </span>
               </button>
             </div>
           </div>
         </div>
-
       </form>
     </div>
   );

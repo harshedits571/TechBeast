@@ -218,7 +218,7 @@ export default function PrebuiltForm() {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12">
       {/* Top Header */}
-      <div className="flex items-center justify-between border-b border-white/5 pb-4">
+      <div className="flex items-center justify-between border-b border-[#ededed]/8 pb-4">
         <button 
           onClick={() => navigate('/admin/prebuilt-pcs')}
           className="text-slate-400 hover:text-white flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-colors"
@@ -234,8 +234,8 @@ export default function PrebuiltForm() {
       <form onSubmit={handleSubmit} className="space-y-8">
         
         {/* SECTION 1: BASIC DESKTOP INFORMATION */}
-        <div className="bg-[#141415] border border-white/5 rounded-2xl p-6 space-y-6">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-white/5 pb-3">
+        <div className="bg-[#141415] border border-[#ededed]/8 rounded-2xl p-6 space-y-6">
+          <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-[#ededed]/8 pb-3">
             1. Desktop Overview & Pricing
           </h2>
 
@@ -249,7 +249,7 @@ export default function PrebuiltForm() {
                 onChange={handleChange}
                 placeholder="e.g. ADLER FLUX GAMING PREBUILT"
                 required
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -262,7 +262,7 @@ export default function PrebuiltForm() {
                 onChange={handleChange}
                 placeholder="98500"
                 required
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -274,7 +274,7 @@ export default function PrebuiltForm() {
                 value={formData.oldPrice}
                 onChange={handleChange}
                 placeholder="108000"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -284,7 +284,7 @@ export default function PrebuiltForm() {
                 name="status"
                 value={formData.status}
                 onChange={handleChange}
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               >
                 <option value="In Stock">In Stock</option>
                 <option value="Pre-Order">Pre-Order / Custom Build</option>
@@ -293,7 +293,7 @@ export default function PrebuiltForm() {
               </select>
             </div>
 
-            <div className="space-y-2 md:col-span-2 border-t border-white/5 pt-4">
+            <div className="space-y-2 md:col-span-2 border-t border-[#ededed]/8 pt-4">
               <label className="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-2">Desktop Images</label>
               <ImageUpload 
                 images={formData.imageUrls || []} 
@@ -304,8 +304,8 @@ export default function PrebuiltForm() {
         </div>
 
         {/* SECTION 2: BASE HARDWARE SPECIFICATIONS */}
-        <div className="bg-[#141415] border border-white/5 rounded-2xl p-6 space-y-6">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-white/5 pb-3">
+        <div className="bg-[#141415] border border-[#ededed]/8 rounded-2xl p-6 space-y-6">
+          <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-[#ededed]/8 pb-3">
             2. Base Hardware Specifications (Appears in "Review Your PreBuilt")
           </h2>
 
@@ -318,7 +318,7 @@ export default function PrebuiltForm() {
                 value={formData.cabinet}
                 onChange={handleChange}
                 placeholder="e.g. Ant Esports Crystal X6 ATX Mid Tower With 6 ARGB Fans"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -330,7 +330,7 @@ export default function PrebuiltForm() {
                 value={formData.processor}
                 onChange={handleChange}
                 placeholder="e.g. AMD RYZEN 5 9600X (Upto 5.4GHz, 6 Cores- 12 Threads)"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -342,7 +342,7 @@ export default function PrebuiltForm() {
                 value={formData.motherboard}
                 onChange={handleChange}
                 placeholder="e.g. B850 GAMING X WiFi6E"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -354,7 +354,7 @@ export default function PrebuiltForm() {
                 value={formData.gpu}
                 onChange={handleChange}
                 placeholder="e.g. RADEON RX 9060 XT 16GB GDDR6 128 Bit Dual Fan"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -366,7 +366,7 @@ export default function PrebuiltForm() {
                 value={formData.psu}
                 onChange={handleChange}
                 placeholder="e.g. Deepcool 750 WATT 80 PLUS GOLD ATX 3.1"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -378,7 +378,7 @@ export default function PrebuiltForm() {
                 value={formData.ram}
                 onChange={handleChange}
                 placeholder="e.g. 16GB DDR5 6000 MHZ CORSAIR/GSKILL"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -390,7 +390,7 @@ export default function PrebuiltForm() {
                 value={formData.cooler}
                 onChange={handleChange}
                 placeholder="e.g. AORUS WATERFORCE II 240 ARGB Liquid CPU Cooler"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -402,7 +402,7 @@ export default function PrebuiltForm() {
                 value={formData.primarySsd}
                 onChange={handleChange}
                 placeholder="e.g. 1 TB NVMe Gen 5.0 11,000 MB/s Crucial P510"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -414,7 +414,7 @@ export default function PrebuiltForm() {
                 value={formData.secStorage}
                 onChange={handleChange}
                 placeholder="e.g. No Secondary Storage"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -426,7 +426,7 @@ export default function PrebuiltForm() {
                 value={formData.os}
                 onChange={handleChange}
                 placeholder="e.g. Windows 11 professional 64 Bit"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -438,7 +438,7 @@ export default function PrebuiltForm() {
                 value={formData.monitor}
                 onChange={handleChange}
                 placeholder='e.g. 19" Krysta LED Monitor'
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -450,7 +450,7 @@ export default function PrebuiltForm() {
                 value={formData.keyboard}
                 onChange={handleChange}
                 placeholder="e.g. USB Keyboard"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -462,16 +462,16 @@ export default function PrebuiltForm() {
                 value={formData.mouse}
                 onChange={handleChange}
                 placeholder="e.g. USB Optical Mouse"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
           </div>
         </div>
 
         {/* SECTION 3: FREE GIFT / WARRANTY PACKAGE CARD */}
-        <div className="bg-[#141415] border border-white/5 rounded-2xl p-6 space-y-4">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-white/5 pb-3 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-purple-400" /> 3. Free Warranty & Gift Package Card
+        <div className="bg-[#141415] border border-[#ededed]/8 rounded-2xl p-6 space-y-4">
+          <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-[#ededed]/8 pb-3 flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#ededed]" /> 3. Free Warranty & Gift Package Card
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -483,7 +483,7 @@ export default function PrebuiltForm() {
                 value={formData.freeGiftTitle}
                 onChange={handleChange}
                 placeholder="Premium Warranty Package (Worth ₹9,999) - FREE"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -495,7 +495,7 @@ export default function PrebuiltForm() {
                 value={formData.freeGiftSubtext}
                 onChange={handleChange}
                 placeholder="Includes expert troubleshooting and free pick-up & drop."
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
 
@@ -507,15 +507,15 @@ export default function PrebuiltForm() {
                 value={formData.freeGifts}
                 onChange={handleChange}
                 placeholder="e.g. USB Keyboard, Gaming Mouse, WiFi Receiver, Mousepad, USB Speaker"
-                className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#18181b] border border-[#ededed]/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
             </div>
           </div>
         </div>
 
         {/* SECTION 4: CONFIGURABLE COMPONENT UPGRADES */}
-        <div className="bg-[#141415] border border-white/5 rounded-2xl p-6 space-y-6">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-white/5 pb-3">
+        <div className="bg-[#141415] border border-[#ededed]/8 rounded-2xl p-6 space-y-6">
+          <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-[#ededed]/8 pb-3">
             4. Component Upgrades (Appears in "Upgrade your prebuilt")
           </h2>
 
@@ -526,7 +526,7 @@ export default function PrebuiltForm() {
               <button 
                 type="button" 
                 onClick={() => addUpgrade('ramUpgrades')}
-                className="text-xs text-purple-400 hover:text-purple-300 font-bold uppercase tracking-wider flex items-center gap-1"
+                className="text-xs text-[#ededed] hover:text-[#a1a1a6] font-bold uppercase tracking-wider flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" /> Add RAM Option
               </button>
@@ -538,14 +538,14 @@ export default function PrebuiltForm() {
                   placeholder="e.g. Upgrade to 32GB DDR5 6000MHz RAM"
                   value={u.name}
                   onChange={(e) => updateUpgrade('ramUpgrades', i, 'name', e.target.value)}
-                  className="flex-1 bg-[#18181b] border border-white/10 rounded-xl p-2.5 text-xs text-white"
+                  className="flex-1 bg-[#18181b] border border-[#ededed]/10 rounded-xl p-2.5 text-xs text-white"
                 />
                 <input 
                   type="number" 
                   placeholder="Price (+₹)"
                   value={u.price}
                   onChange={(e) => updateUpgrade('ramUpgrades', i, 'price', e.target.value)}
-                  className="w-32 bg-[#18181b] border border-white/10 rounded-xl p-2.5 text-xs text-white"
+                  className="w-32 bg-[#18181b] border border-[#ededed]/10 rounded-xl p-2.5 text-xs text-white"
                 />
                 <button type="button" onClick={() => removeUpgrade('ramUpgrades', i)} className="p-2 text-slate-500 hover:text-red-400">
                   <Trash2 className="w-4 h-4" />
@@ -555,13 +555,13 @@ export default function PrebuiltForm() {
           </div>
 
           {/* Cooler Upgrades */}
-          <div className="space-y-3 pt-4 border-t border-white/5">
+          <div className="space-y-3 pt-4 border-t border-[#ededed]/8">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold uppercase tracking-widest text-slate-300">Cooler Upgrades</label>
               <button 
                 type="button" 
                 onClick={() => addUpgrade('coolerUpgrades')}
-                className="text-xs text-purple-400 hover:text-purple-300 font-bold uppercase tracking-wider flex items-center gap-1"
+                className="text-xs text-[#ededed] hover:text-[#a1a1a6] font-bold uppercase tracking-wider flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Cooler Option
               </button>
@@ -573,14 +573,14 @@ export default function PrebuiltForm() {
                   placeholder="e.g. Upgrade to 360mm ARGB Liquid CPU Cooler"
                   value={u.name}
                   onChange={(e) => updateUpgrade('coolerUpgrades', i, 'name', e.target.value)}
-                  className="flex-1 bg-[#18181b] border border-white/10 rounded-xl p-2.5 text-xs text-white"
+                  className="flex-1 bg-[#18181b] border border-[#ededed]/10 rounded-xl p-2.5 text-xs text-white"
                 />
                 <input 
                   type="number" 
                   placeholder="Price (+₹)"
                   value={u.price}
                   onChange={(e) => updateUpgrade('coolerUpgrades', i, 'price', e.target.value)}
-                  className="w-32 bg-[#18181b] border border-white/10 rounded-xl p-2.5 text-xs text-white"
+                  className="w-32 bg-[#18181b] border border-[#ededed]/10 rounded-xl p-2.5 text-xs text-white"
                 />
                 <button type="button" onClick={() => removeUpgrade('coolerUpgrades', i)} className="p-2 text-slate-500 hover:text-red-400">
                   <Trash2 className="w-4 h-4" />
@@ -590,13 +590,13 @@ export default function PrebuiltForm() {
           </div>
 
           {/* SSD Upgrades */}
-          <div className="space-y-3 pt-4 border-t border-white/5">
+          <div className="space-y-3 pt-4 border-t border-[#ededed]/8">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold uppercase tracking-widest text-slate-300">Primary SSD Upgrades</label>
               <button 
                 type="button" 
                 onClick={() => addUpgrade('ssdUpgrades')}
-                className="text-xs text-purple-400 hover:text-purple-300 font-bold uppercase tracking-wider flex items-center gap-1"
+                className="text-xs text-[#ededed] hover:text-[#a1a1a6] font-bold uppercase tracking-wider flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" /> Add SSD Option
               </button>
@@ -608,14 +608,14 @@ export default function PrebuiltForm() {
                   placeholder="e.g. Upgrade to 2TB Gen4 M.2 NVMe SSD"
                   value={u.name}
                   onChange={(e) => updateUpgrade('ssdUpgrades', i, 'name', e.target.value)}
-                  className="flex-1 bg-[#18181b] border border-white/10 rounded-xl p-2.5 text-xs text-white"
+                  className="flex-1 bg-[#18181b] border border-[#ededed]/10 rounded-xl p-2.5 text-xs text-white"
                 />
                 <input 
                   type="number" 
                   placeholder="Price (+₹)"
                   value={u.price}
                   onChange={(e) => updateUpgrade('ssdUpgrades', i, 'price', e.target.value)}
-                  className="w-32 bg-[#18181b] border border-white/10 rounded-xl p-2.5 text-xs text-white"
+                  className="w-32 bg-[#18181b] border border-[#ededed]/10 rounded-xl p-2.5 text-xs text-white"
                 />
                 <button type="button" onClick={() => removeUpgrade('ssdUpgrades', i)} className="p-2 text-slate-500 hover:text-red-400">
                   <Trash2 className="w-4 h-4" />
@@ -626,7 +626,7 @@ export default function PrebuiltForm() {
         </div>
 
         {/* SUBMIT ACTION BAR */}
-        <div className="flex items-center justify-end gap-4 bg-[#141415] border border-white/5 p-4 rounded-2xl">
+        <div className="flex items-center justify-end gap-4 bg-[#141415] border border-[#ededed]/8 p-4 rounded-2xl">
           <button 
             type="button" 
             onClick={() => navigate('/admin/prebuilt-pcs')}
@@ -638,7 +638,7 @@ export default function PrebuiltForm() {
           <button 
             type="submit" 
             disabled={isSubmitting}
-            className="px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-purple-900/30 transition-all"
+            className="px-8 py-3 bg-[#dc2626] hover:bg-[#b91c1c] text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2  transition-all"
           >
             <Save className="w-4 h-4" /> {isSubmitting ? 'Saving Prebuilt Desktop...' : 'Save Prebuilt Desktop'}
           </button>

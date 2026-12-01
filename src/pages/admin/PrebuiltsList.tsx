@@ -233,7 +233,7 @@ export default function PrebuiltsList() {
         };
       default:
         return {
-          bg: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+          bg: 'bg-[#232325] text-[#ededed] border-[#ededed]/10',
           icon: <CheckCircle2 className="w-3 h-3" />,
           label: status || 'In Stock'
         };
@@ -243,24 +243,24 @@ export default function PrebuiltsList() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#141415] border border-white/5 p-6 rounded-2xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#141415] border border-[#ededed]/8 p-6 rounded-2xl">
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-            <Monitor className="w-6 h-6 text-purple-400" /> Prebuilt Gaming Desktops
+            <Monitor className="w-6 h-6 text-[#ededed]" /> Prebuilt Gaming Desktops
           </h1>
           <p className="text-xs text-slate-400 mt-1">Manage prebuilt gaming rigs, live stock availability, base hardware specs, free warranty packages, and upgrades.</p>
         </div>
 
         <Link 
           to="/admin/prebuilt-pcs/new" 
-          className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-purple-900/30"
+          className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all "
         >
           <Plus className="w-4 h-4" /> Add New Prebuilt PC
         </Link>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="space-y-4 bg-[#141415] border border-white/5 p-4 rounded-2xl">
+      <div className="space-y-4 bg-[#141415] border border-[#ededed]/8 p-4 rounded-2xl">
         <div className="flex flex-col sm:flex-row items-center gap-4">
           <div className="relative flex-1 w-full">
             <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-500" />
@@ -269,7 +269,7 @@ export default function PrebuiltsList() {
               placeholder="Search prebuilt desktops by title, processor, GPU, cabinet..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#18181b] text-sm text-white pl-10 pr-4 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-purple-500 transition-colors"
+              className="w-full bg-[#18181b] text-sm text-white pl-10 pr-4 py-2.5 rounded-xl border border-[#ededed]/10 focus:outline-none focus:border-[#ededed]/30 transition-colors"
             />
           </div>
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 shrink-0">
@@ -290,8 +290,8 @@ export default function PrebuiltsList() {
                 onClick={() => setStatusFilter(tab)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                   statusFilter === tab
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-900/40'
-                    : 'bg-[#18181b] text-slate-400 hover:text-white hover:bg-white/5 border border-white/5'
+                    ? 'bg-[#dc2626] text-white '
+                    : 'bg-[#18181b] text-slate-400 hover:text-white hover:bg-white/5 border border-[#ededed]/8'
                 }`}
               >
                 <span>{tab}</span>
@@ -313,7 +313,7 @@ export default function PrebuiltsList() {
           <span>Loading prebuilt gaming desktops...</span>
         </div>
       ) : filteredPrebuilts.length === 0 ? (
-        <div className="bg-[#141415] border border-white/5 rounded-2xl p-12 text-center space-y-4">
+        <div className="bg-[#141415] border border-[#ededed]/8 rounded-2xl p-12 text-center space-y-4">
           <Cpu className="w-12 h-12 text-slate-600 mx-auto" />
           <h3 className="text-lg font-bold text-white">No Prebuilt Desktops Found</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -331,7 +331,7 @@ export default function PrebuiltsList() {
           ) : (
             <Link 
               to="/admin/prebuilt-pcs/new" 
-              className="inline-flex bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all"
+              className="inline-flex bg-[#dc2626] hover:bg-[#b91c1c] text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all"
             >
               Create First Prebuilt Desktop
             </Link>
@@ -351,13 +351,13 @@ export default function PrebuiltsList() {
                 className={`bg-[#141415] border rounded-2xl p-5 space-y-4 flex flex-col justify-between transition-all ${
                   isOffline 
                     ? 'border-dashed border-slate-700 opacity-80 hover:opacity-100 hover:border-slate-500' 
-                    : 'border-white/5 hover:border-purple-500/30'
+                    : 'border-[#ededed]/8 hover:border-[#ededed]/15'
                 }`}
               >
                 
                 <div className="space-y-3">
                   {/* Image & Status Overlay */}
-                  <div className="relative aspect-[4/3] bg-[#18181b] border border-white/5 rounded-xl overflow-hidden flex items-center justify-center p-2">
+                  <div className="relative aspect-[4/3] bg-[#18181b] border border-[#ededed]/8 rounded-xl overflow-hidden flex items-center justify-center p-2">
                     <img 
                       src={rig.imageUrl || (rig.imageUrls && rig.imageUrls[0]) || "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80"} 
                       alt={rig.title} 
@@ -383,7 +383,7 @@ export default function PrebuiltsList() {
                   <div>
                     <h3 className="font-bold text-white text-base leading-tight uppercase line-clamp-1">{rig.title}</h3>
                     <div className="flex items-baseline gap-2 mt-1">
-                      <span className="text-lg font-extrabold text-purple-400">₹{Number(rig.price || 0).toLocaleString('en-IN')}</span>
+                      <span className="text-lg font-extrabold text-[#ededed]">₹{Number(rig.price || 0).toLocaleString('en-IN')}</span>
                       {rig.oldPrice && Number(rig.oldPrice) > 0 && (
                         <span className="text-xs text-slate-500 line-through">₹{Number(rig.oldPrice).toLocaleString('en-IN')}</span>
                       )}
@@ -425,7 +425,7 @@ export default function PrebuiltsList() {
                       </select>
                       {isUpdating && (
                         <div className="absolute right-3 top-2.5">
-                          <Loader2 className="w-3.5 h-3.5 text-purple-400 animate-spin" />
+                          <Loader2 className="w-3.5 h-3.5 text-[#ededed] animate-spin" />
                         </div>
                       )}
                     </div>
@@ -433,7 +433,7 @@ export default function PrebuiltsList() {
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="pt-3 border-t border-white/5 flex items-center justify-between">
+                <div className="pt-3 border-t border-[#ededed]/8 flex items-center justify-between">
                   <Link 
                     to={`/prebuilt-pc/${rig.id}`} 
                     target="_blank"
@@ -445,7 +445,7 @@ export default function PrebuiltsList() {
                   <div className="flex items-center gap-2">
                     <Link 
                       to={`/admin/prebuilt-pcs/edit/${rig.id}`} 
-                      className="p-2 bg-white/5 hover:bg-purple-600 text-slate-300 hover:text-white rounded-lg transition-colors"
+                      className="p-2 bg-white/5 hover:bg-[#dc2626] text-slate-300 hover:text-white rounded-lg transition-colors"
                       title="Edit Desktop Details & Upgrades"
                     >
                       <Edit2 className="w-4 h-4" />

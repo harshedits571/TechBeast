@@ -20,11 +20,11 @@ export default function RepairInvoiceModal({ ticket, onClose }: RepairInvoiceMod
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 p-4 pt-10 print:static print:block print:p-0 print:pt-0 print:bg-white overflow-y-auto">
-      <div className="bg-white min-h-[500px] print:min-h-[85vh] print:flex print:flex-col w-full max-w-4xl text-black p-8 shadow-2xl relative print:shadow-none print:p-0 print:m-0 mb-20 rounded-2xl print:rounded-none">
+      <div className="bg-white min-h-[500px] print:min-h-[85vh] print:flex print:flex-col w-full max-w-4xl text-black p-8  relative print:shadow-none print:p-0 print:m-0 mb-20 rounded-2xl print:rounded-none">
 
         {/* Controls - Hidden on Print */}
         <div className="absolute top-4 right-4 flex items-center gap-2 print:hidden">
-          <button onClick={handlePrint} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-bold flex items-center gap-2 text-sm transition-colors">
+          <button onClick={handlePrint} className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-4 py-2 rounded-lg font-bold flex items-center gap-2 text-sm transition-colors">
             <Printer className="h-4 w-4" /> Print Invoice
           </button>
           <button onClick={onClose} className="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">

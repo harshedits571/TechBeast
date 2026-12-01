@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, X, Monitor, ChevronRight, ArrowUpRight, Sparkles, Tag } from 'lucide-react';
+import { Search, X, Monitor, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { db } from '../lib/firebase';
 import { collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
 
@@ -17,7 +17,6 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [hasFetched, setHasFetched] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Quick search suggestion tags
   const popularTags = [
     { label: 'Custom PC Builder', path: '/custom-pc' },
     { label: 'Prebuilt PCs', path: '/prebuilt-pc' },
@@ -28,10 +27,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     { label: 'Repair Services', path: '/services' },
   ];
 
-  // Auto-focus input when opened
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
+      setTimeout(() => inputRef.current?.focus(), 80);
       document.body.style.overflow = 'hidden';
       if (!hasFetched) {
         fetchProducts();
@@ -46,7 +44,6 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     };
   }, [isOpen]);
 
-  // Handle ESC key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -76,19 +73,19 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   if (!isOpen) return null;
 
-  // Filter products based on search term
   const filteredProducts = searchTerm.trim()
-    ? products.filter((product) => {
-        const queryStr = searchTerm.toLowerCase();
-        const titleMatch = (product.title || '').toLowerCase().includes(queryStr);
-        const brandMatch = (product.brand || '').toLowerCase().includes(queryStr);
-        const categoryMatch = (product.category || '').toLowerCase().includes(queryStr);
-        const specsMatch = typeof product.specs === 'string' 
-          ? product.specs.toLowerCase().includes(queryStr)
-          : false;
-
-        return titleMatch || brandMatch || categoryMatch || specsMatch;
-      }).slice(0, 8)
+    ? products
+        .filter((product) => {
+          const queryStr = searchTerm.toLowerCase();
+          const titleMatch = (product.title || '').toLowerCase().includes(queryStr);
+          const brandMatch = (product.brand || '').toLowerCase().includes(queryStr);
+          const categoryMatch = (product.category || '').toLowerCase().includes(queryStr);
+          const specsMatch = typeof product.specs === 'string'
+            ? product.specs.toLowerCase().includes(queryStr)
+            : false;
+          return titleMatch || brandMatch || categoryMatch || specsMatch;
+        })
+        .slice(0, 8)
     : [];
 
   const handleSelectProduct = (productId: string) => {
@@ -103,54 +100,49 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-4">
-      {/* Backdrop Overlay */}
-      <div 
-        className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity duration-300"
+      <div
+        className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
-      {/* Modal Card */}
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col z-10 animate-in fade-in zoom-in-95 duration-200">
-        
+      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-[#171717]/10 overflow-hidden flex flex-col z-10">
         {/* Search Header */}
-        <div className="p-4 sm:p-6 border-b border-slate-100 flex items-center gap-3 bg-slate-50/50">
-          <Search className="w-6 h-6 text-red-600 shrink-0" />
+        <div className="px-4 sm:px-5 h-14 border-b border-[#171717]/8 flex items-center gap-3 bg-[#fafafa]">
+          <Search className="w-4 h-4 text-[#737373] shrink-0" strokeWidth={1.5} />
           <input
             ref={inputRef}
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search laptops, GPUs, custom builds, accessories..."
-            className="w-full bg-transparent text-slate-900 placeholder-slate-400 font-medium text-base sm:text-lg focus:outline-none"
+            placeholder="Search"
+            className="w-full bg-transparent text-[#171717] placeholder-[#737373] text-[15px] focus:outline-none"
           />
           {searchTerm && (
             <button
               onClick={() => setSearchTerm('')}
-              className="text-xs font-bold bg-slate-200 text-slate-600 hover:bg-slate-300 px-2 py-1 rounded-md transition-colors"
+              className="text-[12px] font-medium bg-[#f4f4f5] text-[#525252] hover:text-[#171717] px-2 py-1 rounded-md transition-colors"
             >
               Clear
             </button>
           )}
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-full transition-all"
+            className="p-1.5 text-[#737373] hover:text-[#171717] hover:bg-[#f4f4f5] rounded-lg transition-colors"
             aria-label="Close search"
           >
-            <X className="w-6 h-6" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
-        {/* Quick Tags / Search Suggestions */}
-        <div className="px-6 py-3 border-b border-slate-100 bg-slate-50/30 flex items-center gap-2 overflow-x-auto hide-scrollbar">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0 flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-red-500" /> Popular:
-          </span>
-          <div className="flex items-center gap-2">
+        {/* Quick Links */}
+        <div className="px-5 py-3 border-b border-[#171717]/8 flex items-center gap-2 overflow-x-auto hide-scrollbar">
+          <span className="text-[12px] text-[#737373] shrink-0">Quick links:</span>
+          <div className="flex items-center gap-1.5">
             {popularTags.map((tag, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSelectTag(tag.path)}
-                className="px-3 py-1 bg-white hover:bg-red-50 border border-slate-200 hover:border-red-200 text-slate-700 hover:text-red-600 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-sm flex items-center gap-1"
+                className="px-2.5 py-1 bg-[#f4f4f5] hover:bg-[#e4e4e7]/70 border border-[#171717]/8 text-[#171717] rounded-md text-[12px] font-medium whitespace-nowrap transition-colors"
               >
                 {tag.label}
               </button>
@@ -158,99 +150,100 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           </div>
         </div>
 
-        {/* Search Results Body */}
-        <div className="max-h-[60vh] overflow-y-auto p-4 sm:p-6 space-y-3">
+        {/* Search Results */}
+        <div className="max-h-[60vh] overflow-y-auto p-4 sm:p-5 space-y-2">
           {loading && (
-            <div className="py-12 text-center text-slate-400 text-sm flex flex-col items-center gap-3">
-              <div className="w-6 h-6 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
-              <span>Searching inventory...</span>
+            <div className="py-12 text-center text-[#737373] text-[13px] flex flex-col items-center gap-3">
+              <div className="w-5 h-5 border-2 border-[#dc2626] border-t-transparent rounded-full animate-spin" />
+              <span>Searching inventory</span>
             </div>
           )}
 
           {!loading && searchTerm.trim() === '' && (
-            <div className="py-8 text-center text-slate-500 space-y-2">
-              <p className="text-sm font-medium">Type a product name, brand (Asus, Dell, HP...), or category to search.</p>
-              <p className="text-xs text-slate-400">Press <kbd className="px-2 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono text-[10px]">ESC</kbd> to exit.</p>
+            <div className="py-8 text-center text-[#525252] space-y-2">
+              <p className="text-[14px]">Search by product name, brand, or category</p>
+              <p className="text-[12px] text-[#737373]">
+                Press <kbd className="px-1.5 py-0.5 bg-[#f4f4f5] border border-[#171717]/10 rounded text-[#525252] font-mono text-[11px]">ESC</kbd> to close
+              </p>
             </div>
           )}
 
           {!loading && searchTerm.trim() !== '' && filteredProducts.length === 0 && (
-            <div className="py-12 text-center text-slate-500 space-y-3">
-              <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400">
-                <Search className="w-6 h-6" />
+            <div className="py-10 text-center text-[#525252] space-y-3">
+              <div className="w-10 h-10 bg-[#f4f4f5] rounded-lg flex items-center justify-center mx-auto text-[#737373]">
+                <Search className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
-                <p className="text-base font-bold text-slate-800">No products matching "{searchTerm}"</p>
-                <p className="text-xs text-slate-400 mt-1">Try checking spelling or search for categories like Laptops, Desktops, or Accessories.</p>
+                <p className="text-[15px] font-medium text-[#171717]">No products matching "{searchTerm}"</p>
+                <p className="text-[13px] text-[#737373] mt-1">Try another keyword or browse by category</p>
               </div>
               <button
                 onClick={() => handleSelectTag('/products')}
-                className="mt-2 text-xs font-bold text-red-600 hover:text-red-700 underline uppercase tracking-wider"
+                className="text-[13px] font-medium text-[#dc2626] hover:text-[#b91c1c]"
               >
-                Browse All Products
+                Browse all products
               </button>
             </div>
           )}
 
           {!loading && filteredProducts.length > 0 && (
             <div>
-              <div className="text-[10px] uppercase tracking-widest font-bold text-slate-400 mb-3 px-2 flex justify-between items-center">
-                <span>Matching Products ({filteredProducts.length})</span>
-                <span className="text-slate-400">Press item to view details</span>
+              <div className="text-[12px] text-[#737373] mb-2.5 px-1 flex justify-between items-center">
+                <span>Matching products ({filteredProducts.length})</span>
               </div>
               <div className="space-y-2">
                 {filteredProducts.map((product) => (
                   <div
                     key={product.id}
                     onClick={() => handleSelectProduct(product.id)}
-                    className="p-3 bg-white hover:bg-red-50/50 border border-slate-200 hover:border-red-200 rounded-2xl transition-all cursor-pointer flex items-center justify-between group shadow-sm"
+                    className="p-3 bg-white hover:bg-[#fafafa] border border-[#171717]/8 hover:border-[#171717]/15 rounded-xl transition-colors cursor-pointer flex items-center justify-between group"
                   >
-                    <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-14 h-14 bg-slate-50 rounded-xl border border-slate-100 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-12 h-12 bg-[#fafafa] rounded-lg border border-[#171717]/8 p-1 flex items-center justify-center shrink-0 overflow-hidden">
                         {product.imageUrls && product.imageUrls[0] ? (
                           <img
                             src={product.imageUrls[0]}
                             alt={product.title}
-                            className="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                            className="w-full h-full object-contain"
                           />
                         ) : (
-                          <Monitor className="w-6 h-6 text-slate-300" />
+                          <Monitor className="w-5 h-5 text-[#737373]" strokeWidth={1.5} />
                         )}
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md">
-                            {product.brand || product.category || 'Tech Beast'}
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="text-[11px] font-mono text-[#737373]">
+                            {product.brand || product.category || 'Hardware'}
                           </span>
                           {product.condition && (
-                            <span className="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md">
+                            <span className="text-[11px] px-1.5 py-0.5 bg-[#f4f4f5] text-[#525252] rounded">
                               {product.condition}
                             </span>
                           )}
-                          {(product.status === 'Out of Stock' || (!product.status && Number(product.stock) <= 0) || Number(product.stock) <= 0) && (
-                            <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-md">
+                          {(product.status === 'Out of Stock' || Number(product.stock) <= 0) && (
+                            <span className="text-[11px] text-[#dc2626] bg-[#dc2626]/8 px-1.5 py-0.5 rounded">
                               Out of stock
                             </span>
                           )}
                         </div>
-                        <h4 className="text-sm font-bold text-slate-900 truncate mt-1 group-hover:text-red-600 transition-colors">
+                        <h4 className="text-[14px] font-medium text-[#171717] truncate mt-0.5 group-hover:text-[#dc2626] transition-colors">
                           {product.title}
                         </h4>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 shrink-0 pl-4">
-                      <div className="text-right">
-                        <div className="text-sm font-extrabold text-slate-900">
+                    <div className="flex items-center gap-3 shrink-0 pl-3">
+                      <div className="text-right font-mono tabular-nums">
+                        <div className="text-[14px] font-medium text-[#171717]">
                           ₹{Number(product.price || 0).toLocaleString('en-IN')}
                         </div>
                         {product.oldPrice && product.oldPrice > product.price && (
-                          <div className="text-xs text-slate-400 line-through">
+                          <div className="text-[12px] text-[#737373] line-through">
                             ₹{Number(product.oldPrice).toLocaleString('en-IN')}
                           </div>
                         )}
                       </div>
-                      <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-red-600 group-hover:translate-x-0.5 transition-all" />
+                      <ChevronRight className="w-4 h-4 text-[#737373] group-hover:text-[#171717] transition-colors" strokeWidth={1.5} />
                     </div>
                   </div>
                 ))}
@@ -259,17 +252,16 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           )}
         </div>
 
-        {/* Footer Link */}
-        <div className="p-4 bg-slate-50 border-t border-slate-100 text-center flex items-center justify-between px-6">
-          <span className="text-xs text-slate-500 font-medium">Looking for store location or repair help?</span>
+        {/* Footer */}
+        <div className="px-5 py-3 bg-[#fafafa] border-t border-[#171717]/8 flex items-center justify-between">
+          <span className="text-[12px] text-[#737373]">Need repair or diagnostic help?</span>
           <button
             onClick={() => handleSelectTag('/services')}
-            className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 uppercase tracking-wider"
+            className="text-[12px] font-medium text-[#dc2626] hover:text-[#b91c1c] flex items-center gap-1"
           >
-            Visit Repair Services <ArrowUpRight className="w-3.5 h-3.5" />
+            Repair services <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
           </button>
         </div>
-
       </div>
     </div>
   );

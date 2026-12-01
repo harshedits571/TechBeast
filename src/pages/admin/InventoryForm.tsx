@@ -159,13 +159,13 @@ export default function InventoryForm() {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => setIsCategoryModalOpen(true)} className="px-5 py-2 text-xs font-bold text-slate-300 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-all uppercase tracking-wider">
+          <button type="button" onClick={() => setIsCategoryModalOpen(true)} className="px-5 py-2 text-xs font-bold text-slate-300 bg-white/5 border border-[#ededed]/10 rounded-full hover:bg-white/10 transition-all uppercase tracking-wider">
             Manage Categories
           </button>
-          <button type="button" onClick={() => navigate('/admin/inventory')} className="px-5 py-2 text-xs font-bold text-slate-300 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-all uppercase tracking-wider">
+          <button type="button" onClick={() => navigate('/admin/inventory')} className="px-5 py-2 text-xs font-bold text-slate-300 bg-white/5 border border-[#ededed]/10 rounded-full hover:bg-white/10 transition-all uppercase tracking-wider">
             Cancel
           </button>
-          <button type="submit" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full text-xs font-bold transition-all shadow-lg shadow-blue-900/20 uppercase tracking-wider flex items-center gap-2">
+          <button type="submit" disabled={isSubmitting} className="bg-[#dc2626] hover:bg-[#b91c1c] text-white px-5 py-2 rounded-full text-xs font-bold transition-all  uppercase tracking-wider flex items-center gap-2">
             <Save className="h-4 w-4" />
             {isSubmitting ? "Saving..." : "Save Item"}
           </button>
@@ -175,7 +175,7 @@ export default function InventoryForm() {
       {loading ? (
         <FormSkeleton />
       ) : (
-        <div className="bg-[#0d0d0e] p-8 rounded-3xl border border-white/10 shadow-2xl space-y-8">
+        <div className="bg-[#19191b] p-8 rounded-2xl border border-[#ededed]/10  space-y-8">
           
           <div className="border-b border-slate-800 pb-8 mb-8">
           <label className="flex flex-col gap-2 text-sm text-slate-500 font-bold uppercase tracking-widest mb-4">
@@ -197,7 +197,7 @@ export default function InventoryForm() {
               value={formData.name} 
               onChange={handleChange} 
               type="text" 
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" 
+              className="w-full bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#dc2626] transition-all" 
               placeholder="e.g. Kingston 1TB NVMe M.2 SSD" 
             />
           </div>
@@ -209,11 +209,11 @@ export default function InventoryForm() {
               name="category" 
               value={formData.category} 
               onChange={handleChange} 
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all cursor-pointer"
+              className="w-full bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#dc2626] transition-all cursor-pointer"
             >
-              <option value="" disabled className="bg-[#0d0d0e]">Select a category...</option>
+              <option value="" disabled className="bg-[#19191b]">Select a category...</option>
               {categories.map(cat => (
-                <option key={cat} value={cat} className="bg-[#0d0d0e]">{cat}</option>
+                <option key={cat} value={cat} className="bg-[#19191b]">{cat}</option>
               ))}
             </select>
           </div>
@@ -225,13 +225,13 @@ export default function InventoryForm() {
               value={formData.sku} 
               onChange={handleChange} 
               type="text" 
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all font-mono" 
+              className="w-full bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#dc2626] transition-all font-mono" 
               placeholder="e.g. KNG-1TB-NVME" 
             />
           </div>
         </div>
 
-        <hr className="border-white/5" />
+        <hr className="border-[#ededed]/8" />
 
         {/* Stock & Pricing */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -244,7 +244,7 @@ export default function InventoryForm() {
               onChange={handleChange} 
               type="number" 
               min="0"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" 
+              className="w-full bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#dc2626] transition-all" 
               placeholder="0" 
             />
           </div>
@@ -257,7 +257,7 @@ export default function InventoryForm() {
               onChange={handleChange} 
               type="number" 
               min="0"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" 
+              className="w-full bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#dc2626] transition-all" 
               placeholder="0" 
             />
           </div>
@@ -270,13 +270,13 @@ export default function InventoryForm() {
               onChange={handleChange} 
               type="number" 
               min="0"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" 
+              className="w-full bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#dc2626] transition-all" 
               placeholder="0" 
             />
           </div>
         </div>
 
-        <hr className="border-white/5" />
+        <hr className="border-[#ededed]/8" />
 
         <div className="flex items-center gap-3">
           <input 
@@ -285,7 +285,7 @@ export default function InventoryForm() {
             name="isFreeAccessory"
             checked={formData.isFreeAccessory}
             onChange={handleChange}
-            className="w-5 h-5 rounded border-white/20 bg-white/5 text-blue-600 focus:ring-blue-500 cursor-pointer"
+            className="w-5 h-5 rounded border-white/20 bg-white/5 text-blue-600 focus:ring-[#dc2626] cursor-pointer"
           />
           <div>
             <label htmlFor="isFreeAccessory" className="text-sm font-bold text-white cursor-pointer">Mark as Free Accessory</label>
@@ -299,12 +299,12 @@ export default function InventoryForm() {
 
     {isCategoryModalOpen && (
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-        <div className="bg-[#141415] border border-white/10 rounded-3xl p-6 w-full max-w-md shadow-2xl">
+        <div className="bg-[#141415] border border-[#ededed]/10 rounded-2xl p-6 w-full max-w-md ">
           <h2 className="text-lg font-bold text-white mb-4">Manage Categories</h2>
           <div className="mb-6 max-h-48 overflow-y-auto custom-scrollbar pr-2">
             <div className="flex flex-wrap gap-2">
               {categories.map(cat => (
-                <span key={cat} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-bold text-slate-300">
+                <span key={cat} className="px-3 py-1 bg-white/5 border border-[#ededed]/10 rounded-full text-xs font-bold text-slate-300">
                   {cat}
                 </span>
               ))}
@@ -319,9 +319,9 @@ export default function InventoryForm() {
                 value={newCategoryName}
                 onChange={(e) => setNewCategoryName(e.target.value)}
                 placeholder="e.g. Cables"
-                className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                className="flex-1 bg-white/5 border border-[#ededed]/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-[#ededed]/30"
               />
-              <button type="submit" disabled={!newCategoryName.trim()} className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all uppercase tracking-wider">
+              <button type="submit" disabled={!newCategoryName.trim()} className="bg-[#dc2626] hover:bg-[#b91c1c] disabled:opacity-50 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all uppercase tracking-wider">
                 Add
               </button>
             </div>
