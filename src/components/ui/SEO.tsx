@@ -10,60 +10,102 @@ interface SEOProps {
   schema?: Record<string, any>;
 }
 
+const SITE_URL = 'https://www.techbeasthubli.in';
+
 export default function SEO({
-  title = "TECH BEAST | Hubli’s Ultimate Tech Destination",
-  description = "TECH BEAST: Hubli’s Ultimate Tech Destination for Gaming PCs, Laptops, Desktops, Upgrades & Repairs. Smart technology, honest pricing, and expert support. Built for Performance. Trusted by Hubli.",
-  keywords = "tech beast, tech beast hubli, gaming pcs hubli, laptops hubli, desktops, upgrades, computer repairs hubli, second hand laptops",
-  canonical = "https://www.techbeasthubli.in/",
-  ogImage = "https://www.techbeasthubli.in/logo2.jpeg", // using logo2.jpeg as a fallback OG image
-  schema
+  title = 'Tech Beast Hubli | Laptops, Custom PCs & Hardware Repairs',
+  description = 'Tech Beast Hubli offers tested new and refurbished laptops, custom Intel & AMD PC builds, prebuilt gaming rigs, genuine components, and board-level repairs at Shinde Complex, Hubballi.',
+  keywords = 'tech beast, tech beast hubli, laptops hubli, second hand laptops hubli, custom pc builder hubli, gaming pc hubli, computer repair hubli, refurbished laptops hubballi',
+  canonical,
+  ogImage = `${SITE_URL}/logo2.jpeg`,
+  schema,
 }: SEOProps) {
-  
-  // Default Organization Schema
-  const defaultSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Tech Beast Hubli",
-    "image": "https://www.techbeasthubli.in/logo.png",
-    "@id": "https://www.techbeasthubli.in/",
-    "url": "https://www.techbeasthubli.in/",
-    "telephone": "",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Hubli",
-      "addressRegion": "Karnataka",
-      "addressCountry": "IN"
-    },
-    "description": "Hubli’s Ultimate Tech Destination for Gaming PCs, Laptops, Desktops, Upgrades & Repairs. Built for Performance. Trusted by Hubli."
+  const currentPath =
+    typeof window !== 'undefined' && window.location?.pathname
+      ? window.location.pathname
+      : '/';
+  const resolvedCanonical =
+    canonical || `${SITE_URL}${currentPath === '/' ? '/' : currentPath}`;
+
+  const defaultStoreSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ComputerStore',
+        '@id': `${SITE_URL}/#store`,
+        name: 'Tech Beast Hubli',
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/logo.png`,
+        image: `${SITE_URL}/hero-studio.jpg`,
+        telephone: '+91-9535225266',
+        priceRange: '₹₹',
+        foundingDate: '2018',
+        description,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Ground Floor, Shinde Complex, No. 183 C Block',
+          addressLocality: 'Hubballi',
+          addressRegion: 'Karnataka',
+          postalCode: '580029',
+          addressCountry: 'IN',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 15.3647,
+          longitude: 75.124,
+        },
+        areaServed: ['Hubli', 'Hubballi', 'Dharwad', 'North Karnataka'],
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            opens: '11:00',
+            closes: '20:00',
+          },
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: 'Tech Beast Hubli',
+        publisher: { '@id': `${SITE_URL}/#store` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE_URL}/products?search={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
   };
 
-  const finalSchema = schema || defaultSchema;
+  const finalSchema = schema || defaultStoreSchema;
 
   return (
     <Helmet>
-      {/* Standard Metadata */}
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
-      {canonical && <link rel="canonical" href={canonical} />}
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      <link rel="canonical" href={resolvedCanonical} />
 
-      {/* Open Graph / Facebook */}
+      {/* Open Graph */}
+      <meta property="og:site_name" content="Tech Beast Hubli" />
+      <meta property="og:locale" content="en_IN" />
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:url" content={canonical} />
+      <meta property="og:url" content={resolvedCanonical} />
 
-      {/* Twitter */}
+      {/* Twitter / X */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
 
-      {/* JSON-LD Schema */}
-      <script type="application/ld+json">
-        {JSON.stringify(finalSchema)}
-      </script>
+      {/* Structured Data (JSON-LD) */}
+      <script type="application/ld+json">{JSON.stringify(finalSchema)}</script>
     </Helmet>
   );
 }

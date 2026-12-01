@@ -1,0 +1,32 @@
+# Tech Beast Hubli
+
+> Computer hardware store, custom PC builder, refurbished & new laptop dealer, and board-level repair lab in Hubballi (Hubli), Karnataka, India. Operating since 2018.
+
+## Store Details
+- **Name:** Tech Beast Hubli
+- **Website:** https://www.techbeasthubli.in/
+- **Address:** Ground Floor, Shinde Complex, No. 183 C Block, Hubballi, Karnataka 580029, India
+- **Hours:** Monday – Saturday, 11:00 AM – 8:00 PM IST
+- **Phone / WhatsApp:** +91 9535225266
+- **Service Area:** Hubli, Hubballi, Dharwad, and North Karnataka
+
+## Core Offerings
+- **New & Tested Refurbished Laptops:** Business and gaming laptops from Dell, HP, Lenovo, Asus, Acer, and MSI, stress-tested and backed by store warranty.
+- **Custom PC Configurator:** Live Intel and AMD custom PC builder with automatic CPU socket and DDR4/DDR5 RAM compatibility matching and instant WhatsApp quotation.
+- **Prebuilt Gaming & Workstation Rigs:** Ready-to-pick-up assembled desktops for gaming, editing, and office workloads.
+- **Hardware & Board-Level Repairs:** Diagnostics, NVMe SSD & RAM upgrades, thermal repasting, screen/keyboard replacements, and motherboard-level repair services.
+
+## Key Pages
+- [Home](https://www.techbeasthubli.in/): Storefront overview, deals, brands, and workshop services.
+- [All Products](https://www.techbeasthubli.in/products): Browse laptops, desktops, components, and accessories.
+- [Used Laptops](https://www.techbeasthubli.in/products?category=Laptops&condition=Used): Certified refurbished and second-hand laptops in Hubli.
+- [New Laptops](https://www.techbeasthubli.in/products?category=Laptops&condition=New): Brand-new laptops with manufacturer warranty.
+- [Custom PC Builder](https://www.techbeasthubli.in/custom-pc): Configure a custom Intel or AMD desktop PC.
+- [Prebuilt PCs](https://www.techbeasthubli.in/prebuilt-pc): Ready-built gaming and workstation desktops.
+- [Repair Services](https://www.techbeasthubli.in/services): Book laptop and desktop diagnostics or repairs in Hubli.
+- [Lucky Draw](https://www.techbeasthubli.in/lucky-draw): In-store customer giveaway entry and verified winners archive.
+
+## Policies
+- **In-Store Pickup:** Available during store hours (Mon–Sat, 11 AM–8 PM) at Shinde Complex, Hubballi.
+- **Warranty:** New products carry manufacturer warranty; tested refurbished systems include Tech Beast store warranty (3 months standard with extended options).
+- **Returns:** 7-day return/replacement window for hardware defects on eligible used items with original accessories.

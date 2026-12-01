@@ -4,4 +4,30 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /checkout/success
 
-Sitemap: https://techbeasthubli.com/sitemap.xml
+# Explicitly allow major search & AI/LLM crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+Sitemap: https://www.techbeasthubli.in/sitemap.xml
+# LLMs.txt: https://www.techbeasthubli.in/llms.txt
